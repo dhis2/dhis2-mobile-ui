@@ -111,6 +111,8 @@ fun InputFileResourceScreen() {
             )
         }
 
+        FilePreviewSamples()
+
         ColumnComponentContainer("Missing state with selected file") {
             InputFileResource(
                 title = "Label",

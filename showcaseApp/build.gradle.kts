@@ -38,6 +38,7 @@ kotlin {
         commonMain.dependencies {
             implementation(libs.bundles.compose.common)
             api(project(":designsystem"))
+            implementation(project(":filepreview"))
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.compose.material3.windowsizeclass)
         }
