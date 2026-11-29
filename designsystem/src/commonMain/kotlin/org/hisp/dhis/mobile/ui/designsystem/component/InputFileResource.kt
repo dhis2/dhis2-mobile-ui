@@ -1,5 +1,6 @@
 package org.hisp.dhis.mobile.ui.designsystem.component
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
 import androidx.compose.foundation.layout.Box
@@ -7,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Cancel
 import androidx.compose.material.icons.outlined.FileDownload
@@ -17,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.testTag
@@ -30,6 +33,7 @@ import org.hisp.dhis.mobile.ui.designsystem.component.UploadFileState.LOADED
 import org.hisp.dhis.mobile.ui.designsystem.component.UploadFileState.MISSING
 import org.hisp.dhis.mobile.ui.designsystem.component.UploadFileState.UPLOADING
 import org.hisp.dhis.mobile.ui.designsystem.theme.DHIS2Theme
+import org.hisp.dhis.mobile.ui.designsystem.theme.Radius
 import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
@@ -41,6 +45,7 @@ internal const val PROGRESS_INDICATOR_TEST_TAG = "PROGRESS_INDICATOR"
 internal const val UPLOAD_TEXT_FILE_NAME_TEST_TAG = "UPLOAD_TEXT_FILE_NAME"
 internal const val UPLOAD_TEXT_FILE_WEIGHT_TEST_TAG = "UPLOAD_TEXT_FILE_WEIGHT"
 internal const val SUPPORTING_TEXT_TEST_TAG = "SUPPORTING_TEXT"
+internal const val PREVIEW_TEST_TAG = "PREVIEW"
 
 /**
  * DHIS2 Input File Resource. Wraps DHIS · [InputShell].
@@ -60,6 +65,11 @@ internal const val SUPPORTING_TEXT_TEST_TAG = "SUPPORTING_TEXT"
  * @param inputStyle: manages the InputShell style.
  * @param modifier: allows a modifier to be passed externally.
  * @param isRequired: whether the field is required or not.
+ * @param preview: optional preview of the file, shown above the file name only in the
+ * [LOADED] state. When null the field only shows the file name and weight.
+ * See the composables in the filepreview package.
+ * @param onFileClick: optional callback for when the user taps the file. It makes the preview
+ * clickable, or the file name row when there is no preview.
  */
 @Composable
 fun InputFileResource(
@@ -76,6 +86,8 @@ fun InputFileResource(
     supportingText: List<SupportingTextData>? = null,
     legendData: LegendData? = null,
     isRequired: Boolean = false,
+    preview: (@Composable () -> Unit)? = null,
+    onFileClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val focusRequester = remember { FocusRequester() }
@@ -179,8 +191,25 @@ fun InputFileResource(
                     }
                 }
                 LOADED, MISSING -> {
+                    val showPreview = uploadFileState == LOADED && preview != null
+                    if (showPreview) {
+                        Box(
+                            modifier =
+                                Modifier
+                                    .padding(top = Spacing.Spacing8, bottom = Spacing.Spacing4)
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(Radius.S))
+                                    .clickableIfNotNull(onFileClick)
+                                    .testTag(INPUT_FILE_TEST_TAG + PREVIEW_TEST_TAG),
+                        ) {
+                            preview()
+                        }
+                    }
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .clickableIfNotNull(onFileClick.takeUnless { showPreview }),
                         horizontalArrangement = spacedBy(2.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -219,6 +248,12 @@ fun InputFileResource(
         inputStyle = inputStyle,
     )
 }
+
+/**
+ * Only adds the click semantics when there is a callback: a disabled clickable still merges the
+ * semantics of its children, which would hide their test tags and texts.
+ */
+private fun Modifier.clickableIfNotNull(onClick: (() -> Unit)?): Modifier = if (onClick != null) clickable(onClick = onClick) else this
 
 enum class UploadFileState {
     ADD,

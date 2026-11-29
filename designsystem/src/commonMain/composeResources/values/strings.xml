@@ -59,6 +59,8 @@
     <string name="navigate_back">Back</string>
     <string name="share">Share</string>
     <string name="download">Download</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
     <string name="close">Close</string>
     <string name="show_details">Show details</string>
     <string name="more_options">More options</string>
