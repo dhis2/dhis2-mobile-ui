@@ -7,6 +7,7 @@ import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.pdf.PdfRenderer
 import android.media.ExifInterface
+import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
 import android.os.ParcelFileDescriptor
@@ -18,6 +19,7 @@ import org.hisp.dhis.mobile.ui.designsystem.component.filepreview.FilePreviewTyp
 import java.io.File
 import java.io.FileNotFoundException
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.roundToInt
 
 /**
@@ -34,8 +36,8 @@ internal class AndroidFilePreviewGenerator(
         when (type) {
             FilePreviewType.IMAGE -> decodeImage(source, maxSizePx)
             FilePreviewType.PDF -> renderFirstPdfPage(source, maxSizePx)
-            // Video frames come with the video and audio generators.
-            FilePreviewType.VIDEO, FilePreviewType.AUDIO -> null
+            FilePreviewType.VIDEO -> videoFrame(source, maxSizePx)
+            FilePreviewType.AUDIO -> null
         }?.asImageBitmap()
 
     override suspend fun mediaInfo(
@@ -44,13 +46,16 @@ internal class AndroidFilePreviewGenerator(
     ): MediaInfo =
         when (type) {
             FilePreviewType.PDF -> MediaInfo(pageCount = openPdf(source) { it.pageCount })
-            else -> MediaInfo()
+            FilePreviewType.VIDEO, FilePreviewType.AUDIO -> MediaInfo(durationMs = withRetriever(source) { it.durationMs() })
+            FilePreviewType.IMAGE -> MediaInfo()
         }
 
+    override fun audioPlayer(source: FileSource): AudioPlayer = AndroidAudioPlayer(context, source)
+
     override suspend fun fileStamp(source: FileSource): FileStamp? {
-        val uri = contentUri(source)
+        val uri = source.contentUri()
         if (uri == null) {
-            val file = File(filePath(source))
+            val file = File(source.filePath())
             return if (file.isFile) FileStamp(file.length(), file.lastModified()) else null
         }
         // Without a modification date a changed file cannot be told apart: do not cache it.
@@ -114,6 +119,38 @@ internal class AndroidFilePreviewGenerator(
             }
         }
 
+    /** A frame about one second in (or halfway, for shorter clips), avoiding black first frames. */
+    private fun videoFrame(
+        source: FileSource,
+        maxSizePx: Int,
+    ): Bitmap? =
+        withRetriever(source) { retriever ->
+            val timeUs = min(FRAME_TIME_US, (retriever.durationMs() ?: 0L) * 1000 / 2)
+            val frame =
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+                    retriever.getScaledFrameAtTime(timeUs, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, maxSizePx, maxSizePx)
+                } else {
+                    retriever.getFrameAtTime(timeUs, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)
+                }
+            frame?.scaledToFit(maxSizePx)
+        }
+
+    private fun <T> withRetriever(
+        source: FileSource,
+        block: (MediaMetadataRetriever) -> T,
+    ): T {
+        val retriever = MediaMetadataRetriever()
+        try {
+            val uri = source.contentUri()
+            if (uri != null) retriever.setDataSource(context, uri) else retriever.setDataSource(source.filePath())
+            return block(retriever)
+        } finally {
+            retriever.release()
+        }
+    }
+
+    private fun MediaMetadataRetriever.durationMs(): Long? = extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()
+
     /** Password-protected PDFs make PdfRenderer throw a SecurityException, handled by the caller. */
     private fun <T> openPdf(
         source: FileSource,
@@ -121,20 +158,23 @@ internal class AndroidFilePreviewGenerator(
     ): T = PdfRenderer(open(source)).use(block)
 
     private fun open(source: FileSource): ParcelFileDescriptor {
-        val uri = contentUri(source)
+        val uri = source.contentUri()
         return if (uri != null) {
             context.contentResolver.openFileDescriptor(uri, "r")
                 ?: throw FileNotFoundException("No file descriptor for $uri")
         } else {
-            ParcelFileDescriptor.open(File(filePath(source)), ParcelFileDescriptor.MODE_READ_ONLY)
+            ParcelFileDescriptor.open(File(source.filePath()), ParcelFileDescriptor.MODE_READ_ONLY)
         }
     }
 
-    private fun contentUri(source: FileSource): Uri? = if (source.path.startsWith("content://")) Uri.parse(source.path) else null
-
-    private fun filePath(source: FileSource): String =
-        if (source.path.startsWith("file://")) Uri.parse(source.path).path.orEmpty() else source.path
+    private companion object {
+        const val FRAME_TIME_US = 1_000_000L
+    }
 }
+
+internal fun FileSource.contentUri(): Uri? = if (path.startsWith("content://")) Uri.parse(path) else null
+
+internal fun FileSource.filePath(): String = if (path.startsWith("file://")) Uri.parse(path).path.orEmpty() else path
 
 /** Largest power of two that keeps both sides of the decoded image at or above [maxSizePx]. */
 internal fun sampleSize(

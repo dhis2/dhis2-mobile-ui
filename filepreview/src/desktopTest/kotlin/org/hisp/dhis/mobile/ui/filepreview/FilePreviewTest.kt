@@ -1,17 +1,24 @@
 package org.hisp.dhis.mobile.ui.filepreview
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onChildren
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
 import org.junit.Rule
 import org.junit.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 // Test tags of the designsystem composables, which are internal to that module.
 private const val THUMBNAIL_TAG = "FILE_PREVIEW_THUMBNAIL"
@@ -93,5 +100,47 @@ class FilePreviewTest {
         rule.onNodeWithTag(THUMBNAIL_TAG).assertExists()
         rule.waitForIdle()
         assertEquals(0, generator.thumbnailCalls)
+    }
+
+    @Test
+    fun audioShowsThePlayerWithItsDuration() {
+        val generator = FakeFilePreviewGenerator(mediaInfo = MediaInfo(durationMs = 195_000))
+        setPreview(FileSource("/files/interview.mp3"), generator)
+
+        rule.waitUntilAtLeastOneExists(hasText("0:00 / 3:15"), TIMEOUT_MS)
+        rule.onNodeWithContentDescription("Play").performClick()
+        rule.onNodeWithContentDescription("Pause").assertExists()
+        assertTrue(generator.audioPlayer!!.isPlaying)
+    }
+
+    @Test
+    fun audioKeepsThePlaceholderWhenItCannotBePlayed() {
+        val generator = FakeFilePreviewGenerator(mediaInfo = MediaInfo(durationMs = 1_000)).apply { audioPlayer = null }
+        setPreview(FileSource("/files/interview.mp3"), generator)
+
+        rule.waitUntil(TIMEOUT_MS) { generator.mediaInfoCalls == 1 }
+        rule.waitForIdle()
+        rule.onNodeWithTag(PLACEHOLDER_TAG).assertExists()
+    }
+
+    @Test
+    fun audioPlayerIsReleasedWhenThePreviewLeaves() {
+        val generator = FakeFilePreviewGenerator(mediaInfo = MediaInfo(durationMs = 1_000))
+        var show by mutableStateOf(true)
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalFilePreviewGenerator provides generator,
+                LocalThumbnailCache provides ThumbnailCache(),
+            ) {
+                if (show) FilePreview(FileSource("/files/interview.mp3"))
+            }
+        }
+        rule.waitUntilAtLeastOneExists(hasContentDescription("Play"), TIMEOUT_MS)
+        rule.onNodeWithContentDescription("Play").performClick()
+
+        show = false
+        rule.waitForIdle()
+
+        assertTrue(generator.audioPlayer!!.released)
     }
 }

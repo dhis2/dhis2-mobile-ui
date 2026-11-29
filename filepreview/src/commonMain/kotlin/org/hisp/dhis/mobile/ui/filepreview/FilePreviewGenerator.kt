@@ -36,6 +36,12 @@ internal interface FilePreviewGenerator {
 
     /** Size and modification date of the file, or null when they cannot be read. */
     suspend fun fileStamp(source: FileSource): FileStamp?
+
+    /**
+     * Player for an audio file, or null when the platform cannot play it. Must not touch the
+     * file: it is called during composition.
+     */
+    fun audioPlayer(source: FileSource): AudioPlayer?
 }
 
 /** Generator that previews nothing, used until a platform has its own implementation. */
@@ -52,6 +58,8 @@ internal object UnsupportedFilePreviewGenerator : FilePreviewGenerator {
     ): MediaInfo = MediaInfo()
 
     override suspend fun fileStamp(source: FileSource): FileStamp? = null
+
+    override fun audioPlayer(source: FileSource): AudioPlayer? = null
 }
 
 /** Platform generator used by default. Composable because some platforms need the context. */

@@ -17,6 +17,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 
 @RunWith(AndroidJUnit4::class)
 class AndroidFilePreviewGeneratorTest {
@@ -27,6 +29,86 @@ class AndroidFilePreviewGeneratorTest {
     @After
     fun tearDown() {
         dir.deleteRecursively()
+    }
+
+    @Test
+    fun videoThumbnailIsAFrameAndInfoHasTheDuration() =
+        runTest {
+            val file = File(dir, "clip.mp4").also { TestMedia.writeVideo(it, frames = 30, fps = 15) }
+            val source = FileSource(file.path)
+
+            val thumbnail = generator.thumbnail(source, FilePreviewType.VIDEO, maxSizePx = 160)
+            val info = generator.mediaInfo(source, FilePreviewType.VIDEO)
+
+            assertNotNull(thumbnail)
+            assertEquals(160, maxOf(thumbnail!!.width, thumbnail.height))
+            assertDurationAbout(2_000, info.durationMs)
+        }
+
+    @Test
+    fun audioHasDurationAndNoThumbnail() =
+        runTest {
+            val file = File(dir, "note.m4a").also { TestMedia.writeAudio(it, seconds = 2) }
+            val source = FileSource(file.path)
+
+            assertNull(generator.thumbnail(source, FilePreviewType.AUDIO, maxSizePx = 160))
+            assertDurationAbout(2_000, generator.mediaInfo(source, FilePreviewType.AUDIO).durationMs)
+        }
+
+    @Test
+    fun brokenVideoEndsUnavailable() =
+        runTest {
+            val file = File(dir, "broken.mp4").apply { writeText("not a video") }
+
+            assertEquals(FilePreviewState.Unavailable, loadFilePreview(FileSource(file.path), FilePreviewType.VIDEO, 160, generator))
+        }
+
+    @Test
+    fun audioPlayerPlaysToTheEnd() {
+        val file = File(dir, "short.m4a").also { TestMedia.writeAudio(it, seconds = 1) }
+        val player = generator.audioPlayer(FileSource(file.path))
+        val completed = CountDownLatch(1)
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+
+        instrumentation.runOnMainSync {
+            player.onCompletion = { completed.countDown() }
+            player.play()
+        }
+
+        assertTrue("Audio did not finish", completed.await(10, TimeUnit.SECONDS))
+        instrumentation.runOnMainSync {
+            assertDurationAbout(1_000, player.durationMs)
+            player.release()
+        }
+    }
+
+    @Test
+    fun audioPlayerReportsMissingFiles() {
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        lateinit var controller: AudioPlaybackController
+
+        instrumentation.runOnMainSync {
+            val player = generator.audioPlayer(FileSource(File(dir, "missing.m4a").path))
+            controller = AudioPlaybackController(player, AudioPlaybackCoordinator())
+            controller.play()
+        }
+
+        // The error may come synchronously or from the asynchronous preparation.
+        var hasError = false
+        repeat(50) {
+            instrumentation.runOnMainSync { hasError = controller.hasError && !controller.isPlaying }
+            if (hasError) return@repeat
+            Thread.sleep(100)
+        }
+        assertTrue(hasError)
+    }
+
+    private fun assertDurationAbout(
+        expectedMs: Long,
+        actualMs: Long?,
+    ) {
+        assertNotNull(actualMs)
+        assertTrue("Duration $actualMs ms, expected about $expectedMs ms", kotlin.math.abs(actualMs!! - expectedMs) <= 150)
     }
 
     @Test

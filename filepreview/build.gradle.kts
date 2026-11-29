@@ -47,6 +47,7 @@ kotlin {
             api(project(":designsystem"))
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.compose.components.resources)
+            implementation(libs.jetbrains.lifecycle.runtime.compose)
         }
 
         commonTest.dependencies {
