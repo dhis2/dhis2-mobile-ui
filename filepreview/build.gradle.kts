@@ -19,6 +19,11 @@ kotlin {
         compileSdk = (findProperty("android.compileSdk") as String).toInt()
         minSdk = (findProperty("android.minSdk") as String).toInt()
 
+        // Compose resources (strings) are packaged as Android assets.
+        androidResources {
+            enable = true
+        }
+
         lint {
             abortOnError = false
             warningsAsErrors = false
@@ -35,6 +40,18 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(project(":designsystem"))
+            implementation(libs.kotlinx.coroutines.core)
+            implementation(libs.compose.components.resources)
+        }
+
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+            implementation(libs.kotlinx.coroutines.test)
+        }
+
+        getByName("desktopTest").dependencies {
+            implementation(libs.compose.ui.test.junit4)
+            implementation(compose.desktop.currentOs)
         }
     }
 }
