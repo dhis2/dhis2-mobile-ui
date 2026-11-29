@@ -176,19 +176,6 @@ internal fun FileSource.contentUri(): Uri? = if (path.startsWith("content://")) 
 
 internal fun FileSource.filePath(): String = if (path.startsWith("file://")) Uri.parse(path).path.orEmpty() else path
 
-/** Largest power of two that keeps both sides of the decoded image at or above [maxSizePx]. */
-internal fun sampleSize(
-    width: Int,
-    height: Int,
-    maxSizePx: Int,
-): Int {
-    var sample = 1
-    while (max(width, height) / (sample * 2) >= maxSizePx) {
-        sample *= 2
-    }
-    return sample
-}
-
 private fun Bitmap.scaledToFit(maxSizePx: Int): Bitmap {
     val largestSide = max(width, height)
     if (largestSide <= maxSizePx) return this

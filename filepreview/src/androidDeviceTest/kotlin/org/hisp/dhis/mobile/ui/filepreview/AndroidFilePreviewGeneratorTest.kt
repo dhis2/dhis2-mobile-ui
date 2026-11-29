@@ -201,13 +201,6 @@ class AndroidFilePreviewGeneratorTest {
             assertTrue(before != generator.fileStamp(source))
         }
 
-    @Test
-    fun sampleSizeKeepsTheImageAboveTheRequestedSize() {
-        assertEquals(1, sampleSize(400, 200, 300))
-        assertEquals(2, sampleSize(400, 200, 200))
-        assertEquals(4, sampleSize(4000, 3000, 960))
-    }
-
     private fun writeImage(
         name: String,
         width: Int,

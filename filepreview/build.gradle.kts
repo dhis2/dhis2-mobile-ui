@@ -61,6 +61,10 @@ kotlin {
             implementation(libs.kotlinx.coroutines.test)
         }
 
+        getByName("desktopMain").dependencies {
+            implementation(libs.pdfbox)
+        }
+
         getByName("desktopTest").dependencies {
             implementation(libs.compose.ui.test.junit4)
             implementation(compose.desktop.currentOs)
