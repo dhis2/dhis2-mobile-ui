@@ -3,6 +3,7 @@
 rootProject.name = "mobile-ui"
 
 include(":designsystem")
+include(":filepreview")
 include(":showcaseApp")
 include(":androidApp")
 includeBuild("convention-plugins")
