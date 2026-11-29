@@ -28,8 +28,8 @@ private val sampleFiles =
         SampleFile("PDF", "sample_report.pdf", "application/pdf", "3kb"),
         SampleFile("Video", "sample_video.mp4", "video/mp4", "446kb"),
         SampleFile("Audio", "sample_audio.m4a", "audio/mp4", "50kb"),
-        // Same audio twice, to try that playing one pauses the other.
-        SampleFile("Second audio", "sample_audio.m4a", "audio/mp4", "50kb"),
+        // WAV also plays on desktop, where javax.sound cannot read M4A. Playing it pauses the M4A.
+        SampleFile("Audio (WAV)", "sample_audio.wav", "audio/wav", "129kb"),
     )
 
 /** InputFileResource with real previews of bundled sample files. */
