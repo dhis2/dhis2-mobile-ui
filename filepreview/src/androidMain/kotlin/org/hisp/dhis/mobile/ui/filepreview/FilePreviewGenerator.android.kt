@@ -1,4 +1,11 @@
 package org.hisp.dhis.mobile.ui.filepreview
 
-// The Android generator comes with the image, PDF, video and audio implementations.
-internal actual fun defaultFilePreviewGenerator(): FilePreviewGenerator = UnsupportedFilePreviewGenerator
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+
+@Composable
+internal actual fun rememberDefaultFilePreviewGenerator(): FilePreviewGenerator {
+    val context = LocalContext.current.applicationContext
+    return remember(context) { AndroidFilePreviewGenerator(context) }
+}

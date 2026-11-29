@@ -24,6 +24,11 @@ kotlin {
             enable = true
         }
 
+        // PdfRenderer and BitmapFactory need a real device: generators are tested on one.
+        withDeviceTest {
+            instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        }
+
         lint {
             abortOnError = false
             warningsAsErrors = false
@@ -46,6 +51,12 @@ kotlin {
 
         commonTest.dependencies {
             implementation(kotlin("test"))
+            implementation(libs.kotlinx.coroutines.test)
+        }
+
+        getByName("androidDeviceTest").dependencies {
+            implementation(libs.androidx.test.runner)
+            implementation(libs.androidx.test.ext.junit)
             implementation(libs.kotlinx.coroutines.test)
         }
 

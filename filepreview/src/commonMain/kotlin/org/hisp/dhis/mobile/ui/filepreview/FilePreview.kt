@@ -38,7 +38,7 @@ fun FilePreview(
         source = source,
         type = type,
         maxSizePx = maxSizePx,
-        generator = LocalFilePreviewGenerator.current,
+        generator = LocalFilePreviewGenerator.current ?: rememberDefaultFilePreviewGenerator(),
         cache = LocalThumbnailCache.current,
     )
 

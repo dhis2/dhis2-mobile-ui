@@ -1,5 +1,6 @@
 package org.hisp.dhis.mobile.ui.filepreview
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.ImageBitmap
 import org.hisp.dhis.mobile.ui.designsystem.component.filepreview.FilePreviewType
@@ -53,8 +54,9 @@ internal object UnsupportedFilePreviewGenerator : FilePreviewGenerator {
     override suspend fun fileStamp(source: FileSource): FileStamp? = null
 }
 
-/** Platform generator used by default. */
-internal expect fun defaultFilePreviewGenerator(): FilePreviewGenerator
+/** Platform generator used by default. Composable because some platforms need the context. */
+@Composable
+internal expect fun rememberDefaultFilePreviewGenerator(): FilePreviewGenerator
 
-/** Lets tests and previews swap the platform generator for a fake one. */
-internal val LocalFilePreviewGenerator = staticCompositionLocalOf { defaultFilePreviewGenerator() }
+/** Lets tests and previews swap the platform generator for a fake one. Null = platform default. */
+internal val LocalFilePreviewGenerator = staticCompositionLocalOf<FilePreviewGenerator?> { null }
