@@ -60,6 +60,18 @@ To incorporate the DHIS2 Mobile Design System into your project:
 
 ---
 
+## Stability
+
+The `designsystem` module uses a Compose compiler stability configuration (`designsystem/stability_config.conf`) so that components can skip recomposition when their inputs have not changed. The following types are treated as stable:
+
+- Kotlin collections (`List`, `Map`, `Set`, …)
+- `IntRange`
+- `androidx.compose.ui.autofill.ContentType`
+
+This is a contract with callers: **do not mutate a collection after passing it to a design system component**. Pass immutable instances (e.g. `listOf(...)`, `map { ... }`), and to update the UI pass a new instance instead of modifying an existing `MutableList`/`MutableMap` in place. Otherwise, the component may skip recomposition and show stale data.
+
+---
+
 For more information or feedback, please visit the [DHIS2 Community of Practice](https://community.dhis2.org/c/development/10).
 
 ---

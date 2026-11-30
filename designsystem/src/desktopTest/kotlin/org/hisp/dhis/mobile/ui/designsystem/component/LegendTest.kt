@@ -7,6 +7,7 @@ import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import org.hisp.dhis.mobile.ui.designsystem.theme.SurfaceColor
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
@@ -46,5 +47,25 @@ class LegendTest {
         }
 
         rule.onNodeWithTag("LEGEND").assertHasNoClickAction()
+    }
+
+    @Test
+    fun legendDataWithSameArgumentsShouldBeEqual() {
+        fun legendData() =
+            LegendData(
+                SurfaceColor.CustomGreen,
+                "Legend",
+                popUpLegendDescriptionData =
+                    listOf(
+                        LegendDescriptionData(
+                            color = SurfaceColor.CustomGreen,
+                            text = "Item 1",
+                            range = 0..300,
+                        ),
+                    ),
+            )
+
+        assertEquals(legendData(), legendData())
+        assertEquals(legendData().hashCode(), legendData().hashCode())
     }
 }
