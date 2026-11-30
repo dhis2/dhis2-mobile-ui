@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
+
 version = rootProject.version
 group = rootProject.group
 
@@ -37,10 +39,22 @@ kotlin {
 
     jvm("desktop")
 
-    // No framework binaries yet: a second static framework next to the designsystem one would
-    // ship two copies of the Kotlin and Compose runtimes. The umbrella framework comes later.
-    iosArm64()
-    iosSimulatorArm64()
+    val xcf = XCFramework()
+
+    // Exports designsystem so this framework is the umbrella: an iOS app that needs previews
+    // links only filepreview.xcframework, never both, or it would ship two copies of the Kotlin
+    // and Compose runtimes with incompatible types.
+    listOf(
+        iosArm64(),
+        iosSimulatorArm64(),
+    ).forEach {
+        it.binaries.framework {
+            baseName = "filepreview"
+            isStatic = true
+            export(project(":designsystem"))
+            xcf.add(this)
+        }
+    }
 
     sourceSets {
         commonMain.dependencies {
