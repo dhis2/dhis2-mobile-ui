@@ -1,96 +1,85 @@
 # DHIS2 Mobile UI
 
 [![Maven Central](https://img.shields.io/maven-central/v/org.hisp.dhis.mobile/designsystem?label=maven%20central)](https://central.sonatype.com/artifact/org.hisp.dhis.mobile/designsystem)
+[![CI](https://github.com/dhis2/dhis2-mobile-ui/actions/workflows/github-ci.yml/badge.svg?branch=main)](https://github.com/dhis2/dhis2-mobile-ui/actions/workflows/github-ci.yml)
 [![KDoc link](https://img.shields.io/badge/API_reference-KDoc-blue)](https://dhis2.github.io/dhis2-mobile-ui/api/)
+![Platforms](https://img.shields.io/badge/platforms-Android%20%C2%B7%20Desktop%20%C2%B7%20iOS-lightgrey)
 
-Dhis2 Mobile UI library documentation, installation and usage is explained in [DHIS2 Developer portal](https://developers.dhis2.org/docs/mobile/mobile-ui/overview)
+----
 
-## Compose Compiler Reports
+The DHIS2 mobile design system, built with
+[Compose Multiplatform](https://www.jetbrains.com/lp/compose-multiplatform/). It provides the
+theme and the UI components used to build DHIS2 mobile apps.
 
-The Compose Compiler plugin can generate reports / metrics around certain compose-specific concepts
-that can be useful to understand what is happening with some of your compose code at a fine-grained
-level.
-You can read more about
-it [here](https://github.com/androidx/androidx/blob/androidx-main/compose/compiler/design/compiler-metrics.md).
+## Supported platforms
 
-To generate the reports / metrics, run the following Gradle command
+| Platform | Target                           |
+|----------|----------------------------------|
+| Android  | minSdk 23                        |
+| Desktop  | JVM                              |
+| iOS      | `iosArm64`, `iosSimulatorArm64`  |
 
-```shell
-./gradlew assembleDebug -PenableComposeCompilerReports=true
-```
+## Installation
 
-This would generate the output at `<module>/build/compose_metrics`
-
-## Screenshot Testing
-
-We are using [Paparazzi](https://cashapp.github.io/paparazzi/) for screenshot testing.
-
-### Screenshot testing
+Add the dependency to your module's `build.gradle.kts`:
 
 ```kotlin
-class InputChipSnapshotTest {
-
-  @get:Rule
-  val paparazzi = paparazzi()
-
-  @Test
-  fun launchChip() {
-    paparazzi.snapshot {
-      ColumnComponentContainer {
-        InputChip(label = "Label", selected = false, badge = "3")
-        InputChip(label = "Label", selected = true, badge = "3")
-      }
-    }
-  }
+dependencies {
+    implementation("org.hisp.dhis.mobile:designsystem:<version>")
 }
 ```
 
-### Running tests
+The latest version is shown in the Maven Central badge above. For platform-specific artifacts and
+the dependencies the library provides, see
+[Getting started](https://developers.dhis2.org/docs/mobile/mobile-ui/getting-started).
 
-`./gradlew designsystem:testAndroidHostTest`
+## Usage
 
-Runs tests and generates an HTML report at `/build/reports/paparazzi/` showing all test runs
-and snapshots.
+Wrap your content in `DHIS2Theme` and use the components:
 
-### Verifying golden images
+```kotlin
+DHIS2Theme {
+    Button(
+        text = "Save",
+        style = ButtonStyle.FILLED,
+        onClick = { /* ... */ },
+    )
+}
+```
 
-`./gradlew designsystem:verifyPaparazziAndroidMain`
+## Showcase app
 
-Runs screenshot tests and verifies them against committed golden images. Failures generate diffs
-at `/build/paparazzi/failures`.
+The showcase app shows every component in the library.
 
-### Updating golden images (CI only)
+![Showcase app](docs/resources/showcase.png)
 
-Golden images are generated and committed by GitHub Actions, not locally.
+**Download:** the Android APK is attached to the assets of each
+[GitHub release](https://github.com/dhis2/dhis2-mobile-ui/releases). A desktop JAR will be
+available from the releases soon.
 
-1. Push your screenshot test changes your working a branch.
-2. Run the **Generate Paparazzi Golden Images** workflow from the Actions tab in GitHub.
-3. If verification fails, the workflow records new images, re-runs verification, and commits the
-   updated snapshots to the same branch.
-4. Re-run CI (or `./gradlew designsystem:verifyPaparazziAndroidMain` locally) to confirm everything is green.
+**Run from source:**
 
-If you cannot trigger workflows on the upstream repository, run the workflow on your fork branch and include the generated snapshot commit in your pull request.
+- Android: `./gradlew androidApp:installDebug`
+- Desktop: `./gradlew showcaseApp:run`
+- iOS: open `iosApp/iosApp.xcodeproj` in Xcode and run the `iosApp` scheme
 
-# Documentation
+For the full guide, see the
+[Showcase application](https://developers.dhis2.org/docs/mobile/mobile-ui/showcase-application)
+page in the developer portal.
 
-The Mobile UI documentation is integrated in the [developer portal](https://developers.dhis2.org/). It 
-uses [Docusaurus](https://docusaurus.io), a modern tool to build documentation pages.
+## Links
 
-The documentation is written in Markdown. The sidebar is automatically generated based on the metadata 
-of the different files. It follows the rules explained in the [autogenerated sidebar docs](https://docusaurus.io/docs/next/sidebar/autogenerated#autogenerated-sidebar-metadata). 
-In short, every file must have a `sidebar_position` label at the beginning of the document, which 
-defines the position of the document relative to its folder. Then, each folder has a `_category_.yml` 
-file, which has a `position` property defining the position of that folder relative to its parent folder.
+- [Developer portal](https://developers.dhis2.org/docs/mobile/mobile-ui/overview): guides and documentation
+- [API reference (KDoc)](https://dhis2.github.io/dhis2-mobile-ui/api/)
+- [Development guide](docs/development.md): screenshot testing, Compose compiler reports and
+  writing the docs
 
-It is possible to nest as many folders as desired following that pattern.
+## Repository structure
 
-## Testing
-
-It is possible to build the Developers portal documentation to test your changes.
-
-Steps to test:
-1. Do the changes in the Mobile UI docs and push them to a branch in github.
-2. Download the [Deverlopers portal repository](https://github.com/dhis2/developer-portal).
-3. Change the branch in the Mobile UI block in the file `docs-migrate.js` to point to your branch.
-4. Follow the instructions in [CONTRIBUTING](https://github.com/dhis2/developer-portal/blob/main/CONTRIBUTING.md) 
-to build the docs.
+| Directory      | Contents                                                    |
+|----------------|-------------------------------------------------------------|
+| `designsystem/` | The design system library published to Maven Central       |
+| `showcaseApp/`  | Shared showcase app code (Android, Desktop and iOS)        |
+| `androidApp/`   | Android entry point for the showcase app                   |
+| `iosApp/`       | Xcode project, the iOS entry point for the showcase app    |
+| `docs/`         | Documentation published in the DHIS2 developer portal      |

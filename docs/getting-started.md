@@ -24,13 +24,16 @@ the [DHIS2 UI documentation](https://ui.dhis2.nu/).
 
 ## 1. Installation
 
+Replace `<version>` in the snippets below with the latest version published on
+[Maven Central](https://central.sonatype.com/artifact/org.hisp.dhis.mobile/designsystem).
+
 ### Android
 
 In the module **build.gradle.kts**:
 
 ```kotlin
 dependencies {
-    implementation("org.hisp.dhis.mobile:designsystem-android:0.4.1")
+    implementation("org.hisp.dhis.mobile:designsystem-android:<version>")
 }
 ```
 
@@ -40,7 +43,7 @@ In the module **build.gradle.kts**:
 
 ```kotlin
 dependencies {
-    implementation("org.hisp.dhis.mobile:designsystem-desktop:0.4.1")
+    implementation("org.hisp.dhis.mobile:designsystem-desktop:<version>")
 }
 ```
 
@@ -50,7 +53,7 @@ In the module **build.gradle.kts**:
 
 ```kotlin
 dependencies {
-    implementation("org.hisp.dhis.mobile:designsystem:0.4.1")
+    implementation("org.hisp.dhis.mobile:designsystem:<version>")
 }
 ```
 

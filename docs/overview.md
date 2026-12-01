@@ -8,14 +8,13 @@ sidebar_position: 1
 
 **DHIS2 Mobile UI library** is an open source design system based
 on [Compose multiplatform](https://www.jetbrains.com/lp/compose-multiplatform/), a modern UI toolkit
-that enables building user interfaces across multiple platforms, including Android and desktop,
-using a single codebase. This library simplifies the development process by allowing developers to
-write Compose UI code once and target both Android and desktop platforms with minimal changes.
+that enables building user interfaces across multiple platforms, including Android, desktop and
+iOS, using a single codebase. This library simplifies the development process by allowing
+developers to write Compose UI code once and target all of these platforms with minimal changes.
 
 ## Targets
 
-This library currently supports **desktop** and **Android** targets, in the next versions it will
-support **iOS**.
+This library supports **Android**, **desktop** and **iOS** targets.
 
 ### Android
 **DHIS2 Mobile UI library** provides native support for Android. When targeting Android, you can
@@ -33,6 +32,12 @@ If your project uses Java and XML layouts, you can still integrate the library b
 **DHIS2 Mobile UI library** also supports desktop applications. When targeting desktop, you use a
 similar set of Compose APIs, but with desktop-specific configuration. It is designed to work
 exclusively with Kotlin Multiplatform (KMP) projects.
+
+### iOS
+
+**DHIS2 Mobile UI library** supports iOS devices (`iosArm64`) and the iOS simulator on Apple
+silicon Macs (`iosSimulatorArm64`). As with desktop, you use it from the shared code of a Kotlin
+Multiplatform (KMP) project, and Compose Multiplatform renders the components on iOS.
 
 ## Feedback and Contributions
 
