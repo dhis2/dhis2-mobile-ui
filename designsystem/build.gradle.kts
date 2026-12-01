@@ -82,6 +82,10 @@ kotlin {
     }
 }
 
+composeCompiler {
+    stabilityConfigurationFiles.add(layout.projectDirectory.file("stability_config.conf"))
+}
+
 // Keep exposing compose resources as Android resources: consumers such as the Capture app use
 // them through R (e.g. R.string.date_birth, R.font.roboto_regular).
 androidComponents {

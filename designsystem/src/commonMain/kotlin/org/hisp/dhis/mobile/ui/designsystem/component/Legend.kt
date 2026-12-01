@@ -243,5 +243,12 @@ data class LegendData
         val color: Color,
         val title: String,
         val popUpLegendDescriptionData: List<LegendDescriptionData>? = null,
-        val windowInsets: @Composable () -> WindowInsets = { BottomSheetShellDefaults.windowInsets() },
+        val windowInsets: @Composable () -> WindowInsets = defaultLegendWindowInsets,
     )
+
+/**
+ * Shared default for [LegendData.windowInsets] so that two [LegendData] instances built with the
+ * same arguments are equal (a lambda literal default would create a new instance per call).
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+private val defaultLegendWindowInsets: @Composable () -> WindowInsets = { BottomSheetShellDefaults.windowInsets() }
