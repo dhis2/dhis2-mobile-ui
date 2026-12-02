@@ -42,7 +42,8 @@ import kotlin.math.roundToLong
  * - images decoded with UIImage (backed by ImageIO) and downscaled with Skia;
  * - PDFs with PDFKit, which renders the thumbnail at the target size directly;
  * - video frames with AVFoundation, which also scales while decoding;
- * - audio playback with AVFoundation (see [IosAudioPlayer]); no waveform thumbnail.
+ * - audio playback with AVFoundation (see [IosAudioPlayer]); no waveform thumbnail;
+ * - video playback with AVPlayer (see [IosVideoPlayer]).
  */
 internal class IosFilePreviewGenerator : FilePreviewGenerator {
     override suspend fun thumbnail(
@@ -75,6 +76,8 @@ internal class IosFilePreviewGenerator : FilePreviewGenerator {
     }
 
     override fun audioPlayer(source: FileSource): AudioPlayer = IosAudioPlayer(source)
+
+    override fun videoPlayer(source: FileSource): VideoPlayer = IosVideoPlayer(source)
 
     private fun imageThumbnail(
         source: FileSource,

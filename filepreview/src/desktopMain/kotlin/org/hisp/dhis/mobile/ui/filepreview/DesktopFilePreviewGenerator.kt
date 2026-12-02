@@ -52,6 +52,9 @@ internal class DesktopFilePreviewGenerator : FilePreviewGenerator {
 
     override fun audioPlayer(source: FileSource): AudioPlayer? = if (source.isPlayableAudio()) DesktopAudioPlayer(source.file()) else null
 
+    // Video playback on desktop is not supported yet: the thumbnail stays.
+    override fun videoPlayer(source: FileSource): VideoPlayer? = null
+
     /** Reads only every n-th pixel of large images, so they are never decoded at full size. */
     private fun readImage(
         file: File,

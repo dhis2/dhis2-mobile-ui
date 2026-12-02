@@ -42,6 +42,12 @@ internal interface FilePreviewGenerator {
      * file: it is called during composition.
      */
     fun audioPlayer(source: FileSource): AudioPlayer?
+
+    /**
+     * Player for a video file, or null when the platform cannot play it. Must not touch the
+     * file: it is called during composition.
+     */
+    fun videoPlayer(source: FileSource): VideoPlayer?
 }
 
 /** Generator that previews nothing, used until a platform has its own implementation. */
@@ -60,6 +66,8 @@ internal object UnsupportedFilePreviewGenerator : FilePreviewGenerator {
     override suspend fun fileStamp(source: FileSource): FileStamp? = null
 
     override fun audioPlayer(source: FileSource): AudioPlayer? = null
+
+    override fun videoPlayer(source: FileSource): VideoPlayer? = null
 }
 
 /** Platform generator used by default. Composable because some platforms need the context. */

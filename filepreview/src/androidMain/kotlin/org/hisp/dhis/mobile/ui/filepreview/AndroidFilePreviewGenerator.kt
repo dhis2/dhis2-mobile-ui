@@ -52,6 +52,8 @@ internal class AndroidFilePreviewGenerator(
 
     override fun audioPlayer(source: FileSource): AudioPlayer = AndroidAudioPlayer(context, source)
 
+    override fun videoPlayer(source: FileSource): VideoPlayer = AndroidVideoPlayer(context, source)
+
     override suspend fun fileStamp(source: FileSource): FileStamp? {
         val uri = source.contentUri()
         if (uri == null) {

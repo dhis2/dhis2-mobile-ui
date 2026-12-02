@@ -40,6 +40,8 @@ internal class FakeFilePreviewGenerator(
     var audioPlayer: FakeAudioPlayer? = FakeAudioPlayer()
 
     override fun audioPlayer(source: FileSource): AudioPlayer? = audioPlayer
+
+    override fun videoPlayer(source: FileSource): VideoPlayer? = null
 }
 
 /** Player that only records what it is asked to do. */

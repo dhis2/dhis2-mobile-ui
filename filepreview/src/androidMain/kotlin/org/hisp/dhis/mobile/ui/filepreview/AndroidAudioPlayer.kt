@@ -8,11 +8,13 @@ import android.media.MediaPlayer
  * [AudioPlayer] backed by [MediaPlayer]. The player is created and prepared asynchronously on
  * the first [play], so building it during composition does no I/O.
  */
-internal class AndroidAudioPlayer(
+internal open class AndroidAudioPlayer(
     private val context: Context,
     private val source: FileSource,
+    private val contentType: Int = AudioAttributes.CONTENT_TYPE_MUSIC,
 ) : AudioPlayer {
-    private var player: MediaPlayer? = null
+    protected var player: MediaPlayer? = null
+        private set
     private var prepared = false
     private var playWhenReady = false
     private var pendingSeekMs = 0L
@@ -54,6 +56,9 @@ internal class AndroidAudioPlayer(
         playWhenReady = false
     }
 
+    /** Hook to set up the player before it is prepared. */
+    protected open fun configure(mediaPlayer: MediaPlayer) = Unit
+
     private fun createPlayer(): MediaPlayer =
         MediaPlayer().also { mediaPlayer ->
             player = mediaPlayer
@@ -61,7 +66,7 @@ internal class AndroidAudioPlayer(
                 AudioAttributes
                     .Builder()
                     .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .setContentType(contentType)
                     .build(),
             )
             mediaPlayer.setOnPreparedListener {
@@ -75,6 +80,7 @@ internal class AndroidAudioPlayer(
                 onError?.invoke()
                 true
             }
+            configure(mediaPlayer)
             try {
                 val uri = source.contentUri()
                 if (uri != null) {
