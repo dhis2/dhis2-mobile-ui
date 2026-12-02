@@ -119,7 +119,7 @@ fun ListCard(
                 Row(horizontalArrangement = Arrangement.SpaceBetween) {
                     ListCardTitle(
                         title = listCardState.title,
-                        Modifier
+                        listCardState.title.modifier
                             .weight(1f)
                             .padding(bottom = if (listCardState.description?.text != null) Spacing.Spacing0 else Spacing4),
                     )
