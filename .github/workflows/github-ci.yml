@@ -40,6 +40,10 @@ jobs:
       - name: Kotlin checkstyle
         run: ./gradlew ktlintCheck
 
+      # Validate public API (binary compatibility)
+      - name: Check ABI compatibility
+        run: ./gradlew :designsystem:checkKotlinAbi
+
       # Run Tests Build
       - name: Run gradle tests
         run: ./gradlew desktopTest
