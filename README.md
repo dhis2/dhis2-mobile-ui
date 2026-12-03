@@ -33,6 +33,23 @@ The latest version is shown in the Maven Central badge above. For platform-speci
 the dependencies the library provides, see
 [Getting started](https://developers.dhis2.org/docs/mobile/mobile-ui/getting-started).
 
+To keep the Kotlin and Compose plugin versions in line with the design system, import the version
+catalog published with each release in your `settings.gradle.kts`:
+
+```kotlin
+dependencyResolutionManagement {
+    versionCatalogs {
+        create("dsLibs") {
+            from("org.hisp.dhis.mobile:designsystem-catalog:<version>")
+        }
+    }
+}
+```
+
+Then use `alias(dsLibs.plugins.composeMultiplatform)` and `implementation(dsLibs.designsystem)`.
+See [Getting started](https://developers.dhis2.org/docs/mobile/mobile-ui/getting-started#version-catalog)
+for everything the catalog contains.
+
 ## Usage
 
 Wrap your content in `DHIS2Theme` and use the components:
@@ -79,6 +96,7 @@ page in the developer portal.
 | Directory      | Contents                                                    |
 |----------------|-------------------------------------------------------------|
 | `designsystem/` | The design system library published to Maven Central       |
+| `designsystem-catalog/` | Gradle version catalog published with the design system |
 | `showcaseApp/`  | Shared showcase app code (Android, Desktop and iOS)        |
 | `androidApp/`   | Android entry point for the showcase app                   |
 | `iosApp/`       | Xcode project, the iOS entry point for the showcase app    |

@@ -76,6 +76,54 @@ Remove your own declarations of these libraries and use the versions that come w
 system. If you declare them yourself with a different version, Gradle resolves the highest version
 at runtime, which may not be the version you compile against.
 
+### Version catalog
+
+Gradle plugin versions are not passed along as dependencies. To keep the Kotlin, Compose compiler
+and Compose Multiplatform plugins in line with the design system, import the version catalog that
+is published with every release, with the same version as the library.
+
+In **settings.gradle.kts**:
+
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+    }
+    versionCatalogs {
+        create("dsLibs") {
+            from("org.hisp.dhis.mobile:designsystem-catalog:<version>")
+        }
+    }
+}
+```
+
+In the module **build.gradle.kts**:
+
+```kotlin
+plugins {
+    alias(dsLibs.plugins.composeCompiler)
+    alias(dsLibs.plugins.composeMultiplatform)
+}
+
+dependencies {
+    implementation(dsLibs.designsystem)
+}
+```
+
+The catalog contains:
+
+| Kind      | Aliases                                                                                                                                                                                                  |
+|-----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Versions  | `designsystem`, `kotlin`, `compose`, `composeMaterial3`, `composeMaterialIcons`                                                                                                                          |
+| Libraries | `designsystem`, `compose-runtime`, `compose-foundation`, `compose-ui`, `compose-ui-tooling-preview`, `compose-components-resources`, `compose-material3`, `compose-material-icons-extended` |
+| Bundles   | `compose-common`                                                                                                                                                                                         |
+| Plugins   | `kotlinMultiplatform`, `composeCompiler`, `composeMultiplatform`                                                                                                                                         |
+
+A settings file takes one `from(...)` per catalog, so add it as a second catalog next to your
+own `libs`. Catalogs are resolved while Gradle reads the settings, so a `-SNAPSHOT` catalog is not
+refreshed like other snapshot dependencies: use a release version, or run Gradle with
+`--refresh-dependencies` after a new snapshot is published.
+
 ## 2. Usage
 
 ```kotlin 

@@ -6,12 +6,16 @@ plugins {
 val signingPrivateKey: String? = System.getenv("SIGNING_PRIVATE_KEY")
 val signingPassword: String? = System.getenv("SIGNING_PASSWORD")
 
-// Requires the Dokka Gradle plugin (v2) to be applied before this convention plugin.
-val dokkaGeneratePublicationHtml = tasks.named("dokkaGeneratePublicationHtml")
-
+// Maven Central requires a javadoc jar. Modules that apply the Dokka Gradle plugin (v2) fill it
+// with the generated HTML docs; modules without sources (e.g. the version catalog) publish it empty.
 val dokkaHtmlJar = tasks.register<Jar>("dokkaHtmlJar") {
-    from(dokkaGeneratePublicationHtml)
     archiveClassifier.set("javadoc")
+}
+
+plugins.withId("org.jetbrains.dokka") {
+    dokkaHtmlJar.configure {
+        from(tasks.named("dokkaGeneratePublicationHtml"))
+    }
 }
 
 publishing {
