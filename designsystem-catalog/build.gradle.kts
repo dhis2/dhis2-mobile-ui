@@ -63,6 +63,8 @@ catalog {
 // sources, so it ships an empty sources jar; the Javadoc jar comes from convention.publication.
 val emptySourcesJar =
     tasks.register<Jar>("emptySourcesJar") {
+        group = "publishing"
+        description = "Assembles the empty sources jar that Maven Central requires for the catalog."
         archiveClassifier.set("sources")
     }
 
