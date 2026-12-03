@@ -3,7 +3,7 @@ set -x
 branch=$(git rev-parse --abbrev-ref HEAD)
 
 if [ "$branch" = "main" ]; then
-  ./gradlew :designsystem:publishToSonatype closeAndReleaseSonatypeStagingRepository -PremoveSnapshotSuffix
+  ./gradlew :designsystem:publishToSonatype :designsystem-catalog:publishToSonatype closeAndReleaseSonatypeStagingRepository -PremoveSnapshotSuffix
 else
-  ./gradlew :designsystem:publishToSonatype
+  ./gradlew :designsystem:publishToSonatype :designsystem-catalog:publishToSonatype
 fi
