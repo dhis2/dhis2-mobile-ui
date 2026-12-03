@@ -13,7 +13,7 @@ import org.hisp.dhis.mobile.ui.designsystem.resource.provideStringResource
 @Stable
 interface AdditionalInfoColumnState {
     val additionalInfoList: List<AdditionalInfoItem>
-    val syncProgressItem: AdditionalInfoItem
+    val syncProgressItem: AdditionalInfoItem?
     val expandLabelText: String
     val shrinkLabelText: String
     val minItemsToShow: Int
@@ -39,7 +39,7 @@ interface AdditionalInfoColumnState {
 @Stable
 internal class AdditionalInfoColumnStateImpl(
     override val additionalInfoList: List<AdditionalInfoItem>,
-    override val syncProgressItem: AdditionalInfoItem,
+    override val syncProgressItem: AdditionalInfoItem?,
     override val expandLabelText: String,
     override val shrinkLabelText: String,
     override val minItemsToShow: Int,
@@ -81,7 +81,7 @@ internal class AdditionalInfoColumnStateImpl(
 @Composable
 fun rememberAdditionalInfoColumnState(
     additionalInfoList: List<AdditionalInfoItem>,
-    syncProgressItem: AdditionalInfoItem,
+    syncProgressItem: AdditionalInfoItem? = null,
     expandLabelText: String = provideStringResource("show_more"),
     shrinkLabelText: String = provideStringResource("show_less"),
     minItemsToShow: Int = 3,
