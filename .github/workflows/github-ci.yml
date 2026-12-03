@@ -15,6 +15,11 @@ on:
      - main
      - develop
      - release/*
+  # Merge queue groups on develop. ci_job runs against the merged result. code_quality is
+  # skipped (a skipped job satisfies a required check): the quality gate already passed on
+  # the PR, and the push build on develop analyses the merged code.
+  merge_group:
+    types: [ checks_requested ]
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -59,8 +64,10 @@ jobs:
   code_quality:
     runs-on: ubuntu-latest
     needs: ci_job
-    # Fork and Dependabot PRs get no access to the SonarCloud token.
+    # Fork and Dependabot PRs get no access to the SonarCloud token. Skipped in the merge
+    # queue, so Sonar never analyses the temporary gh-readonly-queue branches.
     if: >-
+      github.event_name != 'merge_group' &&
       github.actor != 'dependabot[bot]' &&
       (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     steps:
