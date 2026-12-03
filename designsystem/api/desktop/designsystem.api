@@ -647,6 +647,10 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/InfoBarKt {
 	public static final fun InfoBar-Y0xEhic (Landroidx/compose/ui/Modifier;Ljava/lang/String;JJZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class org/hisp/dhis/mobile/ui/designsystem/component/InfoCardKt {
+	public static final fun InfoCard (Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/state/ListCardState;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InputAgeKt {
 	public static final fun InputAge (Lorg/hisp/dhis/mobile/ui/designsystem/component/state/InputAgeState;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
