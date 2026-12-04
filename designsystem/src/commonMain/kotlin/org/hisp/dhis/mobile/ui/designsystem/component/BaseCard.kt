@@ -62,16 +62,23 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.hoverPointerIcon
 internal fun BaseCard(
     modifier: Modifier = Modifier,
     showShadow: Boolean,
-    onCardClick: () -> Unit,
+    onCardClick: (() -> Unit)?,
     paddingValues: PaddingValues,
     expandable: Boolean,
     itemVerticalPadding: Dp?,
     onSizeChanged: ((IntSize) -> Unit)?,
     selectionMode: SelectionState,
-    onCardSelected: () -> Unit,
+    onCardSelected: (() -> Unit)?,
     content: @Composable () -> Unit,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
+    val clickAction =
+        when {
+            selectionMode != SelectionState.NONE -> onCardSelected
+            else -> onCardClick
+        }
+    // Only make the card clickable (and show the ripple) when there is an action linked to it.
+    val isClickable = clickAction != null || onCardSelected != null
     Row(
         modifier =
             modifier
@@ -86,20 +93,19 @@ internal fun BaseCard(
                         },
                     shape = RoundedCornerShape(Radius.S),
                 ).clip(shape = RoundedCornerShape(Radius.S))
-                .combinedClickable(
-                    role = Role.Button,
-                    interactionSource = interactionSource,
-                    indication =
-                        ripple(
-                            color = DHIS2Theme.colorScheme.primary,
-                        ),
-                    onClick =
-                        when {
-                            selectionMode != SelectionState.NONE -> onCardSelected
-                            else -> onCardClick
-                        },
-                    onLongClick = onCardSelected,
-                ).hoverPointerIcon(true)
+                .conditional(isClickable, {
+                    combinedClickable(
+                        role = Role.Button,
+                        interactionSource = interactionSource,
+                        indication =
+                            ripple(
+                                color = DHIS2Theme.colorScheme.primary,
+                            ),
+                        onClick = clickAction ?: {},
+                        onLongClick = onCardSelected,
+                    )
+                })
+                .hoverPointerIcon(isClickable)
                 .padding(paddingValues)
                 .animateContentSize(),
     ) {

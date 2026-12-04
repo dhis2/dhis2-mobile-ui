@@ -108,36 +108,55 @@ fun ListCard(
                 hasAvatar = listAvatar != null,
             ),
     ) {
-        Row(horizontalArrangement = spacedBy(Spacing.Spacing16)) {
-            when (listCardState.selectionState) {
-                SelectionState.SELECTABLE -> UnselectedItemIcon()
-                SelectionState.SELECTED -> SelectedItemIcon()
-                SelectionState.NONE -> listAvatar?.invoke()
-            }
+        HorizontalListCardContent(
+            listCardState = listCardState,
+            listAvatar = listAvatar,
+            actionButton = actionButton,
+        )
+    }
+}
 
-            Column(Modifier.fillMaxWidth().weight(1f)) {
-                Row(horizontalArrangement = Arrangement.SpaceBetween) {
-                    ListCardTitle(
-                        title = listCardState.title,
-                        listCardState.title.modifier
-                            .weight(1f)
-                            .padding(bottom = if (listCardState.description?.text != null) Spacing.Spacing0 else Spacing4),
-                    )
-                    listCardState.lastUpdateBasedOnLoading()?.let { ListCardLastUpdated(it) }
-                }
-                listCardState.descriptionBasedOnLoading()?.let {
-                    ListCardDescription(it, Modifier.padding(bottom = Spacing.Spacing8))
-                }
+/**
+ * Shared content layout for [ListCard] and [InfoCard].
+ * @param additionalContent: optional composable placed between the additional info column and the action button.
+ */
+@Composable
+internal fun HorizontalListCardContent(
+    listCardState: ListCardState,
+    listAvatar: (@Composable () -> Unit)?,
+    additionalContent: (@Composable () -> Unit)? = null,
+    actionButton: @Composable (() -> Unit)?,
+) {
+    Row(horizontalArrangement = spacedBy(Spacing.Spacing16)) {
+        when (listCardState.selectionState) {
+            SelectionState.SELECTABLE -> UnselectedItemIcon()
+            SelectionState.SELECTED -> SelectedItemIcon()
+            SelectionState.NONE -> listAvatar?.invoke()
+        }
 
-                AdditionalInfoColumn(
-                    additionalInfoColumnState = listCardState.additionalInfoColumnState,
-                    modifier = Modifier.testTag("LIST_CARD_ADDITIONAL_INFO_COLUMN"),
-                    loading = listCardState.loading,
-                    verticalArrangement = Arrangement.Top,
-                    horizontalAlignment = Alignment.Start,
+        Column(Modifier.fillMaxWidth().weight(1f)) {
+            Row(horizontalArrangement = Arrangement.SpaceBetween) {
+                ListCardTitle(
+                    title = listCardState.title,
+                    listCardState.title.modifier
+                        .weight(1f)
+                        .padding(bottom = if (listCardState.description?.text != null) Spacing.Spacing0 else Spacing4),
                 )
-                actionButton?.invoke()
+                listCardState.lastUpdateBasedOnLoading()?.let { ListCardLastUpdated(it) }
             }
+            listCardState.descriptionBasedOnLoading()?.let {
+                ListCardDescription(it, Modifier.padding(bottom = Spacing.Spacing8))
+            }
+
+            AdditionalInfoColumn(
+                additionalInfoColumnState = listCardState.additionalInfoColumnState,
+                modifier = Modifier.testTag("LIST_CARD_ADDITIONAL_INFO_COLUMN"),
+                loading = listCardState.loading,
+                verticalArrangement = Arrangement.Top,
+                horizontalAlignment = Alignment.Start,
+            )
+            additionalContent?.invoke()
+            actionButton?.invoke()
         }
     }
 }
@@ -347,10 +366,12 @@ private fun ColumnScope.AdditionalInfoColumn(
         horizontalAlignment = horizontalAlignment,
     )
 
-    ExpandShrinkAnimatedVisibility(
-        expanded = loadingSectionState,
-    ) {
-        KeyValue(additionalInfoColumnState.syncProgressItem)
+    additionalInfoColumnState.syncProgressItem?.let { syncProgressItem ->
+        ExpandShrinkAnimatedVisibility(
+            expanded = loadingSectionState,
+        ) {
+            KeyValue(syncProgressItem)
+        }
     }
     KeyValueList(
         modifier = Modifier.testTag("LIST_CARD_ADDITIONAL_INFO_CONSTANT_COLUMN"),
@@ -535,7 +556,7 @@ private fun KeyValueList(
 }
 
 @Composable
-private fun getPaddingValues(
+internal fun getPaddingValues(
     expandable: Boolean,
     hasShadow: Boolean,
     hasAvatar: Boolean,

@@ -29,6 +29,7 @@ fun CardsScreen() {
         Cards.LIST_CARD_HORIZONTAL -> ListCardScreen(true)
         Cards.NO_COMPONENT_SELECTED -> NoComponentSelectedScreen()
         Cards.EXPANDABLE_LIST_CARD -> ExpandableListCardScreen()
+        Cards.INFO_CARD -> InfoCardScreen()
     }
 }
 
@@ -39,6 +40,7 @@ enum class Cards(
     LIST_CARD("Vertical List Card"),
     LIST_CARD_HORIZONTAL("Horizontal List Cards"),
     EXPANDABLE_LIST_CARD("Expandable list card"),
+    INFO_CARD("Info Card"),
     NO_COMPONENT_SELECTED("No component selected"),
 }
 
