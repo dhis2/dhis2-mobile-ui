@@ -69,6 +69,7 @@ class InfoCardSnapshotTest {
                     additionalContent = {
                         Text(
                             modifier = Modifier.padding(vertical = Spacing.Spacing8),
+                            color = DHIS2Theme.colorScheme.onSurface,
                             text = "Custom content placed below the additional info list.",
                         )
                     },
@@ -89,6 +90,7 @@ class InfoCardSnapshotTest {
                         Text(
                             modifier = Modifier.padding(bottom = Spacing.Spacing8),
                             text = "Tap the card to read the privacy policy.",
+                            color = DHIS2Theme.colorScheme.onSurface,
                         )
                     },
                     actionButton = {
