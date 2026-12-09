@@ -67,8 +67,8 @@ class ImageBlockTest {
         assertTrue(shareClicked)
 
         rule.onNodeWithTag("IMAGE_BLOCK_CONTAINER").performClick()
-        rule.onNodeWithTag("FULL_SCREEN_IMAGE_SHARE_BUTTON").assertExists()
-        rule.onNodeWithTag("FULL_SCREEN_IMAGE_DOWNLOAD_BUTTON").assertDoesNotExist()
+        rule.onNodeWithTag(FULL_SCREEN_IMAGE_SHARE_BUTTON_TEST_TAG).assertExists()
+        rule.onNodeWithTag(FULL_SCREEN_IMAGE_DOWNLOAD_BUTTON_TEST_TAG).assertDoesNotExist()
     }
 
     @Test

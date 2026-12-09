@@ -36,6 +36,9 @@ import org.hisp.dhis.mobile.designsystem.generated.resources.share
 import org.hisp.dhis.mobile.ui.designsystem.component.internal.image.ZoomableImage
 import org.jetbrains.compose.resources.stringResource
 
+internal const val FULL_SCREEN_IMAGE_SHARE_BUTTON_TEST_TAG = "FULL_SCREEN_IMAGE_SHARE_BUTTON"
+internal const val FULL_SCREEN_IMAGE_DOWNLOAD_BUTTON_TEST_TAG = "FULL_SCREEN_IMAGE_DOWNLOAD_BUTTON"
+
 /**
  * DHIS2 Full Screen Image. Wraps DHIS2 Internal [ZoomableImage].
  * @param painter: controls the image painter to be drawn.
@@ -115,7 +118,7 @@ fun FullScreenImage(
                     actions = {
                         IconButton(
                             onClick = onShareButtonClick,
-                            modifier = Modifier.testTag("FULL_SCREEN_IMAGE_SHARE_BUTTON"),
+                            modifier = Modifier.testTag(FULL_SCREEN_IMAGE_SHARE_BUTTON_TEST_TAG),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Share,
@@ -127,7 +130,7 @@ fun FullScreenImage(
                         if (downloadButtonVisible) {
                             IconButton(
                                 onClick = onDownloadButtonClick,
-                                modifier = Modifier.testTag("FULL_SCREEN_IMAGE_DOWNLOAD_BUTTON"),
+                                modifier = Modifier.testTag(FULL_SCREEN_IMAGE_DOWNLOAD_BUTTON_TEST_TAG),
                                 icon = {
                                     Icon(
                                         imageVector = Icons.Outlined.FileDownload,

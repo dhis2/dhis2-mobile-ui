@@ -30,8 +30,8 @@ class FullScreenImageTest {
         }
         rule.onNodeWithTag("FULL_SCREEN_IMAGE").assertExists()
         rule.onNodeWithTag("FULL_SCREEN_IMAGE_BACK_BUTTON").assertExists()
-        rule.onNodeWithTag("FULL_SCREEN_IMAGE_SHARE_BUTTON").assertExists()
-        rule.onNodeWithTag("FULL_SCREEN_IMAGE_DOWNLOAD_BUTTON").assertExists()
+        rule.onNodeWithTag(FULL_SCREEN_IMAGE_SHARE_BUTTON_TEST_TAG).assertExists()
+        rule.onNodeWithTag(FULL_SCREEN_IMAGE_DOWNLOAD_BUTTON_TEST_TAG).assertExists()
     }
 
     @Test
@@ -46,8 +46,8 @@ class FullScreenImageTest {
                 onDismiss = {},
             )
         }
-        rule.onNodeWithTag("FULL_SCREEN_IMAGE_SHARE_BUTTON").assertExists()
-        rule.onNodeWithTag("FULL_SCREEN_IMAGE_DOWNLOAD_BUTTON").assertDoesNotExist()
+        rule.onNodeWithTag(FULL_SCREEN_IMAGE_SHARE_BUTTON_TEST_TAG).assertExists()
+        rule.onNodeWithTag(FULL_SCREEN_IMAGE_DOWNLOAD_BUTTON_TEST_TAG).assertDoesNotExist()
     }
 
     @Test
