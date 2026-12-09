@@ -35,6 +35,22 @@ class FullScreenImageTest {
     }
 
     @Test
+    fun shouldHideDownloadButtonWhenNotVisible() {
+        rule.setContent {
+            FullScreenImage(
+                title = "Label",
+                painter = rememberVectorPainter(Icons.Outlined.FileUpload),
+                downloadButtonVisible = false,
+                onDownloadButtonClick = {},
+                onShareButtonClick = {},
+                onDismiss = {},
+            )
+        }
+        rule.onNodeWithTag("FULL_SCREEN_IMAGE_SHARE_BUTTON").assertExists()
+        rule.onNodeWithTag("FULL_SCREEN_IMAGE_DOWNLOAD_BUTTON").assertDoesNotExist()
+    }
+
+    @Test
     fun shouldCloseFullScreenImageWhenBackButtonIsPressed() {
         rule.setContent {
             var showFullScreenImage by remember { mutableStateOf(true) }

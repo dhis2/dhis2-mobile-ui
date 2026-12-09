@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.FileDownload
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,6 +29,7 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
 import org.hisp.dhis.mobile.designsystem.generated.resources.Res
 import org.hisp.dhis.mobile.designsystem.generated.resources.download
+import org.hisp.dhis.mobile.designsystem.generated.resources.share
 import org.hisp.dhis.mobile.ui.designsystem.theme.Radius
 import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
@@ -43,6 +45,8 @@ import org.jetbrains.compose.resources.stringResource
  * @param downloadButtonVisible controls whether the download button is visible or not
  * @param downloadButtonVisibleFor is a composable function which controls whether the download
  * button is visible or not for the loaded item, defaults to [downloadButtonVisible].
+ * @param shareOnly when true, the thumbnail button shares instead of downloading and the full
+ * screen image only shows the share button.
  * @param clickableFor is a composable function which controls whether the image can be tapped
  * to open full screen, defaults to always clickable.
  * @param onDownloadButtonClick is a callback to notify when the download button is clicked.
@@ -57,6 +61,7 @@ fun <T> ImageBlock(
     modifier: Modifier = Modifier,
     downloadButtonVisible: Boolean = true,
     downloadButtonVisibleFor: @Composable (T) -> Boolean = { downloadButtonVisible },
+    shareOnly: Boolean = false,
     clickableFor: @Composable (T) -> Boolean = { true },
     onDownloadButtonClick: () -> Unit,
     onShareButtonClick: () -> Unit,
@@ -87,6 +92,7 @@ fun <T> ImageBlock(
                 onDismiss = {
                     isFullScreen = !isFullScreen
                 },
+                downloadButtonVisible = !shareOnly,
                 onDownloadButtonClick = onDownloadButtonClick,
                 onShareButtonClick = onShareButtonClick,
             )
@@ -119,12 +125,12 @@ fun <T> ImageBlock(
                             .padding(Spacing.Spacing4),
                     icon = {
                         Icon(
-                            imageVector = Icons.Outlined.FileDownload,
-                            contentDescription = stringResource(Res.string.download),
+                            imageVector = if (shareOnly) Icons.Outlined.Share else Icons.Outlined.FileDownload,
+                            contentDescription = stringResource(if (shareOnly) Res.string.share else Res.string.download),
                         )
                     },
                 ) {
-                    onDownloadButtonClick.invoke()
+                    if (shareOnly) onShareButtonClick() else onDownloadButtonClick()
                 }
             }
         }

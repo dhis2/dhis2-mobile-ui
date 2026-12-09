@@ -42,6 +42,7 @@ import org.jetbrains.compose.resources.stringResource
  * @param title: controls the text to be shown for the title.
  * @param modifier: allows a modifier to be passed externally.
  * @param onDismiss: is a callback to dismiss the full screen image component.
+ * @param downloadButtonVisible: controls whether the download button is visible or not.
  * @param onDownloadButtonClick: is a callback to notify when the download button is clicked.
  * @param onShareButtonClick: is a callback to notify when the share button is clicked.
  */
@@ -52,6 +53,7 @@ fun FullScreenImage(
     title: String,
     modifier: Modifier = Modifier,
     onDismiss: () -> Unit,
+    downloadButtonVisible: Boolean = true,
     onDownloadButtonClick: () -> Unit,
     onShareButtonClick: () -> Unit,
 ) {
@@ -122,17 +124,19 @@ fun FullScreenImage(
                                 )
                             },
                         )
-                        IconButton(
-                            onClick = onDownloadButtonClick,
-                            modifier = Modifier.testTag("FULL_SCREEN_IMAGE_DOWNLOAD_BUTTON"),
-                            icon = {
-                                Icon(
-                                    imageVector = Icons.Outlined.FileDownload,
-                                    contentDescription = stringResource(Res.string.download),
-                                    tint = Color.White,
-                                )
-                            },
-                        )
+                        if (downloadButtonVisible) {
+                            IconButton(
+                                onClick = onDownloadButtonClick,
+                                modifier = Modifier.testTag("FULL_SCREEN_IMAGE_DOWNLOAD_BUTTON"),
+                                icon = {
+                                    Icon(
+                                        imageVector = Icons.Outlined.FileDownload,
+                                        contentDescription = stringResource(Res.string.download),
+                                        tint = Color.White,
+                                    )
+                                },
+                            )
+                        }
                     },
                 )
             },
