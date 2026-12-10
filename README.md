@@ -57,8 +57,10 @@ Wrap your content in `DHIS2Theme` and use the components:
 ```kotlin
 DHIS2Theme {
     Button(
-        text = "Save",
-        style = ButtonStyle.FILLED,
+        state = ButtonState(
+            text = "Save",
+            style = ButtonStyle.FILLED,
+        ),
         onClick = { /* ... */ },
     )
 }

@@ -6,23 +6,40 @@ sidebar_position: 2
 
 # Getting started
 
-**DHIS2 Mobile UI library** is
-a [Compose Multiplatform](https://www.jetbrains.com/lp/compose-multiplatform/) DHIS2 design system
-library for [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform.html) and Android
-applications.
+**DHIS2 Mobile UI library** is the open source DHIS2 design system for
+[Compose Multiplatform](https://www.jetbrains.com/lp/compose-multiplatform/). It runs on Android,
+Desktop (JVM) and iOS, and gives you the building blocks to develop DHIS2 apps with a consistent
+user experience.
 
-## DHIS2 UI Library Principles
-
-**DHIS2 Mobile UI library** is an open source design system for building DHIS2 Android and more
-mobile targets in the future. The system is based on a foundation of principles, patterns, and
-guidelines for designing user-friendly apps. A reusable component library provides the building
-blocks to develop DHIS2 apps with consistent user experience.
-
-The UI library is more than just a collection of components, there also are principles, such as
-predefined colors, layout, typography, icons and patterns. You can find all of these in
+The library is more than a collection of components: it also follows the DHIS2 design principles,
+such as predefined colors, layout, typography, icons and patterns. You can find all of these in
 the [DHIS2 UI documentation](https://ui.dhis2.nu/).
 
-## 1. Installation
+## 1. Requirements
+
+| Platform | Requirement                                                             |
+|----------|-------------------------------------------------------------------------|
+| Android  | `minSdk 23`                                                             |
+| Desktop  | JVM 17 or later                                                         |
+| iOS      | `iosArm64` and `iosSimulatorArm64`, from a Kotlin Multiplatform module  |
+
+The library is built with a specific Kotlin and Compose Multiplatform version, which changes from
+one release to the next. The [version catalog](#version-catalog) published with each release gives
+you the exact versions, so your project can use the same ones. You can also check them in
+[libs.versions.toml](https://github.com/dhis2/dhis2-mobile-ui/blob/main/gradle/libs.versions.toml).
+
+## 2. Installation
+
+The artifacts are published on Maven Central. Make sure `mavenCentral()` is in your repositories,
+in **settings.gradle.kts**:
+
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+    }
+}
+```
 
 Replace `<version>` in the snippets below with the latest version published on
 [Maven Central](https://central.sonatype.com/artifact/org.hisp.dhis.mobile/designsystem).
@@ -52,10 +69,23 @@ dependencies {
 In the module **build.gradle.kts**:
 
 ```kotlin
-dependencies {
-    implementation("org.hisp.dhis.mobile:designsystem:<version>")
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation("org.hisp.dhis.mobile:designsystem:<version>")
+        }
+    }
 }
 ```
+
+Gradle picks the right artifact for each target of your project.
+
+### iOS
+
+There is no separate iOS artifact to add from Xcode. Add the multiplatform artifact to the
+`commonMain` (or `iosMain`) source set of the Kotlin Multiplatform module that your iOS app uses,
+as shown in [Multiplatform project](#multiplatform-project). The design system is then part of the
+framework that module builds for Xcode.
 
 ### Dependencies provided by the design system
 
@@ -124,26 +154,68 @@ own `libs`. Catalogs are resolved while Gradle reads the settings, so a `-SNAPSH
 refreshed like other snapshot dependencies: use a release version, or run Gradle with
 `--refresh-dependencies` after a new snapshot is published.
 
-## 2. Usage
+## 3. Usage
 
-```kotlin 
-setContent {
+Wrap your content in `DHIS2Theme` and use the components inside it. This composable works on every
+platform:
+
+```kotlin
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import org.hisp.dhis.mobile.ui.designsystem.component.Button
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonStyle
+import org.hisp.dhis.mobile.ui.designsystem.resource.provideDHIS2Icon
+import org.hisp.dhis.mobile.ui.designsystem.resource.provideStringResource
+import org.hisp.dhis.mobile.ui.designsystem.theme.DHIS2Theme
+import org.hisp.dhis.mobile.ui.designsystem.theme.SurfaceColor
+
+@Composable
+fun App() {
     DHIS2Theme {
         Surface(
             modifier = Modifier.fillMaxSize(),
-            color = SurfaceColor.Container
+            color = SurfaceColor.Container,
         ) {
             Button(
-                text = provideStringResource("show_more"),
+                state = ButtonState(
+                    text = provideStringResource("show_more"),
+                    style = ButtonStyle.FILLED,
+                ),
                 icon = {
                     Icon(
-                        painter = provideDHIS2Icon(resourceName = "dhis2_blood_a_n_positive"),
-                        contentDescription = ""
+                        painter = provideDHIS2Icon("dhis2_blood_a_n_positive"),
+                        contentDescription = null,
                     )
                 },
-                style = ButtonStyle.KEYBOARDKEY
-            ) {}
+                onClick = { /* ... */ },
+            )
         }
     }
 }
 ```
+
+Then show it from the entry point of each platform. For example, on Android:
+
+```kotlin
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            App()
+        }
+    }
+}
+```
+
+On Desktop, call `App()` inside the `Window` of your `application { }` block. On iOS, call it from
+the `ComposeUIViewController { }` that your Kotlin module exposes to Swift.
+
+## 4. Next steps
+
+- [Showcase application](./showcase-application.md): see every component in action.
+- [Design system](./design-system.md): learn about the theme, colors, typography and components.
+- [API](./api.md): browse the API reference.
