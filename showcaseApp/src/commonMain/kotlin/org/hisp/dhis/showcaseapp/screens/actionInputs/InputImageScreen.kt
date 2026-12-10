@@ -111,6 +111,18 @@ fun InputImageScreen() {
                 onShareButtonClick = {},
             )
         }
+
+        ColumnComponentContainer("Image Block with share action only") {
+            val sampleImage4 = provideSampleImage()
+            ImageBlock(
+                title = "Label",
+                load = { sampleImage4 },
+                painterFor = { remember { it } },
+                shareOnly = true,
+                onDownloadButtonClick = {},
+                onShareButtonClick = {},
+            )
+        }
     }
 }
 

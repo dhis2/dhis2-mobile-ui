@@ -38,6 +38,7 @@ import org.jetbrains.compose.resources.stringResource
  * @param downloadButtonVisible: controls whether the download button is visible or not.
  * @param downloadButtonVisibleFor: is a composable function which controls whether the download
  * button is visible or not for the loaded item, defaults to [downloadButtonVisible].
+ * @param shareOnly: when true, the image only offers the share action, see [ImageBlock].
  * @param isRequired: controls whether the field is mandatory or not.
  * @param load: to load an image stored in the resource, device memory or from network
  * we can use loadPainter, loadImageBitmap, loadSvgPainter or loadXmlImageVector.
@@ -64,6 +65,7 @@ internal fun <T> BasicInputImage(
     uploadState: UploadState = UploadState.ADD,
     downloadButtonVisible: Boolean = true,
     downloadButtonVisibleFor: @Composable (T) -> Boolean = { downloadButtonVisible },
+    shareOnly: Boolean = false,
     isRequired: Boolean = false,
     load: suspend () -> T,
     painterFor: (@Composable (T) -> Painter)? = null,
@@ -165,6 +167,7 @@ internal fun <T> BasicInputImage(
                             onShareButtonClick = onShareButtonClick,
                             downloadButtonVisible = downloadButtonVisible,
                             downloadButtonVisibleFor = downloadButtonVisibleFor,
+                            shareOnly = shareOnly,
                             modifier =
                                 Modifier.padding(
                                     end =

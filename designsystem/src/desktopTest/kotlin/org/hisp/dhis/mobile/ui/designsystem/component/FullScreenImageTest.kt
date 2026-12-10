@@ -30,8 +30,24 @@ class FullScreenImageTest {
         }
         rule.onNodeWithTag("FULL_SCREEN_IMAGE").assertExists()
         rule.onNodeWithTag("FULL_SCREEN_IMAGE_BACK_BUTTON").assertExists()
-        rule.onNodeWithTag("FULL_SCREEN_IMAGE_SHARE_BUTTON").assertExists()
-        rule.onNodeWithTag("FULL_SCREEN_IMAGE_DOWNLOAD_BUTTON").assertExists()
+        rule.onNodeWithTag(FULL_SCREEN_IMAGE_SHARE_BUTTON_TEST_TAG).assertExists()
+        rule.onNodeWithTag(FULL_SCREEN_IMAGE_DOWNLOAD_BUTTON_TEST_TAG).assertExists()
+    }
+
+    @Test
+    fun shouldHideDownloadButtonWhenNotVisible() {
+        rule.setContent {
+            FullScreenImage(
+                title = "Label",
+                painter = rememberVectorPainter(Icons.Outlined.FileUpload),
+                downloadButtonVisible = false,
+                onDownloadButtonClick = {},
+                onShareButtonClick = {},
+                onDismiss = {},
+            )
+        }
+        rule.onNodeWithTag(FULL_SCREEN_IMAGE_SHARE_BUTTON_TEST_TAG).assertExists()
+        rule.onNodeWithTag(FULL_SCREEN_IMAGE_DOWNLOAD_BUTTON_TEST_TAG).assertDoesNotExist()
     }
 
     @Test

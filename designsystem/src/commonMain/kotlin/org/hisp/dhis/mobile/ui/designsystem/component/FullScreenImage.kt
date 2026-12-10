@@ -36,12 +36,16 @@ import org.hisp.dhis.mobile.designsystem.generated.resources.share
 import org.hisp.dhis.mobile.ui.designsystem.component.internal.image.ZoomableImage
 import org.jetbrains.compose.resources.stringResource
 
+internal const val FULL_SCREEN_IMAGE_SHARE_BUTTON_TEST_TAG = "FULL_SCREEN_IMAGE_SHARE_BUTTON"
+internal const val FULL_SCREEN_IMAGE_DOWNLOAD_BUTTON_TEST_TAG = "FULL_SCREEN_IMAGE_DOWNLOAD_BUTTON"
+
 /**
  * DHIS2 Full Screen Image. Wraps DHIS2 Internal [ZoomableImage].
  * @param painter: controls the image painter to be drawn.
  * @param title: controls the text to be shown for the title.
  * @param modifier: allows a modifier to be passed externally.
  * @param onDismiss: is a callback to dismiss the full screen image component.
+ * @param downloadButtonVisible: controls whether the download button is visible or not.
  * @param onDownloadButtonClick: is a callback to notify when the download button is clicked.
  * @param onShareButtonClick: is a callback to notify when the share button is clicked.
  */
@@ -52,6 +56,7 @@ fun FullScreenImage(
     title: String,
     modifier: Modifier = Modifier,
     onDismiss: () -> Unit,
+    downloadButtonVisible: Boolean = true,
     onDownloadButtonClick: () -> Unit,
     onShareButtonClick: () -> Unit,
 ) {
@@ -113,7 +118,7 @@ fun FullScreenImage(
                     actions = {
                         IconButton(
                             onClick = onShareButtonClick,
-                            modifier = Modifier.testTag("FULL_SCREEN_IMAGE_SHARE_BUTTON"),
+                            modifier = Modifier.testTag(FULL_SCREEN_IMAGE_SHARE_BUTTON_TEST_TAG),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Share,
@@ -122,17 +127,19 @@ fun FullScreenImage(
                                 )
                             },
                         )
-                        IconButton(
-                            onClick = onDownloadButtonClick,
-                            modifier = Modifier.testTag("FULL_SCREEN_IMAGE_DOWNLOAD_BUTTON"),
-                            icon = {
-                                Icon(
-                                    imageVector = Icons.Outlined.FileDownload,
-                                    contentDescription = stringResource(Res.string.download),
-                                    tint = Color.White,
-                                )
-                            },
-                        )
+                        if (downloadButtonVisible) {
+                            IconButton(
+                                onClick = onDownloadButtonClick,
+                                modifier = Modifier.testTag(FULL_SCREEN_IMAGE_DOWNLOAD_BUTTON_TEST_TAG),
+                                icon = {
+                                    Icon(
+                                        imageVector = Icons.Outlined.FileDownload,
+                                        contentDescription = stringResource(Res.string.download),
+                                        tint = Color.White,
+                                    )
+                                },
+                            )
+                        }
                     },
                 )
             },
