@@ -42,24 +42,29 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import org.hisp.dhis.mobile.designsystem.generated.resources.Res
 import org.hisp.dhis.mobile.designsystem.generated.resources.clear
+import org.hisp.dhis.mobile.ui.designsystem.component.internal.calendarYearRange
 import org.hisp.dhis.mobile.ui.designsystem.component.internal.convertStringToTextFieldValue
+import org.hisp.dhis.mobile.ui.designsystem.component.internal.dateBounds
+import org.hisp.dhis.mobile.ui.designsystem.component.internal.epochMillisToCalendarUi
+import org.hisp.dhis.mobile.ui.designsystem.component.internal.formatSelectableDate
 import org.hisp.dhis.mobile.ui.designsystem.component.internal.formatStoredDateToUI
 import org.hisp.dhis.mobile.ui.designsystem.component.internal.formatUIDateToStored
 import org.hisp.dhis.mobile.ui.designsystem.component.internal.getSupportingTextList
 import org.hisp.dhis.mobile.ui.designsystem.component.internal.getTime
 import org.hisp.dhis.mobile.ui.designsystem.component.internal.getTimePickerState
+import org.hisp.dhis.mobile.ui.designsystem.component.internal.parseCalendarUiDate
 import org.hisp.dhis.mobile.ui.designsystem.component.internal.provideDatePickerState
+import org.hisp.dhis.mobile.ui.designsystem.component.model.CalendarMath
 import org.hisp.dhis.mobile.ui.designsystem.component.model.CalendarSystem
 import org.hisp.dhis.mobile.ui.designsystem.component.model.RegExValidations
 import org.hisp.dhis.mobile.ui.designsystem.component.state.InputDateTimeState
 import org.hisp.dhis.mobile.ui.designsystem.component.state.rememberCalendarPickerState
 import org.hisp.dhis.mobile.ui.designsystem.platform.dates.getDate
-import org.hisp.dhis.mobile.ui.designsystem.platform.dates.normalizeToGregorian
 import org.hisp.dhis.mobile.ui.designsystem.resource.provideStringResource
 import org.hisp.dhis.mobile.ui.designsystem.theme.DHIS2Theme
 import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
-import kotlin.time.ExperimentalTime
+import org.hisp.dhis.mobile.ui.designsystem.component.DatePicker as DHIS2DatePicker
 import org.hisp.dhis.mobile.ui.designsystem.component.TimePicker as DHIS2TimePicker
 
 /**
@@ -71,8 +76,11 @@ import org.hisp.dhis.mobile.ui.designsystem.component.TimePicker as DHIS2TimePic
  * [DatePicker] Input mode  will always follow locale format.
  * @param state: an [InputDateTimeState] with all the parameters for the input
  * @param modifier: optional modifier.
+ * @param calendarSystem: calendar used to show, pick and validate the date (Nepali, Ethiopian…).
+ * The value received and emitted is always ISO Gregorian (`yyyy-MM-dd` / `yyyy-MM-ddTHH:mm`), and
+ * `selectableDates` / `yearRange` stay Gregorian. When null, the Material 3 Gregorian picker is used.
  */
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalTime::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun InputDateTime(
     state: InputDateTimeState,
@@ -86,23 +94,25 @@ fun InputDateTime(
     val uiData = state.uiData
 
     val uiValue =
-        remember(state.inputTextFieldValue) {
+        remember(state.inputTextFieldValue, calendarSystem) {
             formatStoredDateToUI(
                 state.inputTextFieldValue ?: TextFieldValue(),
                 uiData.actionType,
+                calendarSystem,
             )
         }
     val focusManager = LocalFocusManager.current
     val focusRequester = remember { FocusRequester() }
     var showDatePicker by rememberSaveable { mutableStateOf(false) }
     var showTimePicker by rememberSaveable { mutableStateOf(false) }
+
+    // Day chosen in the calendar picker while the time picker is open (DATE_TIME)
+    var calendarPickedDateMillis by rememberSaveable { mutableStateOf<Long?>(null) }
     var dateOutOfRangeText = uiData.outOfRangeText ?: provideStringResource("date_out_of_range")
 
     dateOutOfRangeText = "$dateOutOfRangeText (" +
-        formatStringToDate(
-            uiData.selectableDates.initialDate,
-        ) + " - " +
-        formatStringToDate(uiData.selectableDates.endDate) + ")"
+        formatSelectableDate(uiData.selectableDates.initialDate, calendarSystem) + " - " +
+        formatSelectableDate(uiData.selectableDates.endDate, calendarSystem) + ")"
     val incorrectHourFormat =
         uiData.incorrectHourFormatText ?: provideStringResource("wrong_hour_format")
     val incorrectHourFormatItem =
@@ -128,6 +138,7 @@ fun InputDateTime(
             dateOutOfRangeItem,
             incorrectHourFormatItem,
             incorrectDateFormatItem,
+            calendarSystem,
         )
 
     InputShell(
@@ -159,7 +170,7 @@ fun InputDateTime(
                             return@BasicTextField
                         }
 
-                        manageOnValueChanged(newText, onValueChanged, uiData.actionType)
+                        manageOnValueChanged(newText, onValueChanged, uiData.actionType, calendarSystem)
                     },
                     enabled = state.inputState != InputShellState.DISABLED,
                     state = state.inputState,
@@ -248,28 +259,50 @@ fun InputDateTime(
         },
         inputStyle = uiData.inputStyle,
     )
-    var datePickerState = provideDatePickerState(uiValue, uiData)
+    // The Material date picker reads the UI value as a Gregorian date: only feed it when no
+    // calendar system is set.
+    var datePickerState =
+        provideDatePickerState(if (calendarSystem == null) uiValue else TextFieldValue(), uiData)
 
     if (showDatePicker) {
         if (calendarSystem != null) {
+            val bounds =
+                remember(uiData.selectableDates, uiData.yearRange) {
+                    dateBounds(uiData.selectableDates, uiData.yearRange)
+                }
+            val initialSelectedDate =
+                remember(uiValue.text, calendarSystem) {
+                    uiValue.text
+                        .takeIf { it.length >= 8 }
+                        ?.let { parseCalendarUiDate(it.substring(0, 8), calendarSystem) }
+                }
             CalendarPickerModal(
                 state =
                     rememberCalendarPickerState(
-                        calendarSystem = NepaliCalendar(),
+                        calendarSystem = calendarSystem,
+                        initialSelectedDate = initialSelectedDate,
+                        yearRange = calendarYearRange(bounds, calendarSystem),
+                        selectableDates = { it in bounds },
                     ),
-                title = state.uiData.title,
+                title = uiData.title,
+                acceptText = uiData.acceptText,
+                cancelText = uiData.cancelText,
                 onConfirm = { selectedDateMillis ->
-                    manageOnValueChanged(
-                        TextFieldValue(
-                            getDate(selectedDateMillis),
-                            selection =
-                                TextRange(
-                                    state.inputTextFieldValue?.text?.length ?: 0,
-                                ),
-                        ),
-                        onValueChanged,
-                        uiData.actionType,
-                    )
+                    val uiDate = selectedDateMillis?.let { epochMillisToCalendarUi(it, calendarSystem) }
+                    if (uiDate != null) {
+                        showDatePicker = false
+                        if (uiData.actionType == DateTimeActionType.DATE_TIME) {
+                            calendarPickedDateMillis = selectedDateMillis
+                            showTimePicker = true
+                        } else {
+                            manageOnValueChanged(
+                                TextFieldValue(uiDate, selection = TextRange(uiDate.length)),
+                                onValueChanged,
+                                uiData.actionType,
+                                calendarSystem,
+                            )
+                        }
+                    }
                 },
                 onCancel = {
                     showDatePicker = false
@@ -277,10 +310,9 @@ fun InputDateTime(
                 onDismissRequest = {
                     showDatePicker = false
                 },
-                modifier = Modifier,
             )
         } else {
-            DatePicker(
+            DHIS2DatePicker(
                 onConfirm = { updatedState ->
                     datePickerState = updatedState
                     showDatePicker = false
@@ -320,23 +352,43 @@ fun InputDateTime(
         DHIS2TimePicker(
             state = timePickerState,
             title = uiData.title,
-            onDismissRequest = { showTimePicker = false },
+            onDismissRequest = {
+                showTimePicker = false
+                calendarPickedDateMillis = null
+            },
             onAccept = {
                 showTimePicker = false
-                manageOnValueChangedFromDateTimePicker(
-                    convertStringToTextFieldValue(
-                        getTime(
-                            timePickerState,
+                val pickedDateMillis = calendarPickedDateMillis
+                calendarPickedDateMillis = null
+                if (calendarSystem != null && uiData.actionType == DateTimeActionType.DATE_TIME) {
+                    pickedDateMillis
+                        ?.let { epochMillisToCalendarUi(it, calendarSystem) }
+                        ?.let { uiDate ->
+                            val uiDateTime = uiDate + getTime(timePickerState)
+                            manageOnValueChanged(
+                                TextFieldValue(uiDateTime, selection = TextRange(uiDateTime.length)),
+                                onValueChanged,
+                                uiData.actionType,
+                                calendarSystem,
+                            )
+                        }
+                } else {
+                    manageOnValueChangedFromDateTimePicker(
+                        convertStringToTextFieldValue(
+                            getTime(
+                                timePickerState,
+                            ),
                         ),
-                    ),
-                    onValueChanged,
-                    uiData.actionType,
-                    datePickerState,
-                    timePickerState,
-                )
+                        onValueChanged,
+                        uiData.actionType,
+                        datePickerState,
+                        timePickerState,
+                    )
+                }
             },
             onCancel = {
                 showTimePicker = false
+                calendarPickedDateMillis = null
             },
             acceptText = uiData.acceptText,
             cancelText = uiData.cancelText,
@@ -404,11 +456,12 @@ private fun manageOnValueChanged(
     newText: TextFieldValue,
     onValueChanged: (TextFieldValue?) -> Unit,
     actionType: DateTimeActionType,
+    calendarSystem: CalendarSystem? = null,
 ) {
-    val normalizeText = normalizeToGregorian(newText.text)
+    val normalizeText = CalendarMath.normalizeDigits(newText.text)
     val allowedCharacters = RegExValidations.DATE_TIME.regex
     if (allowedCharacters.containsMatchIn(normalizeText) || normalizeText.isBlank()) {
-        onValueChanged.invoke(formatUIDateToStored(newText, actionType))
+        onValueChanged.invoke(formatUIDateToStored(newText, actionType, calendarSystem))
     }
 }
 

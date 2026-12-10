@@ -130,19 +130,26 @@ fun CalendarPickerModal(
                         ),
             ) {
                 Button(
-                    enabled = true,
-                    style = ButtonStyle.TEXT,
-                    colorStyle = ColorStyle.DEFAULT,
-                    text = cancelText ?: stringResource(Res.string.cancel),
+                    state =
+                        ButtonState(
+                            text = cancelText ?: stringResource(Res.string.cancel),
+                            enabled = true,
+                            style = ButtonStyle.TEXT,
+                            colorStyle = ColorStyle.DEFAULT,
+                        ),
                     onClick = onCancel,
                 )
                 Spacer(Modifier.width(Spacing.Spacing8))
+                val selectedMillis = state.selectedEpochMillis
                 Button(
-                    enabled = state.selectedDate != null,
-                    style = ButtonStyle.TEXT,
-                    colorStyle = ColorStyle.DEFAULT,
-                    text = acceptText ?: stringResource(Res.string.ok),
-                    onClick = { onConfirm(state.selectedEpochMillis) },
+                    state =
+                        ButtonState(
+                            text = acceptText ?: stringResource(Res.string.ok),
+                            enabled = selectedMillis != null && state.isSelectableDate(selectedMillis),
+                            style = ButtonStyle.TEXT,
+                            colorStyle = ColorStyle.DEFAULT,
+                        ),
+                    onClick = { onConfirm(selectedMillis) },
                 )
             }
         }

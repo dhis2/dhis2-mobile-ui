@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -26,6 +27,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -34,13 +36,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.hisp.dhis.mobile.ui.designsystem.component.model.CalendarDate
+import org.hisp.dhis.mobile.ui.designsystem.component.model.todayEpochMillis
 import org.hisp.dhis.mobile.ui.designsystem.component.state.CalendarPickerState
 import org.hisp.dhis.mobile.ui.designsystem.component.state.CalendarPickerViewMode
 import org.hisp.dhis.mobile.ui.designsystem.theme.Radius
 import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing
 import org.hisp.dhis.mobile.ui.designsystem.theme.TextColor
-import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 
 private val DayCellSize = 40.dp
 private val HeaderHeight = 120.dp
@@ -81,11 +82,10 @@ internal fun CalendarPickerHeader(
 
         Spacer(Modifier.height(Spacing.Spacing8))
 
-        // TODO: format using CalendarSystem-specific conventions (weekday abbreviation, etc.)
         Text(
             text =
                 if (selected != null) {
-                    "${cal.monthName(selected.year, selected.month)} ${selected.day}, ${selected.year}"
+                    cal.formatLongDate(selected)
                 } else {
                     "— — —"
                 },
@@ -123,8 +123,8 @@ private fun CalendarMonthNavigation(
     modifier: Modifier = Modifier,
 ) {
     val cal = state.calendarSystem
-    val canGoPrev = state.displayYear > cal.yearRange.first || state.displayMonth > 1
-    val canGoNext = state.displayYear < cal.yearRange.last || state.displayMonth < cal.monthsPerYear
+    val canGoPrev = state.displayYear > state.yearRange.first || state.displayMonth > 1
+    val canGoNext = state.displayYear < state.yearRange.last || state.displayMonth < cal.monthsPerYear
 
     Row(
         modifier = modifier.height(Spacing.Spacing40),
@@ -178,7 +178,7 @@ private fun CalendarMonthNavigation(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = state.displayYear.toString(),
+                text = cal.formatNumber(state.displayYear),
                 style = MaterialTheme.typography.titleSmall,
             )
             Icon(
@@ -244,7 +244,6 @@ private fun CalendarWeekDayRow(
  * [CalendarSystem.firstWeekDayOfMonth], making the grid fully configurable: Ethiopian
  * month 13 (5–6 days) will simply produce a single short row.
  */
-@OptIn(ExperimentalTime::class)
 @Composable
 private fun CalendarDayGrid(
     state: CalendarPickerState,
@@ -257,6 +256,7 @@ private fun CalendarDayGrid(
     val firstWeekDay = cal.firstWeekDayOfMonth(year, month)
     val daysPerWeek = cal.daysPerWeek
     val weekCount = (firstWeekDay + daysInMonth + daysPerWeek - 1) / daysPerWeek
+    val today = remember(cal) { cal.fromEpochMillis(todayEpochMillis()) }
 
     Column(modifier = modifier) {
         repeat(weekCount) { week ->
@@ -267,16 +267,15 @@ private fun CalendarDayGrid(
                 repeat(daysPerWeek) { weekDay ->
                     val day = week * daysPerWeek + weekDay - firstWeekDay + 1
                     if (day in 1..daysInMonth) {
-                        val now =
-                            cal.fromEpochMillis(
-                                Clock.System.now().toEpochMilliseconds(),
-                            )
+                        val date = CalendarDate(year, month, day)
+                        val isEnabled =
+                            cal.toEpochMillis(year, month, day)?.let(state::isSelectableDate) ?: false
                         CalendarDayCell(
-                            day = day,
-                            isSelected = state.selectedDate == CalendarDate(year, month, day),
-                            isToday = (now.day == day && now.month == month && now.year == year),
-                            isEnabled = true,
-                            onClick = { state.selectedDate = CalendarDate(year, month, day) },
+                            label = cal.formatNumber(day),
+                            isSelected = state.selectedDate == date,
+                            isToday = today == date,
+                            isEnabled = isEnabled,
+                            onClick = { state.selectedDate = date },
                         )
                     } else {
                         Box(modifier = Modifier.size(DayCellSize))
@@ -291,7 +290,7 @@ private fun CalendarDayGrid(
 
 @Composable
 private fun CalendarDayCell(
-    day: Int,
+    label: String,
     isSelected: Boolean,
     isToday: Boolean,
     isEnabled: Boolean,
@@ -324,7 +323,7 @@ private fun CalendarDayCell(
                 .clickable(enabled = isEnabled, role = Role.Button, onClick = onClick),
     ) {
         Text(
-            text = day.toString(),
+            text = label,
             style = MaterialTheme.typography.bodySmall,
             color = textColor,
             textAlign = TextAlign.Center,
@@ -341,20 +340,27 @@ internal fun CalendarYearView(
     modifier: Modifier = Modifier,
 ) {
     val cal = state.calendarSystem
-    val yearCount = cal.yearRange.last - cal.yearRange.first + 1
+    val yearRange = state.yearRange
+    val yearCount = (yearRange.last - yearRange.first + 1).coerceAtLeast(0)
+    val gridState =
+        rememberLazyGridState(
+            initialFirstVisibleItemIndex =
+                (state.displayYear - yearRange.first).coerceIn(0, (yearCount - 1).coerceAtLeast(0)),
+        )
 
     LazyVerticalGrid(
         columns = GridCells.Fixed(3),
+        state = gridState,
         modifier =
             modifier
                 .height(Spacing.Spacing200)
                 .padding(vertical = Spacing.Spacing8),
     ) {
         itemsIndexed(
-            items = List(yearCount) { cal.yearRange.first + it },
+            items = List(yearCount) { yearRange.first + it },
         ) { _, year ->
             CalendarYearCell(
-                year = year,
+                label = cal.formatNumber(year),
                 isSelected = year == state.displayYear,
                 onClick = {
                     state.displayYear = year
@@ -399,7 +405,7 @@ internal fun CalendarMonthView(
 
 @Composable
 private fun CalendarYearCell(
-    year: Int,
+    label: String,
     isSelected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -418,7 +424,7 @@ private fun CalendarYearCell(
                 .padding(vertical = Spacing.Spacing8),
     ) {
         Text(
-            text = year.toString(),
+            text = label,
             style = MaterialTheme.typography.bodyMedium,
             color = textColor,
             textAlign = TextAlign.Center,
