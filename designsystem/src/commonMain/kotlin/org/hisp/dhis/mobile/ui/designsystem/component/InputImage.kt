@@ -20,6 +20,7 @@ import org.hisp.dhis.mobile.ui.designsystem.resource.provideStringResource
  * @param uploadState: controls whether the image is added, loading, or need to be added.
  * @param addImageBtnText: controls the text to be shown for the add image button.
  * @param downloadButtonVisible: controls whether the download button is visible or not.
+ * @param shareOnly: when true, the image only offers the share action, see [ImageBlock].
  * @param isRequired: controls whether the field is mandatory or not.
  * @param imageFilePath: the path to the file to render,
  * we can use loadPainter, loadImageBitmap, loadSvgPainter or loadXmlImageVector.
@@ -39,6 +40,7 @@ fun InputImage(
     uploadState: UploadState = UploadState.ADD,
     addImageBtnText: String = provideStringResource("add_image"),
     downloadButtonVisible: Boolean = true,
+    shareOnly: Boolean = false,
     isRequired: Boolean = false,
     imageFilePath: String?,
     modifier: Modifier = Modifier,
@@ -57,6 +59,7 @@ fun InputImage(
         addButtonIcon = Icons.Outlined.FileUpload,
         uploadState = uploadState,
         downloadButtonVisible = downloadButtonVisible,
+        shareOnly = shareOnly,
         isRequired = isRequired,
         load = { imageFilePath.orEmpty() },
         painterFor = { path -> buildPainterForFile(path).painter },
@@ -87,6 +90,7 @@ fun InputImage(
  * @param uploadState: controls whether the image is added, loading, or need to be added.
  * @param addImageBtnText: controls the text to be shown for the add image button.
  * @param downloadButtonVisible: controls whether the download button is visible or not.
+ * @param shareOnly: when true, the image only offers the share action, see [ImageBlock].
  * @param isRequired: controls whether the field is mandatory or not.
  * @param load: to load an image stored in the resource, device memory or from network,
  * we can use loadPainter, loadImageBitmap, loadSvgPainter or loadXmlImageVector.
@@ -112,6 +116,7 @@ fun <T> InputImage(
     uploadState: UploadState = UploadState.ADD,
     addImageBtnText: String = provideStringResource("add_image"),
     downloadButtonVisible: Boolean = true,
+    shareOnly: Boolean = false,
     isRequired: Boolean = false,
     load: suspend () -> T,
     painterFor: (@Composable (T) -> Painter)? = null,
@@ -134,6 +139,7 @@ fun <T> InputImage(
         addButtonIcon = Icons.Outlined.FileUpload,
         uploadState = uploadState,
         downloadButtonVisible = downloadButtonVisible,
+        shareOnly = shareOnly,
         downloadButtonVisibleFor = downloadButtonVisibleFor,
         isRequired = isRequired,
         load = load,

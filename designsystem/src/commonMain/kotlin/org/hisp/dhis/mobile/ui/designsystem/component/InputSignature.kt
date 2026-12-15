@@ -27,6 +27,7 @@ import org.hisp.dhis.mobile.ui.designsystem.resource.provideStringResource
  * @param legendData: manages the legendComponent.
  * @param addSignatureBtnText: controls the text to be shown for the add signature button.
  * @param downloadButtonVisible: controls whether the download button is visible or not.
+ * @param shareOnly: when true, the image only offers the share action, see [ImageBlock].
  * @param isRequired: controls whether the field is mandatory or not.
  * @param load: to load an image stored in the resource, device memory or from network.
  * we can use loadPainter, loadImageBitmap, loadSvgPainter or loadXmlImageVector.
@@ -48,6 +49,7 @@ fun <T> InputSignature(
     legendData: LegendData? = null,
     addSignatureBtnText: String = provideStringResource("add_signature"),
     downloadButtonVisible: Boolean = true,
+    shareOnly: Boolean = false,
     isRequired: Boolean = false,
     load: suspend () -> T,
     painterFor: (@Composable (T) -> Painter)? = null,
@@ -69,6 +71,7 @@ fun <T> InputSignature(
         addButtonIcon = Icons.Outlined.Draw,
         uploadState = uploadState,
         downloadButtonVisible = downloadButtonVisible,
+        shareOnly = shareOnly,
         isRequired = isRequired,
         load = load,
         painterFor = painterFor,

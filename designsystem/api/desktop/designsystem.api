@@ -252,7 +252,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/ColorStyle : j
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$BasicInputImageKt {
 	public static final field INSTANCE Lorg/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$BasicInputImageKt;
 	public fun <init> ()V
-	public final fun getLambda$871899440$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-489686644$designsystem ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$BasicTextInputKt {
@@ -284,15 +284,9 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSing
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$FullScreenImageKt {
 	public static final field INSTANCE Lorg/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$FullScreenImageKt;
 	public fun <init> ()V
-	public final fun getLambda$-128054246$designsystem ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1018279996$designsystem ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1994289989$designsystem ()Lkotlin/jvm/functions/Function2;
-}
-
-public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$ImageBlockKt {
-	public static final field INSTANCE Lorg/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$ImageBlockKt;
-	public fun <init> ()V
-	public final fun getLambda$-1558606142$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1879384644$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-914189663$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1524270710$designsystem ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$IndicatorKt {
@@ -565,7 +559,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/FullScreenDial
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/FullScreenImageKt {
-	public static final fun FullScreenImage (Landroidx/compose/ui/graphics/painter/Painter;Ljava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+	public static final fun FullScreenImage (Landroidx/compose/ui/graphics/painter/Painter;Ljava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/HelperStyle : java/lang/Enum {
@@ -594,7 +588,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/IconButtonStyl
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ImageBlockKt {
-	public static final fun ImageBlock (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Landroidx/compose/ui/Modifier;ZLkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ImageBlock (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Landroidx/compose/ui/Modifier;ZLkotlin/jvm/functions/Function3;ZLkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;III)V
 }
 
 public abstract class org/hisp/dhis/mobile/ui/designsystem/component/ImageCardData {
@@ -702,8 +696,8 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/InputFileResou
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InputImageKt {
-	public static final fun InputImage (Ljava/lang/String;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;Lorg/hisp/dhis/mobile/ui/designsystem/component/UploadState;Ljava/lang/String;ZZLjava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;III)V
-	public static final fun InputImage (Ljava/lang/String;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;Lorg/hisp/dhis/mobile/ui/designsystem/component/UploadState;Ljava/lang/String;ZZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;III)V
+	public static final fun InputImage (Ljava/lang/String;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;Lorg/hisp/dhis/mobile/ui/designsystem/component/UploadState;Ljava/lang/String;ZZZLjava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;III)V
+	public static final fun InputImage (Ljava/lang/String;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;Lorg/hisp/dhis/mobile/ui/designsystem/component/UploadState;Ljava/lang/String;ZZZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;III)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InputIntegerKt {
@@ -800,7 +794,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/InputShellStat
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InputSignatureKt {
-	public static final fun InputSignature (Ljava/lang/String;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;Lkotlin/jvm/functions/Function2;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;Ljava/lang/String;ZZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;III)V
+	public static final fun InputSignature (Ljava/lang/String;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;Lkotlin/jvm/functions/Function2;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;Ljava/lang/String;ZZZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;III)V
 }
 
 public abstract class org/hisp/dhis/mobile/ui/designsystem/component/InputStyle {
