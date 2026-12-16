@@ -13,19 +13,27 @@ import androidx.compose.ui.text.input.TextFieldValue
 import org.hisp.dhis.mobile.ui.designsystem.component.DateTimeActionType
 import org.hisp.dhis.mobile.ui.designsystem.component.SelectableDates
 import org.hisp.dhis.mobile.ui.designsystem.component.SupportingTextData
+import org.hisp.dhis.mobile.ui.designsystem.component.model.CalendarMath
+import org.hisp.dhis.mobile.ui.designsystem.component.model.CalendarSystem
 import org.hisp.dhis.mobile.ui.designsystem.component.state.InputDateTimeData
 import org.hisp.dhis.mobile.ui.designsystem.component.state.InputDateTimeState
 import org.hisp.dhis.mobile.ui.designsystem.platform.dates.isValidDate
-import org.hisp.dhis.mobile.ui.designsystem.platform.dates.localeUsesLatinDigits
-import org.hisp.dhis.mobile.ui.designsystem.platform.dates.normalizeToGregorian
 import org.hisp.dhis.mobile.ui.designsystem.platform.dates.parseStringDateToMillis
 import org.hisp.dhis.mobile.ui.designsystem.platform.dates.yearInDate
 import org.hisp.dhis.mobile.ui.designsystem.theme.DHIS2Theme
 
+/**
+ * Stored value (ISO Gregorian) -> UI value (`ddMMyyyy[HHmm]` / `HHmm`).
+ * With a [calendarSystem], the day, month and year of the UI value are in that calendar.
+ */
 internal fun formatStoredDateToUI(
     textFieldValue: TextFieldValue,
     valueType: DateTimeActionType?,
+    calendarSystem: CalendarSystem? = null,
 ): TextFieldValue {
+    if (calendarSystem != null && valueType != null && valueType != DateTimeActionType.TIME) {
+        return storedDateToCalendarUi(textFieldValue, valueType, calendarSystem)
+    }
     try {
         return when (valueType) {
             DateTimeActionType.DATE_TIME -> {
@@ -139,20 +147,28 @@ internal fun getDefaultFormat(actionType: DateTimeActionType): String =
         DateTimeActionType.DATE_TIME -> "ddMMyyyyHHmm"
     }
 
+/**
+ * UI value -> stored value (ISO Gregorian). Digits of any script are normalized to Latin first.
+ * With a [calendarSystem], the UI value is read as a date of that calendar.
+ */
 internal fun formatUIDateToStored(
     textFieldValue: TextFieldValue,
     valueType: DateTimeActionType?,
+    calendarSystem: CalendarSystem? = null,
 ): TextFieldValue {
+    val normalizedDateString = CalendarMath.normalizeDigits(textFieldValue.text)
     val normalizedTextField =
-        if (localeUsesLatinDigits()) {
+        if (normalizedDateString == textFieldValue.text) {
             textFieldValue
         } else {
-            val normalizedDateString = normalizeToGregorian(textFieldValue.text)
             textFieldValue.copy(
                 text = normalizedDateString,
                 selection = TextRange(normalizedDateString.length),
             )
         }
+    if (calendarSystem != null && valueType != null && valueType != DateTimeActionType.TIME) {
+        return calendarUiToStored(normalizedTextField, valueType, calendarSystem)
+    }
     val inputDateString = normalizedTextField.text
 
     return when (valueType) {
@@ -233,6 +249,7 @@ internal fun getSupportingTextList(
     dateOutOfRangeItem: SupportingTextData,
     incorrectHourFormatItem: SupportingTextData,
     incorrectDateFormatItem: SupportingTextData,
+    calendarSystem: CalendarSystem? = null,
 ): List<SupportingTextData> {
     val supportingTextList = state.supportingText?.toMutableList() ?: mutableListOf()
 
@@ -248,9 +265,9 @@ internal fun getSupportingTextList(
                     dateOutOfRangeItem,
                     incorrectDateFormatItem,
                     incorrectHourFormatItem,
-                    state,
                     data,
                     supportingTextList,
+                    calendarSystem,
                 )
             }
 
@@ -263,6 +280,7 @@ internal fun getSupportingTextList(
                     supportingTextList,
                     dateOutOfRangeItem,
                     incorrectDateFormatItem,
+                    calendarSystem,
                 )
             }
         }
@@ -278,7 +296,22 @@ internal fun getDateSupportingText(
     supportingTextList: MutableList<SupportingTextData>,
     dateOutOfRangeItem: SupportingTextData,
     incorrectDateFormatItem: SupportingTextData,
+    calendarSystem: CalendarSystem? = null,
 ): List<SupportingTextData> {
+    if (calendarSystem != null) {
+        if (uiValue.text.length == 8) {
+            addCalendarDateSupportingText(
+                uiDate = uiValue.text,
+                calendarSystem = calendarSystem,
+                selectableDates = selectableDates,
+                yearRange = yearRange,
+                supportingTextList = supportingTextList,
+                dateOutOfRangeItem = dateOutOfRangeItem,
+                incorrectDateFormatItem = incorrectDateFormatItem,
+            )
+        }
+        return supportingTextList
+    }
     if (uiValue.text.length == 8) {
         val dateIsInRange = dateIsInRange(parseStringDateToMillis(uiValue.text), selectableDates)
         val isValidDateFormat = isValidDate(uiValue.text)
@@ -294,16 +327,25 @@ internal fun getDateTimeSupportingTextList(
     dateOutOfRangeItem: SupportingTextData,
     incorrectDateFormatItem: SupportingTextData,
     incorrectHourFormatItem: SupportingTextData,
-    state: InputDateTimeState,
     data: InputDateTimeData,
     supportingTextList: MutableList<SupportingTextData>,
+    calendarSystem: CalendarSystem? = null,
 ): List<SupportingTextData> {
-    if (uiValue.text.length == 12) {
+    if (uiValue.text.length == 12 && calendarSystem != null) {
+        addCalendarDateSupportingText(
+            uiDate = uiValue.text.substring(0, 8),
+            calendarSystem = calendarSystem,
+            selectableDates = data.selectableDates,
+            yearRange = data.yearRange,
+            supportingTextList = supportingTextList,
+            dateOutOfRangeItem = dateOutOfRangeItem,
+            incorrectDateFormatItem = incorrectDateFormatItem,
+        )
+        if (!isValidHourFormat(uiValue.text.substring(8, 12))) supportingTextList.add(incorrectHourFormatItem)
+    } else if (uiValue.text.length == 12) {
         val dateIsInRange =
             dateIsInRange(
-                parseStringDateToMillis(
-                    state.inputTextFieldValue!!.text.substring(0, state.inputTextFieldValue!!.text.length - 4),
-                ),
+                parseStringDateToMillis(uiValue.text.substring(0, 8)),
                 data.selectableDates,
             )
         val dateIsInYearRange = yearIsInRange(uiValue.text, getDefaultFormat(data.actionType), data.yearRange)

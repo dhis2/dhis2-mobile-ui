@@ -37,14 +37,21 @@ import org.hisp.dhis.mobile.ui.designsystem.component.AgeInputType.Age
 import org.hisp.dhis.mobile.ui.designsystem.component.AgeInputType.DateOfBirth
 import org.hisp.dhis.mobile.ui.designsystem.component.AgeInputType.None
 import org.hisp.dhis.mobile.ui.designsystem.component.TimeUnitValues.YEARS
+import org.hisp.dhis.mobile.ui.designsystem.component.internal.calendarYearRange
+import org.hisp.dhis.mobile.ui.designsystem.component.internal.dateBounds
 import org.hisp.dhis.mobile.ui.designsystem.component.internal.dateIsInRange
+import org.hisp.dhis.mobile.ui.designsystem.component.internal.epochMillisToCalendarUi
+import org.hisp.dhis.mobile.ui.designsystem.component.internal.formatSelectableDate
 import org.hisp.dhis.mobile.ui.designsystem.component.internal.formatStoredDateToUI
 import org.hisp.dhis.mobile.ui.designsystem.component.internal.formatUIDateToStored
 import org.hisp.dhis.mobile.ui.designsystem.component.internal.getDateSupportingText
 import org.hisp.dhis.mobile.ui.designsystem.component.internal.getSelectableDates
+import org.hisp.dhis.mobile.ui.designsystem.component.internal.parseCalendarUiDate
+import org.hisp.dhis.mobile.ui.designsystem.component.model.CalendarSystem
 import org.hisp.dhis.mobile.ui.designsystem.component.model.DateTransformation.Companion.DATE_MASK
 import org.hisp.dhis.mobile.ui.designsystem.component.model.RegExValidations
 import org.hisp.dhis.mobile.ui.designsystem.component.state.InputAgeState
+import org.hisp.dhis.mobile.ui.designsystem.component.state.rememberCalendarPickerState
 import org.hisp.dhis.mobile.ui.designsystem.platform.dates.currentYear
 import org.hisp.dhis.mobile.ui.designsystem.platform.dates.formatDate
 import org.hisp.dhis.mobile.ui.designsystem.platform.dates.getDate
@@ -64,6 +71,9 @@ import org.jetbrains.compose.resources.stringResource
  * [DatePicker] Input mode  will always follow locale format.
  * @param state: an [InputAgeState] with all the parameters for the input
  * @param modifier: optional modifier.
+ * @param calendarSystem: calendar used to show, pick and validate the date of birth. The
+ * [AgeInputType.DateOfBirth] value stays ISO Gregorian (`yyyy-MM-dd`); computing the age from it
+ * is up to the caller. When null, the Material 3 Gregorian picker is used.
  */
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -73,10 +83,14 @@ fun InputAge(
     onValueChanged: (AgeInputType?) -> Unit,
     onImeActionClick: ((ImeAction) -> Unit)? = null,
     modifier: Modifier = Modifier,
+    calendarSystem: CalendarSystem? = null,
 ) {
     val uiData = state.uiData
     val inputType = state.inputType
-    val uiValue = remember(getTextFieldValue(inputType)) { formatStoredDateToUI(getTextFieldValue(inputType), DateTimeActionType.DATE) }
+    val uiValue =
+        remember(getTextFieldValue(inputType), calendarSystem) {
+            formatStoredDateToUI(getTextFieldValue(inputType), DateTimeActionType.DATE, calendarSystem)
+        }
     val focusManager = LocalFocusManager.current
     val focusRequester = remember { FocusRequester() }
 
@@ -108,7 +122,10 @@ fun InputAge(
     val datePickerState =
         uiValue.text
             .takeIf {
-                it.isNotEmpty() && isValidDate(it) && dateIsInRange(parseStringDateToMillis(it), selectableDates)
+                calendarSystem == null &&
+                    it.isNotEmpty() &&
+                    isValidDate(it) &&
+                    dateIsInRange(parseStringDateToMillis(it), selectableDates)
             }?.let {
                 rememberDatePickerState(
                     initialSelectedDateMillis = parseStringDateToMillis(it),
@@ -157,8 +174,8 @@ fun InputAge(
 
     val dateOutOfRangeText =
         "${provideStringResource("date_out_of_range")} (" +
-            formatStringToDate(selectableDates.initialDate) + " - " +
-            formatStringToDate(selectableDates.endDate) + ")"
+            formatSelectableDate(selectableDates.initialDate, calendarSystem) + " - " +
+            formatSelectableDate(selectableDates.endDate, calendarSystem) + ")"
     val dateOutOfRangeItem =
         SupportingTextData(
             text = dateOutOfRangeText,
@@ -178,6 +195,7 @@ fun InputAge(
             dateOutOfRangeItem,
             incorrectDateFormatItem,
             selectableDates,
+            calendarSystem,
         )
 
     InputShell(
@@ -219,7 +237,7 @@ fun InputAge(
                             ) {
                                 return@BasicTextField
                             }
-                            manageOnValueChanged(newText, inputType, onValueChanged)
+                            manageOnValueChanged(newText, inputType, onValueChanged, calendarSystem)
                         },
                         enabled = state.inputState != InputShellState.DISABLED,
                         state = state.inputState,
@@ -278,7 +296,50 @@ fun InputAge(
         inputStyle = uiData.inputStyle,
     )
 
-    if (showDatePicker) {
+    if (showDatePicker && calendarSystem != null) {
+        val bounds =
+            remember(selectableDates) {
+                dateBounds(selectableDates, IntRange(MIN_YEAR, MAX_YEAR))
+            }
+        val initialSelectedDate =
+            remember(uiValue.text, calendarSystem) {
+                uiValue.text
+                    .takeIf { it.length == DATE_MASK.length }
+                    ?.let { parseCalendarUiDate(it, calendarSystem) }
+            }
+        CalendarPickerModal(
+            modifier = Modifier.testTag("DATE_PICKER"),
+            state =
+                rememberCalendarPickerState(
+                    calendarSystem = calendarSystem,
+                    initialSelectedDate = initialSelectedDate,
+                    yearRange = calendarYearRange(bounds, calendarSystem),
+                    selectableDates = { it in bounds },
+                ),
+            title = uiData.title,
+            acceptText = uiData.acceptText,
+            cancelText = uiData.cancelText,
+            onConfirm = { selectedDateMillis ->
+                val uiDate = selectedDateMillis?.let { epochMillisToCalendarUi(it, calendarSystem) }
+                if (uiDate != null) {
+                    showDatePicker = false
+                    if (inputType is DateOfBirth) {
+                        onValueChanged.invoke(
+                            DateOfBirth(
+                                formatUIDateToStored(
+                                    TextFieldValue(uiDate, TextRange(uiDate.length)),
+                                    DateTimeActionType.DATE,
+                                    calendarSystem,
+                                ),
+                            ),
+                        )
+                    }
+                }
+            },
+            onCancel = { showDatePicker = false },
+            onDismissRequest = { showDatePicker = false },
+        )
+    } else if (showDatePicker) {
         MaterialTheme(
             colorScheme =
                 DHIS2Theme.colorScheme.copy(
@@ -373,6 +434,7 @@ private fun provideSupportingText(
     dateOutOfRangeItem: SupportingTextData,
     incorrectDateFormatItem: SupportingTextData,
     selectableDates: SelectableDates,
+    calendarSystem: CalendarSystem?,
 ): List<SupportingTextData> {
     val supportingTextList = supportingText?.toMutableList() ?: mutableListOf()
 
@@ -385,6 +447,7 @@ private fun provideSupportingText(
             supportingTextList = supportingTextList,
             dateOutOfRangeItem = dateOutOfRangeItem,
             incorrectDateFormatItem = incorrectDateFormatItem,
+            calendarSystem = calendarSystem,
         )
     } ?: supportingTextList
 }
@@ -393,12 +456,16 @@ private fun manageOnValueChanged(
     newText: TextFieldValue,
     inputType: AgeInputType,
     onValueChanged: (AgeInputType?) -> Unit,
+    calendarSystem: CalendarSystem?,
 ) {
     val allowedCharacters = RegExValidations.DATE_TIME.regex
     if (allowedCharacters.containsMatchIn(newText.text) || newText.text.isBlank()) {
         when (inputType) {
             is Age -> onValueChanged.invoke(inputType.copy(value = newText))
-            is DateOfBirth -> onValueChanged.invoke(DateOfBirth(formatUIDateToStored(newText, DateTimeActionType.DATE)))
+            is DateOfBirth ->
+                onValueChanged.invoke(
+                    DateOfBirth(formatUIDateToStored(newText, DateTimeActionType.DATE, calendarSystem)),
+                )
             None -> onValueChanged.invoke(None)
         }
     }
