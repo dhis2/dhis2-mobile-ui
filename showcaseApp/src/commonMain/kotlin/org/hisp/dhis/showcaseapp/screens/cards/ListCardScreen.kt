@@ -28,6 +28,7 @@ import org.hisp.dhis.mobile.ui.designsystem.component.AdditionalInfoItemColor
 import org.hisp.dhis.mobile.ui.designsystem.component.Avatar
 import org.hisp.dhis.mobile.ui.designsystem.component.AvatarStyleData
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
 import org.hisp.dhis.mobile.ui.designsystem.component.ButtonStyle
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnComponentContainer
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnScreenContainer
@@ -155,8 +156,7 @@ fun ListCardScreen(horizontal: Boolean) {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,
@@ -192,8 +192,7 @@ fun ListCardScreen(horizontal: Boolean) {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,
@@ -229,8 +228,7 @@ fun ListCardScreen(horizontal: Boolean) {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,
@@ -266,8 +264,7 @@ fun ListCardScreen(horizontal: Boolean) {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,
@@ -303,8 +300,7 @@ fun ListCardScreen(horizontal: Boolean) {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,
@@ -338,8 +334,7 @@ fun ListCardScreen(horizontal: Boolean) {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,
@@ -374,8 +369,7 @@ fun ListCardScreen(horizontal: Boolean) {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,
@@ -426,8 +420,7 @@ fun ListCardScreen(horizontal: Boolean) {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,
@@ -484,8 +477,7 @@ fun ListCardScreen(horizontal: Boolean) {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,
@@ -522,8 +514,7 @@ fun ListCardScreen(horizontal: Boolean) {
                         ),
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,
@@ -554,8 +545,7 @@ fun ListCardScreen(horizontal: Boolean) {
                         ),
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,
@@ -601,8 +591,7 @@ fun ListCardScreen(horizontal: Boolean) {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,

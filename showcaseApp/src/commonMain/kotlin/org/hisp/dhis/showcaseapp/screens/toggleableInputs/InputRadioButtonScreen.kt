@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnComponentContainer
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnScreenContainer
 import org.hisp.dhis.mobile.ui.designsystem.component.InputRadioButton
@@ -94,10 +95,10 @@ fun InputRadioButtonScreen() {
         mutableStateOf<RadioButtonData?>(radioButtonDataItemsHorizontal[0])
     }
     var showSupportingText by remember { mutableStateOf(false) }
-    ColumnScreenContainer(ToggleableInputs.INPUT_RADIO_BUTTON.label) {
-        Button(text = "Click to show/Hide supporting text") {
+    ColumnScreenContainer(title = ToggleableInputs.INPUT_RADIO_BUTTON.label) {
+        Button(state = ButtonState(text = "Click to show/Hide supporting text"), onClick = {
             showSupportingText = !showSupportingText
-        }
+        })
 
         ColumnComponentContainer("Basic state with vertical orientation") {
             InputRadioButton(

@@ -13,6 +13,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
 import org.hisp.dhis.mobile.ui.designsystem.component.ButtonStyle
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnComponentContainer
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnScreenContainer
@@ -103,9 +104,7 @@ fun InputSegmentedShellScreen() {
             )
             Row(modifier = Modifier.fillMaxWidth()) {
                 Button(
-                    enabled = true,
-                    style = ButtonStyle.FILLED,
-                    text = "Validate",
+                    state = ButtonState(text = "Validate", enabled = true, style = ButtonStyle.FILLED),
                     onClick = {
                         newValue = savedValue
                     },

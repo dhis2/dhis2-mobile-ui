@@ -24,6 +24,7 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import mobile_ui.showcaseapp.generated.resources.Res
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
 import org.hisp.dhis.mobile.ui.designsystem.component.ButtonStyle
 import org.hisp.dhis.mobile.ui.designsystem.component.InputDialog
 import org.hisp.dhis.mobile.ui.designsystem.component.InputShellState
@@ -174,8 +175,7 @@ fun TableScreen() {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.FILLED,
-                            text = "Done",
+                            state = ButtonState(text = "Done", style = ButtonStyle.FILLED),
                             onClick = {
                                 selectedTableCell = null
                             },

@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import org.hisp.dhis.mobile.ui.designsystem.component.BottomSheetShell
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
 import org.hisp.dhis.mobile.ui.designsystem.component.ButtonBlock
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
 import org.hisp.dhis.mobile.ui.designsystem.component.ButtonStyle
 import org.hisp.dhis.mobile.ui.designsystem.component.ColorStyle
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnComponentContainer
@@ -152,15 +153,13 @@ fun BottomSheetScreen() {
                     modifier = Modifier.padding(BottomSheetShellDefaults.buttonBlockPaddings()),
                     primaryButton = {
                         Button(
-                            style = ButtonStyle.FILLED,
+                            state = ButtonState(text = "Label", enabled = true, style = ButtonStyle.FILLED),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Filled.Add,
                                     contentDescription = "Button",
                                 )
                             },
-                            enabled = true,
-                            text = "Label",
                             onClick = {
                                 showBottomSheetShellMaxExpansion = false
                             },
@@ -206,15 +205,13 @@ fun BottomSheetScreen() {
                         ),
                     primaryButton = {
                         Button(
-                            style = ButtonStyle.FILLED,
+                            state = ButtonState(text = "Label", enabled = true, style = ButtonStyle.FILLED),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Filled.Add,
                                     contentDescription = "Button",
                                 )
                             },
-                            enabled = true,
-                            text = "Label",
                             onClick = {
                                 showBottomSheetShellMaxExpansion = false
                             },
@@ -254,15 +251,13 @@ fun BottomSheetScreen() {
                 ButtonBlock(
                     primaryButton = {
                         Button(
-                            style = ButtonStyle.FILLED,
+                            state = ButtonState(text = "Label", enabled = true, style = ButtonStyle.FILLED),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Filled.Add,
                                     contentDescription = "Button",
                                 )
                             },
-                            enabled = true,
-                            text = "Label",
                             onClick = {
                                 showBottomSheetShellSingleButton = false
                             },
@@ -306,16 +301,14 @@ fun BottomSheetScreen() {
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Button(
+                        state = ButtonState(text = "Label", enabled = true, style = ButtonStyle.OUTLINED),
                         modifier = Modifier.weight(0.5f),
-                        style = ButtonStyle.OUTLINED,
                         icon = {
                             Icon(
                                 imageVector = Icons.Filled.Add,
                                 contentDescription = "Button",
                             )
                         },
-                        enabled = true,
-                        text = "Label",
                         onClick = {
                             showBottomSheetShellTwoButtons = false
                         },
@@ -323,16 +316,14 @@ fun BottomSheetScreen() {
 
                     Spacer(Modifier.size(Spacing.Spacing8))
                     Button(
+                        state = ButtonState(text = "Label", enabled = true, style = ButtonStyle.FILLED),
                         modifier = Modifier.weight(0.5f),
-                        style = ButtonStyle.FILLED,
                         icon = {
                             Icon(
                                 imageVector = Icons.Filled.Add,
                                 contentDescription = "Button",
                             )
                         },
-                        enabled = true,
-                        text = "Label",
                         onClick = {
                         },
                     )
@@ -372,15 +363,13 @@ fun BottomSheetScreen() {
                     modifier = Modifier.padding(BottomSheetShellDefaults.buttonBlockPaddings()),
                     primaryButton = {
                         Button(
-                            style = ButtonStyle.OUTLINED,
+                            state = ButtonState(text = "Label", enabled = true, style = ButtonStyle.OUTLINED),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Filled.Add,
                                     contentDescription = "Button",
                                 )
                             },
-                            enabled = true,
-                            text = "Label",
                             onClick = {
                                 showBottomSheetShellTwoButtons = false
                             },
@@ -389,15 +378,13 @@ fun BottomSheetScreen() {
                     },
                     secondaryButton = {
                         Button(
-                            style = ButtonStyle.FILLED,
+                            state = ButtonState(text = "Label", enabled = true, style = ButtonStyle.FILLED),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Filled.Add,
                                     contentDescription = "Button",
                                 )
                             },
-                            enabled = true,
-                            text = "Label",
                             onClick = {
                             },
                             modifier = Modifier.fillMaxWidth(),
@@ -460,8 +447,8 @@ fun BottomSheetScreen() {
                     modifier = Modifier.padding(BottomSheetShellDefaults.buttonBlockPaddings()),
                 ) {
                     Button(
+                        state = ButtonState(text = "Cancel"),
                         modifier = Modifier.weight(1f),
-                        text = "Cancel",
                         onClick = {
                             showBottomSheetWithoutContent = false
                         },
@@ -470,10 +457,8 @@ fun BottomSheetScreen() {
                     Spacer(Modifier.requiredWidth(16.dp))
 
                     Button(
+                        state = ButtonState(text = "Delete", style = ButtonStyle.FILLED, colorStyle = ColorStyle.ERROR),
                         modifier = Modifier.weight(1f),
-                        text = "Delete",
-                        colorStyle = ColorStyle.ERROR,
-                        style = ButtonStyle.FILLED,
                         onClick = {
                             showBottomSheetWithoutContent = false
                         },
@@ -488,91 +473,82 @@ fun BottomSheetScreen() {
     ColumnScreenContainer(title = BottomSheets.BOTTOM_SHEET.label) {
         ColumnComponentContainer("Legend type bottom sheet shell") {
             Button(
-                enabled = true,
-                ButtonStyle.FILLED,
-                text = "Show Modal",
-            ) {
-                showLegendBottomSheetShell = !showLegendBottomSheetShell
-            }
+                state = ButtonState(text = "Show Modal", enabled = true, style = ButtonStyle.FILLED),
+                onClick = {
+                    showLegendBottomSheetShell = !showLegendBottomSheetShell
+                },
+            )
         }
 
         ColumnComponentContainer("Bottom sheet shell with scrollable content") {
             Button(
-                enabled = true,
-                ButtonStyle.FILLED,
-                text = "Show Modal",
-            ) {
-                showBottomSheetShellScrollableContent = !showBottomSheetShellScrollableContent
-            }
+                state = ButtonState(text = "Show Modal", enabled = true, style = ButtonStyle.FILLED),
+                onClick = {
+                    showBottomSheetShellScrollableContent = !showBottomSheetShellScrollableContent
+                },
+            )
         }
 
         ColumnComponentContainer("Bottom sheet shell with with maximum expansion ") {
             Button(
-                enabled = true,
-                ButtonStyle.FILLED,
-                text = "Show Modal",
-            ) {
-                showBottomSheetShellMaxExpansion = !showBottomSheetShellScrollableContent
-            }
+                state = ButtonState(text = "Show Modal", enabled = true, style = ButtonStyle.FILLED),
+                onClick = {
+                    showBottomSheetShellMaxExpansion = !showBottomSheetShellScrollableContent
+                },
+            )
         }
         ColumnComponentContainer("Bottom sheet shell with single button") {
             Button(
-                enabled = true,
-                ButtonStyle.FILLED,
-                text = "Show Modal",
-            ) {
-                showBottomSheetShellSingleButton = !showBottomSheetShellSingleButton
-            }
+                state = ButtonState(text = "Show Modal", enabled = true, style = ButtonStyle.FILLED),
+                onClick = {
+                    showBottomSheetShellSingleButton = !showBottomSheetShellSingleButton
+                },
+            )
         }
 
         ColumnComponentContainer("Bottom sheet shell with two buttons") {
             Button(
-                enabled = true,
-                ButtonStyle.FILLED,
-                text = "Show Modal",
-            ) {
-                showBottomSheetShellTwoButtons = !showBottomSheetShellTwoButtons
-            }
+                state = ButtonState(text = "Show Modal", enabled = true, style = ButtonStyle.FILLED),
+                onClick = {
+                    showBottomSheetShellTwoButtons = !showBottomSheetShellTwoButtons
+                },
+            )
         }
 
-        ColumnComponentContainer("Bottom sheet shell with for devices with edge to edge enabled") {
+        ColumnComponentContainer(subTitle = "Bottom sheet shell with for devices with edge to edge enabled") {
             Button(
-                enabled = true,
-                ButtonStyle.FILLED,
-                text = "Show Modal",
-            ) {
-                showBottomSheetWithAndroid35Paddings = !showBottomSheetWithAndroid35Paddings
-            }
+                state = ButtonState(text = "Show Modal", enabled = true, style = ButtonStyle.FILLED),
+                onClick = {
+                    showBottomSheetWithAndroid35Paddings = !showBottomSheetWithAndroid35Paddings
+                },
+            )
         }
 
         ColumnComponentContainer("Bottom sheet shell with search bar") {
             Button(
-                enabled = true,
-                ButtonStyle.FILLED,
-                text = "Show Modal",
-            ) {
-                showBottomSheetWithSearchBar = !showBottomSheetWithSearchBar
-            }
+                state = ButtonState(text = "Show Modal", enabled = true, style = ButtonStyle.FILLED),
+                onClick = {
+                    showBottomSheetWithSearchBar = !showBottomSheetWithSearchBar
+                },
+            )
         }
 
         ColumnComponentContainer("Bottom sheet shell without title") {
             Button(
-                enabled = true,
-                ButtonStyle.FILLED,
-                text = "Show Modal",
-            ) {
-                showBottomSheetWithoutTitle = !showBottomSheetWithoutTitle
-            }
+                state = ButtonState(text = "Show Modal", enabled = true, style = ButtonStyle.FILLED),
+                onClick = {
+                    showBottomSheetWithoutTitle = !showBottomSheetWithoutTitle
+                },
+            )
         }
 
         ColumnComponentContainer("Bottom sheet shell without content") {
             Button(
-                enabled = true,
-                ButtonStyle.FILLED,
-                text = "Show Modal",
-            ) {
-                showBottomSheetWithoutContent = !showBottomSheetWithoutContent
-            }
+                state = ButtonState(text = "Show Modal", enabled = true, style = ButtonStyle.FILLED),
+                onClick = {
+                    showBottomSheetWithoutContent = !showBottomSheetWithoutContent
+                },
+            )
         }
     }
 }

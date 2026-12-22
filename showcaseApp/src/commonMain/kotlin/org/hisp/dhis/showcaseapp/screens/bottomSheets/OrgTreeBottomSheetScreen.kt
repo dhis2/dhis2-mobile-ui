@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
 import org.hisp.dhis.mobile.ui.designsystem.component.ButtonStyle
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnComponentContainer
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnScreenContainer
@@ -149,52 +150,47 @@ fun OrgTreeBottomSheetScreen() {
     ColumnScreenContainer(title = BottomSheets.ORG_TREE_BOTTOM_SHEET.label) {
         ColumnComponentContainer("Org Tree Bottom Sheet with single item") {
             Button(
-                enabled = true,
-                ButtonStyle.FILLED,
-                text = "Show One Org Tree Bottom Sheet",
-            ) {
-                showOneOrgTreeBottomSheet = !showOneOrgTreeBottomSheet
-            }
+                state = ButtonState(text = "Show One Org Tree Bottom Sheet", enabled = true, style = ButtonStyle.FILLED),
+                onClick = {
+                    showOneOrgTreeBottomSheet = !showOneOrgTreeBottomSheet
+                },
+            )
         }
 
         ColumnComponentContainer("Org Tree Bottom Sheet with multiple items") {
             Button(
-                enabled = true,
-                ButtonStyle.FILLED,
-                text = "Show Two Org Tree Bottom Sheet",
-            ) {
-                showTwoOrgTreeBottomSheet = !showTwoOrgTreeBottomSheet
-            }
+                state = ButtonState(text = "Show Two Org Tree Bottom Sheet", enabled = true, style = ButtonStyle.FILLED),
+                onClick = {
+                    showTwoOrgTreeBottomSheet = !showTwoOrgTreeBottomSheet
+                },
+            )
         }
 
         ColumnComponentContainer("Org Tree Bottom Sheet with medium items") {
             Button(
-                enabled = true,
-                ButtonStyle.FILLED,
-                text = "Show Org Tree Bottom Sheet",
-            ) {
-                showMediumOrgTreeBottomSheet = !showMediumOrgTreeBottomSheet
-            }
+                state = ButtonState(text = "Show Org Tree Bottom Sheet", enabled = true, style = ButtonStyle.FILLED),
+                onClick = {
+                    showMediumOrgTreeBottomSheet = !showMediumOrgTreeBottomSheet
+                },
+            )
         }
 
         ColumnComponentContainer("Org Tree Bottom Sheet with large items") {
             Button(
-                enabled = true,
-                ButtonStyle.FILLED,
-                text = "Show Large Org Tree Bottom Sheet",
-            ) {
-                showLargeOrgTreeBottomSheet = !showLargeOrgTreeBottomSheet
-            }
+                state = ButtonState(text = "Show Large Org Tree Bottom Sheet", enabled = true, style = ButtonStyle.FILLED),
+                onClick = {
+                    showLargeOrgTreeBottomSheet = !showLargeOrgTreeBottomSheet
+                },
+            )
         }
 
         ColumnComponentContainer("Transfer Org Tree Bottom Sheet") {
             Button(
-                enabled = true,
-                ButtonStyle.FILLED,
-                text = "Show Transfer Org Tree Bottom Sheet",
-            ) {
-                showTransferOrgBottomSheet = !showTransferOrgBottomSheet
-            }
+                state = ButtonState(text = "Show Transfer Org Tree Bottom Sheet", enabled = true, style = ButtonStyle.FILLED),
+                onClick = {
+                    showTransferOrgBottomSheet = !showTransferOrgBottomSheet
+                },
+            )
         }
     }
 }

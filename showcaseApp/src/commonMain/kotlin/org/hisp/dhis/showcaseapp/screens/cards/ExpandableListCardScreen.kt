@@ -14,6 +14,7 @@ import org.hisp.dhis.mobile.ui.designsystem.component.AdditionalInfoItem
 import org.hisp.dhis.mobile.ui.designsystem.component.Avatar
 import org.hisp.dhis.mobile.ui.designsystem.component.AvatarStyleData
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
 import org.hisp.dhis.mobile.ui.designsystem.component.ButtonStyle
 import org.hisp.dhis.mobile.ui.designsystem.component.ExpandableItemColumn
 import org.hisp.dhis.mobile.ui.designsystem.component.ImageCardData
@@ -114,8 +115,7 @@ fun ExpandableListCardScreen() {
             actionButton = {
                 if (index != 0) {
                     Button(
-                        style = ButtonStyle.TONAL,
-                        text = "Retry sync",
+                        state = ButtonState(text = "Retry sync", style = ButtonStyle.TONAL),
                         icon = {
                             Icon(
                                 imageVector = Icons.Outlined.Sync,

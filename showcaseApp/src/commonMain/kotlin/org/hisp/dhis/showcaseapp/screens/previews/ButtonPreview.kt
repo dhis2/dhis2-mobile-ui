@@ -20,11 +20,9 @@ internal fun ButtonPreview(
     colorStyle: ColorStyle = ColorStyle.DEFAULT,
 ) {
     Button(
-        enabled = enabled,
-        style = style,
-        colorStyle = colorStyle,
-        text = text,
-    ) { }
+        state = ButtonState(text = text, enabled = enabled, style = style, colorStyle = colorStyle),
+        onClick = { },
+    )
 }
 
 @Composable
@@ -54,10 +52,7 @@ internal fun ButtonPreviewWithIcon(
     colorStyle: ColorStyle = ColorStyle.DEFAULT,
 ) {
     Button(
-        enabled = enabled,
-        style = style,
-        colorStyle = colorStyle,
-        text = text,
+        state = ButtonState(text = text, enabled = enabled, style = style, colorStyle = colorStyle),
         icon = {
             Icon(
                 imageVector = Icons.Filled.Add,

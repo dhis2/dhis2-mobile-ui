@@ -17,6 +17,7 @@ import org.hisp.dhis.mobile.ui.designsystem.component.AdditionalInfoItemColor
 import org.hisp.dhis.mobile.ui.designsystem.component.Avatar
 import org.hisp.dhis.mobile.ui.designsystem.component.AvatarStyleData
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
 import org.hisp.dhis.mobile.ui.designsystem.component.ButtonStyle
 import org.hisp.dhis.mobile.ui.designsystem.component.ListCard
 import org.hisp.dhis.mobile.ui.designsystem.component.ListCardTitleModel
@@ -161,8 +162,7 @@ class ListCardSnapshotTest {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = "Retry sync",
+                            state = ButtonState(text = "Retry sync", style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,

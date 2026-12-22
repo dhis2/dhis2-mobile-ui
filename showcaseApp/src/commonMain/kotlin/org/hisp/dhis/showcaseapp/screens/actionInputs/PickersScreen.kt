@@ -16,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
 import org.hisp.dhis.mobile.ui.designsystem.component.ButtonStyle
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnScreenContainer
 import org.hisp.dhis.mobile.ui.designsystem.component.DatePicker
@@ -42,16 +43,16 @@ fun PickersScreen() {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.Spacing8),
         ) {
-            Button(style = ButtonStyle.FILLED, text = "Show date picker") {
+            Button(state = ButtonState(text = "Show date picker", style = ButtonStyle.FILLED), onClick = {
                 showDatePicker = true
-            }
+            })
             Text("Selected date: $datePickerValue")
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.Spacing8)) {
-            Button(style = ButtonStyle.FILLED, text = "Show time picker") {
+            Button(state = ButtonState(text = "Show time picker", style = ButtonStyle.FILLED), onClick = {
                 showTimePicker = true
-            }
+            })
             Text("Selected Time: $timePickerValue")
         }
     }

@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
 import org.hisp.dhis.mobile.ui.designsystem.component.ButtonBlock
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
 import org.hisp.dhis.mobile.ui.designsystem.component.ButtonStyle
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnComponentContainer
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnScreenContainer
@@ -24,15 +25,13 @@ fun ButtonBlockScreen() {
             ButtonBlock(
                 primaryButton = {
                     Button(
-                        style = ButtonStyle.KEYBOARDKEY,
+                        state = ButtonState(text = "Label", enabled = true, style = ButtonStyle.KEYBOARDKEY),
                         icon = {
                             Icon(
                                 imageVector = Icons.Filled.Add,
                                 contentDescription = "Button",
                             )
                         },
-                        enabled = true,
-                        text = "Label",
                         onClick = {
                         },
                         modifier = Modifier.fillMaxWidth(),
@@ -45,15 +44,13 @@ fun ButtonBlockScreen() {
             ButtonBlock(
                 primaryButton = {
                     Button(
-                        style = ButtonStyle.KEYBOARDKEY,
+                        state = ButtonState(text = "Label", enabled = true, style = ButtonStyle.KEYBOARDKEY),
                         icon = {
                             Icon(
                                 imageVector = Icons.Filled.Add,
                                 contentDescription = "Button",
                             )
                         },
-                        enabled = true,
-                        text = "Label",
                         onClick = {
                         },
                         modifier = Modifier.fillMaxWidth(),
@@ -61,15 +58,13 @@ fun ButtonBlockScreen() {
                 },
                 secondaryButton = {
                     Button(
-                        style = ButtonStyle.KEYBOARDKEY,
+                        state = ButtonState(text = "Label", enabled = true, style = ButtonStyle.KEYBOARDKEY),
                         icon = {
                             Icon(
                                 imageVector = Icons.Filled.Add,
                                 contentDescription = "Button",
                             )
                         },
-                        enabled = true,
-                        text = "Label",
                         onClick = {
                         },
                         modifier = Modifier.fillMaxWidth(),

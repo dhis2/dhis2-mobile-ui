@@ -96,55 +96,6 @@ fun Button(
     }
 }
 
-/**
- * DHIS2 button with generic icon slot.
- * wraps DHIS2 [SimpleButton] which in turn wraps material 3 [Button].
- * @param enabled: Controls the enabled state of the button. When `false`, this button will not be
- * clickable and will appear disabled to accessibility services.
- * @param style: Controls style of the button. Will be OUTLINED by default, but can be
- * FILLED, TEXT, TONAL, ELEVATED or KEYBOARDKEY.
- * @param colorStyle: the button color style to be used,
- * can be [ColorStyle.DEFAULT] or [ColorStyle.ERROR].
- * @param text: The text to display within.
- * @param icon: The button icon content.
- * @param paddingValues: optional [PaddingValues] to be overridden.
- * @param modifier: optional [Modifier].
- * @param onClick :Will be called when the user clicks the button.
- */
-@Deprecated(
-    "Use constructor with ButtonState instead",
-    ReplaceWith(
-        "Button(modifier = modifier, state = ButtonState(text = text, enabled = enabled, style = style, " +
-            "colorStyle = colorStyle), icon = icon, paddingValues = paddingValues, onClick = onClick)",
-    ),
-)
-@Composable
-fun Button(
-    enabled: Boolean = true,
-    style: ButtonStyle = ButtonStyle.OUTLINED,
-    colorStyle: ColorStyle = ColorStyle.DEFAULT,
-    text: String,
-    icon: @Composable
-    (() -> Unit)? = null,
-    modifier: Modifier = Modifier,
-    paddingValues: PaddingValues = getPaddingValues(icon != null),
-    onClick: () -> Unit,
-) {
-    Button(
-        modifier = modifier,
-        state =
-            ButtonState(
-                text = text,
-                enabled = enabled,
-                style = style,
-                colorStyle = colorStyle,
-            ),
-        icon = icon,
-        paddingValues = paddingValues,
-        onClick = onClick,
-    )
-}
-
 @Composable
 private fun ButtonContent(
     modifier: Modifier,

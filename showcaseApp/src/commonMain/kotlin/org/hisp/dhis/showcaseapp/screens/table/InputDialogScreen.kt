@@ -43,6 +43,7 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import org.hisp.dhis.mobile.ui.designsystem.component.AdditionalInfoItem
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
 import org.hisp.dhis.mobile.ui.designsystem.component.ButtonStyle
 import org.hisp.dhis.mobile.ui.designsystem.component.CheckBoxData
 import org.hisp.dhis.mobile.ui.designsystem.component.IconButton
@@ -144,8 +145,7 @@ fun InputDialogScreen() {
 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Button(
-                    style = ButtonStyle.FILLED,
-                    text = "Show Input Dialog with content",
+                    state = ButtonState(text = "Show Input Dialog with content", style = ButtonStyle.FILLED),
                     onClick = {
                         showInputDialogWithContent = !showInputDialogWithContent
                     },
@@ -160,8 +160,7 @@ fun InputDialogScreen() {
 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Button(
-                    style = ButtonStyle.FILLED,
-                    text = "Show Input Dialog with small content",
+                    state = ButtonState(text = "Show Input Dialog with small content", style = ButtonStyle.FILLED),
                     onClick = {
                         showInputDialogWithSmallContent = !showInputDialogWithSmallContent
                     },
@@ -175,8 +174,7 @@ fun InputDialogScreen() {
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Button(
-                    style = ButtonStyle.FILLED,
-                    text = "Show Input Dialog without content",
+                    state = ButtonState(text = "Show Input Dialog without content", style = ButtonStyle.FILLED),
                     onClick = {
                         showInputDialogWithoutContent = !showInputDialogWithoutContent
                     },
@@ -191,8 +189,7 @@ fun InputDialogScreen() {
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Button(
-                    style = ButtonStyle.FILLED,
-                    text = "Show Input Dialog with error",
+                    state = ButtonState(text = "Show Input Dialog with error", style = ButtonStyle.FILLED),
                     onClick = {
                         showInputDialogWithError = !showInputDialogWithError
                     },
@@ -206,8 +203,7 @@ fun InputDialogScreen() {
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Button(
-                    style = ButtonStyle.FILLED,
-                    text = "Show Input Dialog with supporting text",
+                    state = ButtonState(text = "Show Input Dialog with supporting text", style = ButtonStyle.FILLED),
                     onClick = {
                         showInputDialogWithSupportingText = !showInputDialogWithSupportingText
                     },
@@ -221,8 +217,7 @@ fun InputDialogScreen() {
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Button(
-                    style = ButtonStyle.FILLED,
-                    text = "Show Input Dialog with supporting text and legend",
+                    state = ButtonState(text = "Show Input Dialog with supporting text and legend", style = ButtonStyle.FILLED),
                     onClick = {
                         showInputDialogWithSupportingTextAndLegend =
                             !showInputDialogWithSupportingTextAndLegend
@@ -237,8 +232,7 @@ fun InputDialogScreen() {
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Button(
-                    style = ButtonStyle.FILLED,
-                    text = "Input dialog with Multi select",
+                    state = ButtonState(text = "Input dialog with Multi select", style = ButtonStyle.FILLED),
                     onClick = {
                         showInputDialogWithBigOptionSet = !showInputDialogWithBigOptionSet
                     },
@@ -287,8 +281,7 @@ fun InputDialogScreen() {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.FILLED,
-                            text = "Done",
+                            state = ButtonState(text = "Done", style = ButtonStyle.FILLED),
                             onClick = {
                                 showInputDialogWithContent = false
                             },
@@ -352,8 +345,7 @@ fun InputDialogScreen() {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.FILLED,
-                            text = "Done",
+                            state = ButtonState(text = "Done", style = ButtonStyle.FILLED),
                             onClick = {
                                 showInputDialogWithSmallContent = false
                             },
@@ -414,8 +406,7 @@ fun InputDialogScreen() {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.FILLED,
-                            text = "Done",
+                            state = ButtonState(text = "Done", style = ButtonStyle.FILLED),
                             onClick = {
                                 showInputDialogWithoutContent = false
                             },
@@ -476,8 +467,7 @@ fun InputDialogScreen() {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.FILLED,
-                            text = "Done",
+                            state = ButtonState(text = "Done", style = ButtonStyle.FILLED),
                             onClick = {
                                 showInputDialogWithError = false
                             },
@@ -550,8 +540,7 @@ fun InputDialogScreen() {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.FILLED,
-                            text = "Next",
+                            state = ButtonState(text = "Next", style = ButtonStyle.FILLED),
                             onClick = {
                                 showInputDialogWithSupportingText = false
                             },
@@ -618,8 +607,7 @@ fun InputDialogScreen() {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.FILLED,
-                            text = "Done",
+                            state = ButtonState(text = "Done", style = ButtonStyle.FILLED),
                             onClick = {
                                 showInputDialogWithSupportingTextAndLegend = false
                             },
@@ -735,8 +723,7 @@ fun InputDialogScreen() {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.FILLED,
-                            text = "Done",
+                            state = ButtonState(text = "Done", style = ButtonStyle.FILLED),
                             onClick = {
                                 showInputDialogWithBigOptionSet = false
                             },
@@ -1002,8 +989,7 @@ fun InputDialogDetails() {
                 Spacer(Modifier.size(Spacing.Spacing16))
 
                 Button(
-                    style = ButtonStyle.TONAL,
-                    text = "Add Comment",
+                    state = ButtonState(text = "Add Comment", style = ButtonStyle.TONAL),
                     onClick = {},
                     modifier = Modifier.fillMaxWidth(),
                     icon = {

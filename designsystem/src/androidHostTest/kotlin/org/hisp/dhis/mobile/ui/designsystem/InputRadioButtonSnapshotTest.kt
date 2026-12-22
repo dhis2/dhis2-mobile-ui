@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnScreenContainer
 import org.hisp.dhis.mobile.ui.designsystem.component.InputRadioButton
 import org.hisp.dhis.mobile.ui.designsystem.component.InputShellState
@@ -92,9 +93,9 @@ class InputRadioButtonSnapshotTest {
                     focusRequester.requestFocus()
                 }
 
-                Button(text = "Click to show/Hide supporting text") {
+                Button(state = ButtonState(text = "Click to show/Hide supporting text"), onClick = {
                     showSupportingText = !showSupportingText
-                }
+                })
 
                 SubTitle("Vertical")
                 InputRadioButton(

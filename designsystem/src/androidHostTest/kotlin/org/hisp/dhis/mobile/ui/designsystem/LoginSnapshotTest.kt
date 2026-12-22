@@ -9,6 +9,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.TextFieldValue
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
 import org.hisp.dhis.mobile.ui.designsystem.component.ButtonStyle
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnScreenContainer
 import org.hisp.dhis.mobile.ui.designsystem.component.InputPassword
@@ -53,9 +54,8 @@ class LoginSnapshotTest {
                 )
 
                 Button(
-                    style = ButtonStyle.FILLED,
+                    state = ButtonState(text = "Log In", enabled = true, style = ButtonStyle.FILLED),
                     onClick = {},
-                    text = "Log In",
                     icon = {
                         Icon(
                             imageVector = Icons.AutoMirrored.Outlined.Login,
@@ -63,7 +63,6 @@ class LoginSnapshotTest {
                         )
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    enabled = true,
                 )
             }
         }

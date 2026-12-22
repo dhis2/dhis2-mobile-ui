@@ -159,7 +159,6 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/ButtonCarousel
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ButtonKt {
 	public static final fun Button (Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/ButtonState;Lkotlin/jvm/functions/Function2;Landroidx/compose/foundation/layout/PaddingValues;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
-	public static final fun Button (ZLorg/hisp/dhis/mobile/ui/designsystem/component/ButtonStyle;Lorg/hisp/dhis/mobile/ui/designsystem/component/ColorStyle;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/layout/PaddingValues;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
 	public static final fun ButtonBlock (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 	public static final fun TextButtonSelector (Landroidx/compose/ui/Modifier;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
 }
