@@ -19,17 +19,17 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing
  * @param orientation: Controls how the radio buttons will be displayed, HORIZONTAL for rows or
  * VERTICAL for columns.
  * @param optionSelected: controls which [TimeUnitValues] is selected.
- * @param enabled: manages the enabled state
  * @param onClick: is a callback to notify when [TimeUnitValues] is changed.
  * @param modifier: optional modifier.
+ * @param enabled: manages the enabled state
  */
 @Composable
 internal fun TimeUnitSelector(
     orientation: Orientation,
     optionSelected: TimeUnitValues,
+    onClick: (TimeUnitValues) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    onClick: (TimeUnitValues) -> Unit,
 ) {
     val backgroundColor =
         if (enabled) {
@@ -56,11 +56,11 @@ internal fun TimeUnitSelector(
                     end = Spacing.Spacing8,
                 ),
     ) {
-        RadioButtonBlock(orientation, options, selectedOption) {
+        RadioButtonBlock(orientation = orientation, content = options, itemSelected = selectedOption, onItemChange = {
             selectedOption = it
             val selectedTimeUnit = TimeUnitValues.entries.first { it.name == selectedOption.uid }
             onClick.invoke(selectedTimeUnit)
-        }
+        })
     }
 }
 

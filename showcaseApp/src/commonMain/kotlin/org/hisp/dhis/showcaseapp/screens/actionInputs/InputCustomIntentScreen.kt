@@ -16,7 +16,7 @@ fun InputCustomIntentScreen() {
     ColumnScreenContainer(title = ActionInputs.INPUT_CUSTOM_INTENT.label) {
         var inputCustomIntentState by remember { mutableStateOf(CustomIntentState.LAUNCH) }
 
-        ColumnComponentContainer("Default state") {
+        ColumnComponentContainer(subTitle = "Default state") {
             InputCustomIntent(
                 title = "Label",
                 values = emptyList(),
@@ -31,7 +31,7 @@ fun InputCustomIntentScreen() {
             )
         }
 
-        ColumnComponentContainer("Loading state") {
+        ColumnComponentContainer(subTitle = "Loading state") {
             InputCustomIntent(
                 title = "Label",
                 values = emptyList(),
@@ -43,7 +43,7 @@ fun InputCustomIntentScreen() {
             )
         }
 
-        ColumnComponentContainer("Selected state with one value") {
+        ColumnComponentContainer(subTitle = "Selected state with one value") {
             InputCustomIntent(
                 title = "Label",
                 values = listOf("option 1"),
@@ -54,7 +54,7 @@ fun InputCustomIntentScreen() {
             )
         }
 
-        ColumnComponentContainer("Selected state with one value") {
+        ColumnComponentContainer(subTitle = "Selected state with one value") {
             InputCustomIntent(
                 title = "Label",
                 values = listOf("option 1", "option 2", "option 3"),
@@ -65,7 +65,7 @@ fun InputCustomIntentScreen() {
             )
         }
 
-        ColumnComponentContainer("Disabled state") {
+        ColumnComponentContainer(subTitle = "Disabled state") {
             InputCustomIntent(
                 title = "Label",
                 values = emptyList(),
@@ -76,7 +76,7 @@ fun InputCustomIntentScreen() {
             )
         }
 
-        ColumnComponentContainer("Disabled state with one value") {
+        ColumnComponentContainer(subTitle = "Disabled state with one value") {
             InputCustomIntent(
                 title = "Label",
                 values = listOf("option 1"),
@@ -88,7 +88,7 @@ fun InputCustomIntentScreen() {
             )
         }
 
-        ColumnComponentContainer("Disabled state with more than one value") {
+        ColumnComponentContainer(subTitle = "Disabled state with more than one value") {
             InputCustomIntent(
                 title = "Label",
                 values = listOf("option 1", "option 2", "option 3"),

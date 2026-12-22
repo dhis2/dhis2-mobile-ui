@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.showcaseapp.screens.actionInputs
 
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -34,9 +32,9 @@ fun LoginScreen() {
         InputQRCode(
             "Server URL",
             inputTextFieldValue = server,
-            onQRButtonClicked = {},
+            onQRButtonClick = {},
             state = InputShellState.UNFOCUSED,
-            onValueChanged = { server = it ?: TextFieldValue() },
+            onValueChange = { server = it ?: TextFieldValue() },
         )
         InputUser(
             InputUserModel(

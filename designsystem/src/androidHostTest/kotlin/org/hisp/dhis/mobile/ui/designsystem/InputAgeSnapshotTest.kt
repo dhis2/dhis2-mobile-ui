@@ -35,7 +35,7 @@ class InputAgeSnapshotTest {
                                     title = "Label",
                                 ),
                         ),
-                    onValueChanged = {
+                    onValueChange = {
                     },
                 )
 
@@ -49,7 +49,7 @@ class InputAgeSnapshotTest {
                                 ),
                             inputState = InputShellState.DISABLED,
                         ),
-                    onValueChanged = {
+                    onValueChange = {
                     },
                 )
 
@@ -67,7 +67,7 @@ class InputAgeSnapshotTest {
                                 ),
                             inputState = InputShellState.DISABLED,
                         ),
-                    onValueChanged = {
+                    onValueChange = {
                     },
                 )
 
@@ -85,7 +85,7 @@ class InputAgeSnapshotTest {
                                 ),
                             inputState = InputShellState.DISABLED,
                         ),
-                    onValueChanged = {
+                    onValueChange = {
                     },
                 )
 
@@ -103,7 +103,7 @@ class InputAgeSnapshotTest {
                                 ),
                             inputState = InputShellState.ERROR,
                         ),
-                    onValueChanged = {
+                    onValueChange = {
                     },
                 )
 
@@ -118,7 +118,7 @@ class InputAgeSnapshotTest {
                             inputType = AgeInputType.Age(value = TextFieldValue("56"), unit = TimeUnitValues.YEARS),
                             inputState = InputShellState.DISABLED,
                         ),
-                    onValueChanged = {
+                    onValueChange = {
                     },
                 )
 
@@ -133,7 +133,7 @@ class InputAgeSnapshotTest {
                             inputType = AgeInputType.Age(value = TextFieldValue("56"), unit = TimeUnitValues.YEARS),
                             inputState = InputShellState.ERROR,
                         ),
-                    onValueChanged = {
+                    onValueChange = {
                     },
                 )
             }

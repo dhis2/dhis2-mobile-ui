@@ -19,11 +19,12 @@ import org.hisp.dhis.mobile.ui.designsystem.component.InputImage
 import org.hisp.dhis.mobile.ui.designsystem.component.InputShellState
 import org.hisp.dhis.mobile.ui.designsystem.component.UploadState
 import org.jetbrains.compose.resources.painterResource
+import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun InputImageScreen() {
     ColumnScreenContainer(title = ActionInputs.INPUT_IMAGE.label) {
-        ColumnComponentContainer("Basic Input Image ") {
+        ColumnComponentContainer(subTitle = "Basic Input Image ") {
             var uploadState by rememberSaveable { mutableStateOf(UploadState.ADD) }
             val sampleImage = provideSampleImage()
             val scope = rememberCoroutineScope()
@@ -35,20 +36,20 @@ fun InputImageScreen() {
                 painterFor = { remember { it } },
                 onDownloadButtonClick = {},
                 onShareButtonClick = {},
-                onResetButtonClicked = {
+                onClear = {
                     uploadState = UploadState.ADD
                 },
-                onAddButtonClicked = {
+                onAddButtonClick = {
                     scope.launch {
                         uploadState = UploadState.UPLOADING
-                        delay(1000)
+                        delay(1000.milliseconds)
                         uploadState = UploadState.LOADED
                     }
                 },
             )
         }
 
-        ColumnComponentContainer("Disabled Input Image without data ") {
+        ColumnComponentContainer(subTitle = "Disabled Input Image without data ") {
             val uploadState1 by rememberSaveable { mutableStateOf(UploadState.ADD) }
             InputImage(
                 title = "Label",
@@ -57,12 +58,12 @@ fun InputImageScreen() {
                 load = { },
                 onDownloadButtonClick = {},
                 onShareButtonClick = {},
-                onResetButtonClicked = {},
-                onAddButtonClicked = {},
+                onClear = {},
+                onAddButtonClick = {},
             )
         }
 
-        ColumnComponentContainer("Disabled Input Image with data ") {
+        ColumnComponentContainer(subTitle = "Disabled Input Image with data ") {
             val uploadState2 by rememberSaveable { mutableStateOf(UploadState.LOADED) }
             val sampleImage2 = provideSampleImage()
             InputImage(
@@ -73,12 +74,12 @@ fun InputImageScreen() {
                 painterFor = { it },
                 onDownloadButtonClick = {},
                 onShareButtonClick = {},
-                onResetButtonClicked = { },
-                onAddButtonClicked = {},
+                onClear = { },
+                onAddButtonClick = {},
             )
         }
 
-        ColumnComponentContainer("Input Image with file path (invalid path)") {
+        ColumnComponentContainer(subTitle = "Input Image with file path (invalid path)") {
             var uploadState3 by rememberSaveable { mutableStateOf(UploadState.LOADED) }
             val scope3 = rememberCoroutineScope()
 
@@ -88,20 +89,20 @@ fun InputImageScreen() {
                 imageFilePath = "/invalid/path/does-not-exist.png",
                 onDownloadButtonClick = {},
                 onShareButtonClick = {},
-                onResetButtonClicked = {
+                onClear = {
                     uploadState3 = UploadState.ADD
                 },
-                onAddButtonClicked = {
+                onAddButtonClick = {
                     scope3.launch {
                         uploadState3 = UploadState.UPLOADING
-                        delay(1000)
+                        delay(1000.milliseconds)
                         uploadState3 = UploadState.LOADED
                     }
                 },
             )
         }
 
-        ColumnComponentContainer("Image Block") {
+        ColumnComponentContainer(subTitle = "Image Block") {
             val sampleImage3 = provideSampleImage()
             ImageBlock(
                 title = "Label",

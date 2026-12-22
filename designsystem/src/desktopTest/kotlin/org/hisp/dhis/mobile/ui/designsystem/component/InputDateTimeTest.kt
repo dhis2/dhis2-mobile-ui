@@ -1,3 +1,5 @@
+package org.hisp.dhis.mobile.ui.designsystem.component
+
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -11,9 +13,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.text.input.TextFieldValue
-import org.hisp.dhis.mobile.ui.designsystem.component.DateTimeActionType
-import org.hisp.dhis.mobile.ui.designsystem.component.InputDateTime
-import org.hisp.dhis.mobile.ui.designsystem.component.SelectableDates
 import org.hisp.dhis.mobile.ui.designsystem.component.model.DateTransformation
 import org.hisp.dhis.mobile.ui.designsystem.component.model.TimeTransformation
 import org.hisp.dhis.mobile.ui.designsystem.component.state.InputDateTimeData
@@ -40,7 +39,7 @@ class InputDateTimeTest {
                             ),
                         inputTextFieldValue = input,
                     ),
-                onValueChanged = {
+                onValueChange = {
                     input = it ?: TextFieldValue()
                 },
             )
@@ -67,7 +66,7 @@ class InputDateTimeTest {
                             ),
                         inputTextFieldValue = input,
                     ),
-                onValueChanged = {
+                onValueChange = {
                     input = it ?: TextFieldValue()
                 },
             )
@@ -92,7 +91,7 @@ class InputDateTimeTest {
                             ),
                         inputTextFieldValue = input,
                     ),
-                onValueChanged = {
+                onValueChange = {
                     input = it ?: TextFieldValue()
                 },
             )
@@ -120,7 +119,7 @@ class InputDateTimeTest {
                             ),
                         inputTextFieldValue = input,
                     ),
-                onValueChanged = {
+                onValueChange = {
                     input = it ?: TextFieldValue()
                 },
             )
@@ -148,7 +147,7 @@ class InputDateTimeTest {
                             ),
                         inputTextFieldValue = input,
                     ),
-                onValueChanged = {
+                onValueChange = {
                     input = it ?: TextFieldValue()
                 },
             )

@@ -23,8 +23,8 @@ class InputPolygonTest {
         rule.setContent {
             InputPolygon(
                 title = "Label",
-                onResetButtonClicked = {},
-                onUpdateButtonClicked = {},
+                onClear = {},
+                onUpdateButtonClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_POLYGON").assertExists()
@@ -37,8 +37,8 @@ class InputPolygonTest {
         rule.setContent {
             InputPolygon(
                 title = "Label",
-                onResetButtonClicked = {},
-                onUpdateButtonClicked = {},
+                onClear = {},
+                onUpdateButtonClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_POLYGON").assertExists()
@@ -51,8 +51,8 @@ class InputPolygonTest {
             InputPolygon(
                 title = "Label",
                 state = InputShellState.DISABLED,
-                onResetButtonClicked = {},
-                onUpdateButtonClicked = {},
+                onClear = {},
+                onUpdateButtonClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_POLYGON").assertExists()
@@ -65,8 +65,8 @@ class InputPolygonTest {
             InputPolygon(
                 title = "Label",
                 polygonAdded = true,
-                onResetButtonClicked = {},
-                onUpdateButtonClicked = {},
+                onClear = {},
+                onUpdateButtonClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_POLYGON").assertExists()
@@ -80,8 +80,8 @@ class InputPolygonTest {
         rule.setContent {
             InputPolygon(
                 title = "Label",
-                onResetButtonClicked = {},
-                onUpdateButtonClicked = {},
+                onClear = {},
+                onUpdateButtonClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_POLYGON").assertExists()
@@ -98,10 +98,10 @@ class InputPolygonTest {
             InputPolygon(
                 title = "Label",
                 polygonAdded = polygonAdded,
-                onResetButtonClicked = {
+                onClear = {
                     polygonAdded = false
                 },
-                onUpdateButtonClicked = {},
+                onUpdateButtonClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_POLYGON").assertExists()
@@ -119,8 +119,8 @@ class InputPolygonTest {
             InputPolygon(
                 title = "Label",
                 state = InputShellState.DISABLED,
-                onResetButtonClicked = {},
-                onUpdateButtonClicked = {},
+                onClear = {},
+                onUpdateButtonClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_POLYGON").assertExists()
@@ -134,8 +134,8 @@ class InputPolygonTest {
             InputPolygon(
                 title = "Label",
                 legendData = LegendData(SurfaceColor.CustomGreen, "Legend"),
-                onResetButtonClicked = {},
-                onUpdateButtonClicked = {},
+                onClear = {},
+                onUpdateButtonClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_POLYGON").assertExists()
@@ -149,8 +149,8 @@ class InputPolygonTest {
             InputPolygon(
                 title = "Label",
                 supportingText = listOf(SupportingTextData("Supporting text", SupportingTextState.DEFAULT)),
-                onResetButtonClicked = {},
-                onUpdateButtonClicked = {},
+                onClear = {},
+                onUpdateButtonClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_POLYGON").assertExists()

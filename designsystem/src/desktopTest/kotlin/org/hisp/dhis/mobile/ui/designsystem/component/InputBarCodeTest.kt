@@ -25,10 +25,10 @@ class InputBarCodeTest {
             InputBarCode(
                 title = "Bar code",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     inputValue = it ?: TextFieldValue()
                 },
-                onActionButtonClicked = {
+                onActionButtonClick = {
                     // no-op
                 },
             )
@@ -44,10 +44,10 @@ class InputBarCodeTest {
             InputBarCode(
                 title = "Phone Number",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     inputValue = it ?: TextFieldValue()
                 },
-                onActionButtonClicked = {
+                onActionButtonClick = {
                     // no-op
                 },
             )
@@ -67,10 +67,10 @@ class InputBarCodeTest {
             InputBarCode(
                 title = "Phone Number",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     inputValue = it ?: TextFieldValue()
                 },
-                onActionButtonClicked = {
+                onActionButtonClick = {
                     // no-op
                 },
             )

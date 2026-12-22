@@ -21,7 +21,7 @@ class InputCustomIntentTest {
             val value = listOf("Option")
             val values = listOf("Option 1", "Option 2", "Option 3")
 
-            ColumnScreenContainer("Custom Intent") {
+            ColumnScreenContainer(title = "Custom Intent") {
                 InputCustomIntent(
                     title = "Label",
                     buttonText = "Launch",

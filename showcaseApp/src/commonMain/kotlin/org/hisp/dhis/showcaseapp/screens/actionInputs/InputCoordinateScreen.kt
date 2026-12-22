@@ -14,37 +14,37 @@ import org.hisp.dhis.mobile.ui.designsystem.component.InputShellState
 @Composable
 fun InputCoordinateScreen() {
     ColumnScreenContainer(title = ActionInputs.INPUT_COORDINATE.label) {
-        ColumnComponentContainer("Basic Input Coordinates ") {
+        ColumnComponentContainer(subTitle = "Basic Input Coordinates ") {
             var coordinates by remember { mutableStateOf<Coordinates?>(null) }
             InputCoordinate(
                 title = "Label",
                 state = InputShellState.UNFOCUSED,
                 coordinates = coordinates,
-                onResetButtonClicked = {
+                onClear = {
                     coordinates = null
                 },
-                onUpdateButtonClicked = {
+                onUpdateButtonClick = {
                     coordinates = Coordinates(latitude = 39.46263, longitude = -0.33617)
                 },
             )
         }
 
-        ColumnComponentContainer("Disabled Input Coordinates without data ") {
+        ColumnComponentContainer(subTitle = "Disabled Input Coordinates without data ") {
             var coordinates1 by remember { mutableStateOf<Coordinates?>(null) }
             InputCoordinate(
                 title = "Label",
                 state = InputShellState.DISABLED,
                 coordinates = coordinates1,
-                onResetButtonClicked = {
+                onClear = {
                     coordinates1 = null
                 },
-                onUpdateButtonClicked = {
+                onUpdateButtonClick = {
                     coordinates1 = Coordinates(latitude = 39.46263, longitude = -0.33617)
                 },
             )
         }
 
-        ColumnComponentContainer("Disabled Input Coordinates with data ") {
+        ColumnComponentContainer(subTitle = "Disabled Input Coordinates with data ") {
             var coordinates2 by remember {
                 mutableStateOf<Coordinates?>(Coordinates(latitude = 39.46263, longitude = -0.33617))
             }
@@ -52,10 +52,10 @@ fun InputCoordinateScreen() {
                 title = "Label",
                 state = InputShellState.DISABLED,
                 coordinates = coordinates2,
-                onResetButtonClicked = {
+                onClear = {
                     coordinates2 = null
                 },
-                onUpdateButtonClicked = {
+                onUpdateButtonClick = {
                     coordinates2 = Coordinates(latitude = 39.46263, longitude = -0.33617)
                 },
             )

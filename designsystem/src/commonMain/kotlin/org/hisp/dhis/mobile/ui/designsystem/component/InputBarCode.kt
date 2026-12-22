@@ -14,40 +14,40 @@ import org.hisp.dhis.mobile.ui.designsystem.resource.provideDHIS2Icon
 /**
  * DHIS2 Input QR Code. Wraps DHIS · [BasicTextInput].
  * @param title: controls the text to be shown for the title.
+ * @param onActionButtonClick: gives access to the action button event.
+ * @param modifier: allows a modifier to be passed externally.
  * @param state: Manages the InputShell state.
- * @param onActionButtonClicked: gives access to the action button event.
  * @param supportingText: is a list of SupportingTextData that
  * manages all the messages to be shown.
  * @param legendData: manages the legendComponent.
  * @param inputTextFieldValue: manages the value of the text in the input field.
  * @param isRequiredField: controls whether the field is mandatory or not.
  * @param autoCompleteList: a list of strings to be used for autocomplete functionality.
- * @param autoCompleteItemSelected: gives access to the autocomplete item selection.
+ * @param onAutoCompleteItemSelected: gives access to the autocomplete item selection.
  * @param onImeActionClick: gives access to the imeAction event.
- * @param onValueChanged: gives access to the onValueChanged event.
- * @param onFocusChanged: gives access to the onFocusChanged returns true if
+ * @param onValueChange: gives access to the onValueChange event.
+ * @param onFocusChange: gives access to the onFocusChange returns true if
  * item is focused.
  * @param imeAction: controls the imeAction button to be shown.
- * @param modifier: allows a modifier to be passed externally.
  * @param inputStyle: manages the InputShell style.
  * @param showDeleteButton: controls whether the delete button is shown or not.
  */
 @Composable
 fun InputBarCode(
     title: String,
+    onActionButtonClick: () -> Unit,
+    modifier: Modifier = Modifier,
     state: InputShellState = InputShellState.UNFOCUSED,
-    onActionButtonClicked: () -> Unit,
     supportingText: List<SupportingTextData>? = null,
     legendData: LegendData? = null,
     inputTextFieldValue: TextFieldValue? = null,
     isRequiredField: Boolean = false,
     autoCompleteList: List<String>? = null,
-    autoCompleteItemSelected: ((String?) -> Unit)? = null,
+    onAutoCompleteItemSelected: ((String?) -> Unit)? = null,
     onImeActionClick: ((ImeAction) -> Unit)? = null,
-    onValueChanged: ((TextFieldValue?) -> Unit)? = null,
-    onFocusChanged: ((Boolean) -> Unit)? = null,
+    onValueChange: ((TextFieldValue?) -> Unit)? = null,
+    onFocusChange: ((Boolean) -> Unit)? = null,
     imeAction: ImeAction = ImeAction.Next,
-    modifier: Modifier = Modifier,
     inputStyle: InputStyle = InputStyle.DarkInputStyle,
     showDeleteButton: Boolean = true,
 ) {
@@ -61,11 +61,11 @@ fun InputBarCode(
         inputTextFieldValue = inputTextFieldValue,
         isRequiredField = isRequiredField,
         onImeActionClick = onImeActionClick,
-        onValueChange = onValueChanged,
+        onValueChange = onValueChange,
         keyboardOptions = KeyboardOptions(imeAction = imeAction),
         modifier = modifier,
         testTag = "BAR_CODE",
-        onFocusChange = onFocusChanged,
+        onFocusChange = onFocusChange,
         actionButton = {
             SquareIconButton(
                 modifier = Modifier.testTag("INPUT_BAR_CODE_BUTTON"),
@@ -76,11 +76,11 @@ fun InputBarCode(
                         contentDescription = null,
                     )
                 },
-                onClick = onActionButtonClicked,
+                onClick = onActionButtonClick,
             )
         },
         autoCompleteList = autoCompleteList,
-        onAutoCompleteItemSelected = autoCompleteItemSelected,
+        onAutoCompleteItemSelected = onAutoCompleteItemSelected,
         inputStyle = inputStyle,
         showDeleteButton = showDeleteButton,
     )

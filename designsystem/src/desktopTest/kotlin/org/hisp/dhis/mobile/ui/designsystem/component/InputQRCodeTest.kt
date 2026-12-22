@@ -25,12 +25,12 @@ class InputQRCodeTest {
             InputQRCode(
                 title = "Phone Number",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
                 },
-                onQRButtonClicked = {
+                onQRButtonClick = {
                     // no-op
                 },
                 state = InputShellState.UNFOCUSED,
@@ -47,12 +47,12 @@ class InputQRCodeTest {
             InputQRCode(
                 title = "Phone Number",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
                 },
-                onQRButtonClicked = {
+                onQRButtonClick = {
                     // no-op
                 },
                 state = InputShellState.UNFOCUSED,
@@ -73,12 +73,12 @@ class InputQRCodeTest {
             InputQRCode(
                 title = "Phone Number",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
                 },
-                onQRButtonClicked = {
+                onQRButtonClick = {
                     // no-op
                 },
                 state = InputShellState.UNFOCUSED,

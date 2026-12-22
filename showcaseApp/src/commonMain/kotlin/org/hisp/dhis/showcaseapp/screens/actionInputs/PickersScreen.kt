@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.showcaseapp.screens.actionInputs
 
 import androidx.compose.foundation.layout.Arrangement
@@ -84,7 +82,7 @@ fun PickersScreen() {
             title = "Select a time",
             onDismissRequest = { showTimePicker = false },
             onCancel = { showTimePicker = false },
-            onAccept = {
+            onConfirm = {
                 showTimePicker = false
                 timePickerValue =
                     formatTime(

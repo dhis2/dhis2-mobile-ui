@@ -33,7 +33,7 @@ import org.hisp.dhis.showcaseapp.screens.previews.threeButtonCarousel
 @Composable
 fun InputBarCodeScreen() {
     ColumnScreenContainer(title = ActionInputs.INPUT_BARCODE.label) {
-        ColumnComponentContainer("Default Input Barcode") {
+        ColumnComponentContainer(subTitle = "Default Input Barcode") {
             var inputValue1 by rememberSaveable(stateSaver = TextFieldValue.Saver) {
                 mutableStateOf(TextFieldValue("889026a1-d01e-4d34-8209-81e8ed5c614b"))
             }
@@ -63,33 +63,34 @@ fun InputBarCodeScreen() {
                             carouselButtonList = threeButtonCarousel,
                         )
                     },
-                ) {
-                    showEnabledBarCodeBottomSheet = false
-                }
+                    onDismiss = {
+                        showEnabledBarCodeBottomSheet = false
+                    },
+                )
             }
 
             InputBarCode(
                 "label",
                 state = InputShellState.UNFOCUSED,
-                onActionButtonClicked = {
+                onActionButtonClick = {
                     showEnabledBarCodeBottomSheet = !showEnabledBarCodeBottomSheet
                 },
                 inputTextFieldValue = inputValue1,
-                onValueChanged = {
+                onValueChange = {
                     inputValue1 = it ?: TextFieldValue()
                 },
             )
         }
 
-        ColumnComponentContainer("Required field Input Barcode") {
+        ColumnComponentContainer(subTitle = "Required field Input Barcode") {
             var inputValue2 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) }
             InputBarCode(
                 "label",
                 state = InputShellState.ERROR,
-                onActionButtonClicked = {
+                onActionButtonClick = {
                 },
                 inputTextFieldValue = inputValue2,
-                onValueChanged = {
+                onValueChange = {
                     inputValue2 = it ?: TextFieldValue()
                 },
                 isRequiredField = true,
@@ -97,31 +98,31 @@ fun InputBarCodeScreen() {
             )
         }
 
-        ColumnComponentContainer("Disabled Input Barcode") {
+        ColumnComponentContainer(subTitle = "Disabled Input Barcode") {
             var inputValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) }
             InputBarCode(
                 "label",
                 state = InputShellState.DISABLED,
-                onActionButtonClicked = {
+                onActionButtonClick = {
                 },
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     inputValue = it ?: TextFieldValue()
                 },
             )
         }
 
-        ColumnComponentContainer("Disabled Input Barcode with content") {
+        ColumnComponentContainer(subTitle = "Disabled Input Barcode with content") {
             var inputValue3 by rememberSaveable(stateSaver = TextFieldValue.Saver) {
                 mutableStateOf(TextFieldValue("889026a1-d01e-4d34-8209-81e8ed5c614b"))
             }
             InputBarCode(
                 "label",
                 state = InputShellState.DISABLED,
-                onActionButtonClicked = {
+                onActionButtonClick = {
                 },
                 inputTextFieldValue = inputValue3,
-                onValueChanged = {
+                onValueChange = {
                     inputValue3 = it ?: TextFieldValue()
                 },
             )

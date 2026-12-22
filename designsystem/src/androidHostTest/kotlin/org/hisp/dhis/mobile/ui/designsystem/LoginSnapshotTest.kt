@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.mobile.ui.designsystem
 
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,9 +30,9 @@ class LoginSnapshotTest {
                 InputQRCode(
                     "Server URL",
                     inputTextFieldValue = TextFieldValue("https://play.dhis2.org/40"),
-                    onQRButtonClicked = {},
+                    onQRButtonClick = {},
                     state = InputShellState.UNFOCUSED,
-                    onValueChanged = { },
+                    onValueChange = { },
                 )
                 InputUser(
                     InputUserModel(

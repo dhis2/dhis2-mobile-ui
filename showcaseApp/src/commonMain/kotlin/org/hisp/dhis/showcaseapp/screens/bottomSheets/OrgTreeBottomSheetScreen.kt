@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.showcaseapp.screens.bottomSheets
 
 import androidx.compose.material.icons.Icons
@@ -44,7 +42,7 @@ fun OrgTreeBottomSheetScreen() {
 
         OrgBottomSheet(
             orgTreeItems = oneOrgTreeItem.take(1),
-            onDismiss = {
+            onDismissRequest = {
                 showOneOrgTreeBottomSheet = false
             },
             onSearch = { query -> orgTreeItemsRepo.search(query, 1) },
@@ -53,7 +51,7 @@ fun OrgTreeBottomSheetScreen() {
                 orgTreeItemsRepo.toggleItemSelection(uid, checked)
             },
             onClearAll = { orgTreeItemsRepo.clearItemSelections() },
-            onDone = {
+            onConfirm = {
                 // no-op
             },
         )
@@ -65,7 +63,7 @@ fun OrgTreeBottomSheetScreen() {
 
         OrgBottomSheet(
             orgTreeItems = oneOrgTreeItem.take(4),
-            onDismiss = {
+            onDismissRequest = {
                 showTwoOrgTreeBottomSheet = false
             },
             onSearch = { query -> orgTreeItemsRepo.search(query, 4) },
@@ -74,7 +72,7 @@ fun OrgTreeBottomSheetScreen() {
                 orgTreeItemsRepo.toggleItemSelection(uid, checked)
             },
             onClearAll = { orgTreeItemsRepo.clearItemSelections() },
-            onDone = {
+            onConfirm = {
                 // no-op
             },
         )
@@ -86,7 +84,7 @@ fun OrgTreeBottomSheetScreen() {
 
         OrgBottomSheet(
             orgTreeItems = oneOrgTreeItem.take(8),
-            onDismiss = {
+            onDismissRequest = {
                 showMediumOrgTreeBottomSheet = false
             },
             onSearch = { query -> orgTreeItemsRepo.search(query, 8) },
@@ -95,7 +93,7 @@ fun OrgTreeBottomSheetScreen() {
                 orgTreeItemsRepo.toggleItemSelection(uid, checked)
             },
             onClearAll = { orgTreeItemsRepo.clearItemSelections() },
-            onDone = {
+            onConfirm = {
                 // no-op
             },
         )
@@ -107,7 +105,7 @@ fun OrgTreeBottomSheetScreen() {
 
         OrgBottomSheet(
             orgTreeItems = oneOrgTreeItem,
-            onDismiss = {
+            onDismissRequest = {
                 showLargeOrgTreeBottomSheet = false
             },
             onSearch = { query -> orgTreeItemsRepo.search(query, 100) },
@@ -116,7 +114,7 @@ fun OrgTreeBottomSheetScreen() {
                 orgTreeItemsRepo.toggleItemSelection(uid, checked)
             },
             onClearAll = { orgTreeItemsRepo.clearItemSelections() },
-            onDone = {
+            onConfirm = {
                 // no-op
             },
         )
@@ -133,7 +131,7 @@ fun OrgTreeBottomSheetScreen() {
             doneButtonText = "Transfer",
             doneButtonIcon = Icons.Outlined.MoveDown,
             headerTextAlignment = TextAlign.Left,
-            onDismiss = {
+            onDismissRequest = {
                 showTransferOrgBottomSheet = false
             },
             onSearch = { query -> orgTreeItemsRepo.search(query, 100) },
@@ -141,14 +139,14 @@ fun OrgTreeBottomSheetScreen() {
             onItemSelected = { uid, checked ->
                 orgTreeItemsRepo.toggleItemSelection(uid, checked)
             },
-            onDone = {
+            onConfirm = {
                 // no-op
             },
         )
     }
 
     ColumnScreenContainer(title = BottomSheets.ORG_TREE_BOTTOM_SHEET.label) {
-        ColumnComponentContainer("Org Tree Bottom Sheet with single item") {
+        ColumnComponentContainer(subTitle = "Org Tree Bottom Sheet with single item") {
             Button(
                 state = ButtonState(text = "Show One Org Tree Bottom Sheet", enabled = true, style = ButtonStyle.FILLED),
                 onClick = {
@@ -157,7 +155,7 @@ fun OrgTreeBottomSheetScreen() {
             )
         }
 
-        ColumnComponentContainer("Org Tree Bottom Sheet with multiple items") {
+        ColumnComponentContainer(subTitle = "Org Tree Bottom Sheet with multiple items") {
             Button(
                 state = ButtonState(text = "Show Two Org Tree Bottom Sheet", enabled = true, style = ButtonStyle.FILLED),
                 onClick = {
@@ -166,7 +164,7 @@ fun OrgTreeBottomSheetScreen() {
             )
         }
 
-        ColumnComponentContainer("Org Tree Bottom Sheet with medium items") {
+        ColumnComponentContainer(subTitle = "Org Tree Bottom Sheet with medium items") {
             Button(
                 state = ButtonState(text = "Show Org Tree Bottom Sheet", enabled = true, style = ButtonStyle.FILLED),
                 onClick = {
@@ -175,7 +173,7 @@ fun OrgTreeBottomSheetScreen() {
             )
         }
 
-        ColumnComponentContainer("Org Tree Bottom Sheet with large items") {
+        ColumnComponentContainer(subTitle = "Org Tree Bottom Sheet with large items") {
             Button(
                 state = ButtonState(text = "Show Large Org Tree Bottom Sheet", enabled = true, style = ButtonStyle.FILLED),
                 onClick = {
@@ -184,7 +182,7 @@ fun OrgTreeBottomSheetScreen() {
             )
         }
 
-        ColumnComponentContainer("Transfer Org Tree Bottom Sheet") {
+        ColumnComponentContainer(subTitle = "Transfer Org Tree Bottom Sheet") {
             Button(
                 state = ButtonState(text = "Show Transfer Org Tree Bottom Sheet", enabled = true, style = ButtonStyle.FILLED),
                 onClick = {
@@ -424,14 +422,14 @@ private class OrgTreeItemsFakeRepo {
     ) {
         coroutineScope.launch {
             val selectionToggledList =
-                _state.value.map {
-                    if (it.uid.contains(uid, ignoreCase = true)) {
+                _state.value.map { orgTreeItem ->
+                    if (orgTreeItem.uid.contains(uid, ignoreCase = true)) {
                         val selectedChildrenCount =
                             _state.value.count { it.uid.contains("12") && it.level > 0 && it.selected }
 
-                        it.copy(selected = selected, selectedChildrenCount = selectedChildrenCount)
+                        orgTreeItem.copy(selected = selected, selectedChildrenCount = selectedChildrenCount)
                     } else {
-                        it
+                        orgTreeItem
                     }
                 }
 
@@ -481,11 +479,11 @@ private class OrgTreeItemsFakeRepo {
         childrenItems: List<OrgTreeItem>,
     ): List<OrgTreeItem> {
         val updatedChildrenItems =
-            childrenItems.map {
+            childrenItems.map { orgTreeItem ->
                 if (parentItems.first { it.uid == "12" }.selected) {
-                    it.copy(selected = true)
+                    orgTreeItem.copy(selected = true)
                 } else {
-                    it
+                    orgTreeItem
                 }
             }
 

@@ -3,7 +3,6 @@ package org.hisp.dhis.mobile.ui.designsystem.component
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Draw
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,13 +34,18 @@ import org.hisp.dhis.mobile.ui.designsystem.resource.provideStringResource
  * @param modifier: allows a modifier to be passed externally.
  * @param onDownloadButtonClick: callback to when download button is clicked.
  * @param onShareButtonClick: callback to when share button is clicked.
- * @param onResetButtonClicked: callback to when reset button is clicked.
+ * @param onClear: callback to when reset button is clicked.
  * @param onSaveSignature: callback to when save button is clicked.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun <T> InputSignature(
     title: String,
+    load: suspend () -> T,
+    onDownloadButtonClick: () -> Unit,
+    onShareButtonClick: () -> Unit,
+    onClear: () -> Unit,
+    onSaveSignature: (ImageBitmap) -> Unit,
+    modifier: Modifier = Modifier,
     state: InputShellState = InputShellState.UNFOCUSED,
     inputStyle: InputStyle = InputStyle.DarkInputStyle,
     windowInsets: @Composable () -> WindowInsets = { BottomSheetShellDefaults.windowInsets() },
@@ -51,13 +55,7 @@ fun <T> InputSignature(
     downloadButtonVisible: Boolean = true,
     shareOnly: Boolean = false,
     isRequired: Boolean = false,
-    load: suspend () -> T,
     painterFor: (@Composable (T) -> Painter)? = null,
-    modifier: Modifier = Modifier,
-    onDownloadButtonClick: () -> Unit,
-    onShareButtonClick: () -> Unit,
-    onResetButtonClicked: () -> Unit,
-    onSaveSignature: (ImageBitmap) -> Unit,
 ) {
     var showBottomSheet by rememberSaveable { mutableStateOf(false) }
     val uploadState = getUploadState(painterFor, showBottomSheet)
@@ -79,8 +77,8 @@ fun <T> InputSignature(
         modifier = modifier,
         onDownloadButtonClick = onDownloadButtonClick,
         onShareButtonClick = onShareButtonClick,
-        onResetButtonClicked = onResetButtonClicked,
-        onAddButtonClicked = {
+        onClear = onClear,
+        onAddButtonClick = {
             showBottomSheet = true
         },
     )
@@ -88,7 +86,7 @@ fun <T> InputSignature(
     if (showBottomSheet) {
         SignatureBottomSheet(
             title = title,
-            onDismiss = {
+            onDismissRequest = {
                 showBottomSheet = false
             },
             onSave = {

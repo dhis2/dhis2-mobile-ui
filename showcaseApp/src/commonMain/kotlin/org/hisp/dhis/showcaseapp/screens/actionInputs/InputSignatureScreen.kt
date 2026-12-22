@@ -20,7 +20,7 @@ import org.jetbrains.compose.resources.painterResource
 @Composable
 fun InputSignatureScreen() {
     ColumnScreenContainer(title = ActionInputs.INPUT_SIGNATURE.label) {
-        ColumnComponentContainer("Basic Input Signature ") {
+        ColumnComponentContainer(subTitle = "Basic Input Signature ") {
             var sampleSignature0 by rememberSaveable { mutableStateOf<ImageBitmap?>(null) }
 
             InputSignature(
@@ -34,7 +34,7 @@ fun InputSignatureScreen() {
                     },
                 onDownloadButtonClick = {},
                 onShareButtonClick = {},
-                onResetButtonClicked = {
+                onClear = {
                     sampleSignature0 = null
                 },
                 onSaveSignature = {
@@ -43,7 +43,7 @@ fun InputSignatureScreen() {
             )
         }
 
-        ColumnComponentContainer("Basic Input Signature ") {
+        ColumnComponentContainer(subTitle = "Basic Input Signature ") {
             val sampleSignature = provideSampleImage()
 
             InputSignature(
@@ -52,25 +52,25 @@ fun InputSignatureScreen() {
                 painterFor = { remember { it } },
                 onDownloadButtonClick = {},
                 onShareButtonClick = {},
-                onResetButtonClicked = {
+                onClear = {
                 },
                 onSaveSignature = {},
             )
         }
 
-        ColumnComponentContainer("Disabled Input Signature without data ") {
+        ColumnComponentContainer(subTitle = "Disabled Input Signature without data ") {
             InputSignature(
                 title = "Label",
                 state = InputShellState.DISABLED,
                 load = { },
                 onDownloadButtonClick = {},
                 onShareButtonClick = {},
-                onResetButtonClicked = {},
+                onClear = {},
                 onSaveSignature = {},
             )
         }
 
-        ColumnComponentContainer("Disabled Input Signature with data ") {
+        ColumnComponentContainer(subTitle = "Disabled Input Signature with data ") {
             val sampleSignature2 = provideSampleImage()
             InputSignature(
                 title = "Label",
@@ -79,7 +79,7 @@ fun InputSignatureScreen() {
                 painterFor = { it },
                 onDownloadButtonClick = {},
                 onShareButtonClick = {},
-                onResetButtonClicked = { },
+                onClear = { },
                 onSaveSignature = {},
             )
         }

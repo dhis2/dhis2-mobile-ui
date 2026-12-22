@@ -13,45 +13,45 @@ import org.hisp.dhis.mobile.ui.designsystem.component.InputShellState
 @Composable
 fun InputPolygonScreen() {
     ColumnScreenContainer(title = ActionInputs.INPUT_POLYGON.label) {
-        ColumnComponentContainer("Basic Input Polygon ") {
+        ColumnComponentContainer(subTitle = "Basic Input Polygon ") {
             var polygonCaptured by rememberSaveable { mutableStateOf(false) }
             InputPolygon(
                 title = "Label",
                 polygonAdded = polygonCaptured,
-                onResetButtonClicked = {
+                onClear = {
                     polygonCaptured = false
                 },
-                onUpdateButtonClicked = {
+                onUpdateButtonClick = {
                     polygonCaptured = true
                 },
             )
         }
 
-        ColumnComponentContainer("Disabled Input Polygon without data ") {
+        ColumnComponentContainer(subTitle = "Disabled Input Polygon without data ") {
             var polygonCaptured1 by rememberSaveable { mutableStateOf(false) }
             InputPolygon(
                 title = "Label",
                 state = InputShellState.DISABLED,
                 polygonAdded = polygonCaptured1,
-                onResetButtonClicked = {
+                onClear = {
                     polygonCaptured1 = false
                 },
-                onUpdateButtonClicked = {
+                onUpdateButtonClick = {
                     polygonCaptured1 = true
                 },
             )
         }
 
-        ColumnComponentContainer("Disabled Input Polygon with data ") {
+        ColumnComponentContainer(subTitle = "Disabled Input Polygon with data ") {
             var polygonCaptured2 by rememberSaveable { mutableStateOf(true) }
             InputPolygon(
                 title = "Label",
                 state = InputShellState.DISABLED,
                 polygonAdded = polygonCaptured2,
-                onResetButtonClicked = {
+                onClear = {
                     polygonCaptured2 = false
                 },
-                onUpdateButtonClicked = {
+                onUpdateButtonClick = {
                     polygonCaptured2 = true
                 },
             )

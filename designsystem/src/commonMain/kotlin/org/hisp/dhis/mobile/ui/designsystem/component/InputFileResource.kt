@@ -46,29 +46,30 @@ internal const val SUPPORTING_TEXT_TEST_TAG = "SUPPORTING_TEXT"
  * DHIS2 Input File Resource. Wraps DHIS · [InputShell].
  * @param title: controls the text to be shown for the title.
  * @param buttonText: text to be used for action button.
- * @param fileName: text to be used for file name.
- * @param fileWeight: text to be used for file weight.
  * @param onSelectFile: callback for when user wants to download file.
  * @param onUploadFile: callback for user to upload file.
+ * @param modifier: allows a modifier to be passed externally.
+ * @param fileName: text to be used for file name.
+ * @param fileWeight: text to be used for file weight.
  * @param onClear: callback for user to delete file.
+ * @param uploadFileState: the state of the component, can be
+ * [UPLOADING], [LOADED] or [ADD].
  * @param inputShellState: Manages the InputShell state.
+ * @param inputStyle: manages the InputShell style.
  * @param supportingText: is a list of SupportingTextData that
  * manages all the messages to be shown.
  * @param legendData: manages the legendComponent.
- * @param uploadFileState: the state of the component, can be
- * [UPLOADING], [LOADED] or [ADD].
- * @param inputStyle: manages the InputShell style.
- * @param modifier: allows a modifier to be passed externally.
  * @param isRequired: whether the field is required or not.
  */
 @Composable
 fun InputFileResource(
     title: String,
     buttonText: String,
-    fileName: String? = null,
-    fileWeight: String? = null,
     onSelectFile: () -> Unit,
     onUploadFile: () -> Unit,
+    modifier: Modifier = Modifier,
+    fileName: String? = null,
+    fileWeight: String? = null,
     onClear: () -> Unit = {},
     uploadFileState: UploadFileState = ADD,
     inputShellState: InputShellState = InputShellState.UNFOCUSED,
@@ -76,7 +77,6 @@ fun InputFileResource(
     supportingText: List<SupportingTextData>? = null,
     legendData: LegendData? = null,
     isRequired: Boolean = false,
-    modifier: Modifier = Modifier,
 ) {
     val focusRequester = remember { FocusRequester() }
 

@@ -70,9 +70,9 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun InputAge(
     state: InputAgeState,
-    onValueChanged: (AgeInputType?) -> Unit,
-    onImeActionClick: ((ImeAction) -> Unit)? = null,
+    onValueChange: (AgeInputType?) -> Unit,
     modifier: Modifier = Modifier,
+    onImeActionClick: ((ImeAction) -> Unit)? = null,
 ) {
     val uiData = state.uiData
     val inputType = state.inputType
@@ -192,12 +192,12 @@ fun InputAge(
                         modifier = Modifier.testTag("INPUT_AGE_MODE_SELECTOR"),
                         firstOptionText = uiData.dateOfBirthLabel ?: provideStringResource("date_birth"),
                         onClickFirstOption = {
-                            onValueChanged.invoke(DateOfBirth.EMPTY)
+                            onValueChange.invoke(DateOfBirth.EMPTY)
                         },
                         middleText = uiData.orLabel ?: provideStringResource("or"),
                         secondOptionText = uiData.ageLabel ?: provideStringResource("age"),
                         onClickSecondOption = {
-                            onValueChanged.invoke(Age.EMPTY)
+                            onValueChange.invoke(Age.EMPTY)
                         },
                         enabled = state.inputState != InputShellState.DISABLED,
                     )
@@ -219,7 +219,7 @@ fun InputAge(
                             ) {
                                 return@BasicTextField
                             }
-                            manageOnValueChanged(newText, inputType, onValueChanged)
+                            manageOnValueChanged(newText, inputType, onValueChange)
                         },
                         enabled = state.inputState != InputShellState.DISABLED,
                         state = state.inputState,
@@ -247,7 +247,7 @@ fun InputAge(
                     },
                     onClick = {
                         focusRequester.requestFocus()
-                        onValueChanged.invoke(None)
+                        onValueChange.invoke(None)
                     },
                 )
             }
@@ -266,7 +266,7 @@ fun InputAge(
                     optionSelected = YEARS,
                     enabled = state.inputState != InputShellState.DISABLED,
                     onClick = { timeUnit ->
-                        onValueChanged.invoke(inputType.copy(unit = timeUnit))
+                        onValueChange.invoke(inputType.copy(unit = timeUnit))
                     },
                 )
             }
@@ -308,7 +308,7 @@ fun InputAge(
                                                 DateTimeActionType.DATE,
                                             ),
                                         )
-                                    onValueChanged.invoke(newInputType)
+                                    onValueChange.invoke(newInputType)
                                 }
                             }
                         },
@@ -394,14 +394,14 @@ private fun provideSupportingText(
 private fun manageOnValueChanged(
     newText: TextFieldValue,
     inputType: AgeInputType,
-    onValueChanged: (AgeInputType?) -> Unit,
+    onValueChange: (AgeInputType?) -> Unit,
 ) {
     val allowedCharacters = RegExValidations.DATE_TIME.regex
     if (allowedCharacters.containsMatchIn(newText.text) || newText.text.isBlank()) {
         when (inputType) {
-            is Age -> onValueChanged.invoke(inputType.copy(value = newText))
-            is DateOfBirth -> onValueChanged.invoke(DateOfBirth(formatUIDateToStored(newText, DateTimeActionType.DATE)))
-            None -> onValueChanged.invoke(None)
+            is Age -> onValueChange.invoke(inputType.copy(value = newText))
+            is DateOfBirth -> onValueChange.invoke(DateOfBirth(formatUIDateToStored(newText, DateTimeActionType.DATE)))
+            None -> onValueChange.invoke(None)
         }
     }
 }

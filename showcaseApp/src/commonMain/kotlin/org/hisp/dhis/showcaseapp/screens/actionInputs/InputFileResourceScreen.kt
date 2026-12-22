@@ -16,14 +16,14 @@ import org.hisp.dhis.mobile.ui.designsystem.resource.provideStringResource
 fun InputFileResourceScreen() {
     ColumnScreenContainer(title = ActionInputs.INPUT_FILE_RESOURCE.label) {
         var currentFileName = "filename.extension"
-        var longFileName = "this_is_a_very_long_file_name_that_should_be_truncated.extension"
+        val longFileName = "this_is_a_very_long_file_name_that_should_be_truncated.extension"
         var currentFileWeight = "524kb"
         val currentFileName2 = "filename.extension"
         val currentFileWeight2 = "524kb"
 
         var inputFileResourceState by remember { mutableStateOf(UploadFileState.ADD) }
 
-        ColumnComponentContainer("Default state") {
+        ColumnComponentContainer(subTitle = "Default state") {
             InputFileResource(
                 title = "Label",
                 buttonText = provideStringResource("add_file"),
@@ -55,7 +55,7 @@ fun InputFileResourceScreen() {
             )
         }
 
-        ColumnComponentContainer("Selected state") {
+        ColumnComponentContainer(subTitle = "Selected state") {
             InputFileResource(
                 title = "Label",
                 buttonText = provideStringResource("add_file"),
@@ -67,7 +67,7 @@ fun InputFileResourceScreen() {
             )
         }
 
-        ColumnComponentContainer("Loading state") {
+        ColumnComponentContainer(subTitle = "Loading state") {
             InputFileResource(
                 title = "Label",
                 buttonText = provideStringResource("add_file"),
@@ -80,7 +80,7 @@ fun InputFileResourceScreen() {
             )
         }
 
-        ColumnComponentContainer("Disabled state") {
+        ColumnComponentContainer(subTitle = "Disabled state") {
             InputFileResource(
                 title = "Label",
                 buttonText = provideStringResource("add_file"),
@@ -95,7 +95,7 @@ fun InputFileResourceScreen() {
             )
         }
 
-        ColumnComponentContainer("Disabled state with selected file") {
+        ColumnComponentContainer(subTitle = "Disabled state with selected file") {
             InputFileResource(
                 title = "Label",
                 buttonText = provideStringResource("add_file"),
@@ -111,7 +111,7 @@ fun InputFileResourceScreen() {
             )
         }
 
-        ColumnComponentContainer("Missing state with selected file") {
+        ColumnComponentContainer(subTitle = "Missing state with selected file") {
             InputFileResource(
                 title = "Label",
                 buttonText = provideStringResource("add_file"),

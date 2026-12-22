@@ -152,8 +152,8 @@ fun ParameterSelectorScreen() {
                         state = InputShellState.UNFOCUSED,
                         inputTextFieldValue = inputQRCodeValue,
                         inputStyle = ParameterInputStyle,
-                        onQRButtonClicked = {},
-                        onValueChanged = {
+                        onQRButtonClick = {},
+                        onValueChange = {
                             inputQRCodeValue = it ?: TextFieldValue()
                         },
                     )
@@ -177,7 +177,7 @@ fun ParameterSelectorScreen() {
                                     ),
                                 inputType = ageInputType,
                             ),
-                        onValueChanged = {
+                        onValueChange = {
                             ageInputType = it ?: AgeInputType.None
                         },
                     )
@@ -204,8 +204,8 @@ fun ParameterSelectorScreen() {
                         title = "Barcode parameter",
                         inputTextFieldValue = TextFieldValue("12345678900"),
                         inputStyle = ParameterInputStyle,
-                        onActionButtonClicked = {},
-                        onValueChanged = {},
+                        onActionButtonClick = {},
+                        onValueChange = {},
                     )
                 },
                 onExpand = {},
@@ -293,7 +293,7 @@ fun ParameterSelectorScreen() {
                                     ),
                                 inputTextFieldValue = TextFieldValue(),
                             ),
-                        onValueChanged = {
+                        onValueChange = {
                             // no op
                         },
                     )
@@ -426,7 +426,7 @@ fun ParameterSelectorScreen() {
                     InputOrgUnit(
                         title = "Org unit parameter",
                         inputStyle = ParameterInputStyle,
-                        onOrgUnitActionCLicked = {},
+                        onOrgUnitActionClick = {},
                     )
                 },
                 onExpand = {},

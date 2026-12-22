@@ -25,7 +25,7 @@ class InputOrgUnitTest {
         rule.setContent {
             InputOrgUnit(
                 title = "Label",
-                onOrgUnitActionCLicked = {},
+                onOrgUnitActionClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_ORG_UNIT").assertExists()
@@ -40,12 +40,12 @@ class InputOrgUnitTest {
             InputOrgUnit(
                 title = "Label",
                 inputText = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
                 },
-                onOrgUnitActionCLicked = {},
+                onOrgUnitActionClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_ORG_UNIT").assertExists()
@@ -61,12 +61,12 @@ class InputOrgUnitTest {
             InputOrgUnit(
                 title = "Label",
                 inputText = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
                 },
-                onOrgUnitActionCLicked = {},
+                onOrgUnitActionClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_ORG_UNIT").assertExists()
@@ -81,7 +81,7 @@ class InputOrgUnitTest {
             InputOrgUnit(
                 title = "Label",
                 state = InputShellState.DISABLED,
-                onOrgUnitActionCLicked = {},
+                onOrgUnitActionClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_ORG_UNIT").assertExists()
@@ -99,12 +99,12 @@ class InputOrgUnitTest {
             InputOrgUnit(
                 title = "Label",
                 inputText = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
                 },
-                onOrgUnitActionCLicked = {},
+                onOrgUnitActionClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_ORG_UNIT").assertExists()
@@ -122,12 +122,12 @@ class InputOrgUnitTest {
                 title = "Label",
                 state = InputShellState.DISABLED,
                 inputText = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
                 },
-                onOrgUnitActionCLicked = {},
+                onOrgUnitActionClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_ORG_UNIT").assertExists()
@@ -141,7 +141,7 @@ class InputOrgUnitTest {
                 title = "Label",
                 inputText = "Input",
                 legendData = LegendData(SurfaceColor.CustomGreen, "Legend"),
-                onOrgUnitActionCLicked = {},
+                onOrgUnitActionClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_ORG_UNIT").assertExists()
@@ -156,7 +156,7 @@ class InputOrgUnitTest {
                 title = "Label",
                 inputText = "Input",
                 supportingText = listOf(SupportingTextData("Supporting text", SupportingTextState.DEFAULT)),
-                onOrgUnitActionCLicked = {},
+                onOrgUnitActionClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_ORG_UNIT").assertExists()
@@ -171,12 +171,12 @@ class InputOrgUnitTest {
             InputOrgUnit(
                 title = "Label",
                 inputText = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
                 },
-                onOrgUnitActionCLicked = {},
+                onOrgUnitActionClick = {},
             )
         }
         rule.onNodeWithTag("ORG_UNIT_BUTTON").assertIsEnabled()
@@ -191,12 +191,12 @@ class InputOrgUnitTest {
                 title = "Label",
                 state = InputShellState.DISABLED,
                 inputText = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
                 },
-                onOrgUnitActionCLicked = {},
+                onOrgUnitActionClick = {},
             )
         }
         rule.onNodeWithTag("ORG_UNIT_BUTTON").assertIsNotEnabled()
@@ -211,12 +211,12 @@ class InputOrgUnitTest {
                 title = "Label",
                 state = InputShellState.DISABLED,
                 inputText = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
                 },
-                onOrgUnitActionCLicked = {},
+                onOrgUnitActionClick = {},
                 showResetButton = false,
             )
         }

@@ -12,6 +12,13 @@ import org.hisp.dhis.mobile.ui.designsystem.resource.provideStringResource
 /**
  * DHIS2 Input image. Wraps DHIS · [BasicInputImage].
  * @param title: controls the text to be shown for the title.
+ * @param imageFilePath: the path to the file to render,
+ * we can use loadPainter, loadImageBitmap, loadSvgPainter or loadXmlImageVector.
+ * @param onDownloadButtonClick: callback to when download button is clicked.
+ * @param onShareButtonClick: callback to when share button is clicked.
+ * @param onClear: callback to when reset button is clicked.
+ * @param onAddButtonClick: callback to when add button is clicked.
+ * @param modifier: allows a modifier to be passed externally.
  * @param state: Manages the InputShell state.
  * @param inputStyle: manages the InputShell style.
  * @param supportingText: is a list of SupportingTextData that
@@ -22,17 +29,16 @@ import org.hisp.dhis.mobile.ui.designsystem.resource.provideStringResource
  * @param downloadButtonVisible: controls whether the download button is visible or not.
  * @param shareOnly: when true, the image only offers the share action, see [ImageBlock].
  * @param isRequired: controls whether the field is mandatory or not.
- * @param imageFilePath: the path to the file to render,
- * we can use loadPainter, loadImageBitmap, loadSvgPainter or loadXmlImageVector.
- * @param modifier: allows a modifier to be passed externally.
- * @param onDownloadButtonClick: callback to when download button is clicked.
- * @param onShareButtonClick: callback to when share button is clicked.
- * @param onResetButtonClicked: callback to when reset button is clicked.
- * @param onAddButtonClicked: callback to when add button is clicked.
  */
 @Composable
 fun InputImage(
     title: String,
+    imageFilePath: String?,
+    onDownloadButtonClick: () -> Unit,
+    onShareButtonClick: () -> Unit,
+    onClear: () -> Unit,
+    onAddButtonClick: () -> Unit,
+    modifier: Modifier = Modifier,
     state: InputShellState = InputShellState.UNFOCUSED,
     inputStyle: InputStyle = InputStyle.DarkInputStyle,
     supportingText: List<SupportingTextData>? = null,
@@ -42,12 +48,6 @@ fun InputImage(
     downloadButtonVisible: Boolean = true,
     shareOnly: Boolean = false,
     isRequired: Boolean = false,
-    imageFilePath: String?,
-    modifier: Modifier = Modifier,
-    onDownloadButtonClick: () -> Unit,
-    onShareButtonClick: () -> Unit,
-    onResetButtonClicked: () -> Unit,
-    onAddButtonClicked: () -> Unit,
 ) {
     BasicInputImage(
         title = title,
@@ -74,14 +74,21 @@ fun InputImage(
         modifier = modifier,
         onDownloadButtonClick = onDownloadButtonClick,
         onShareButtonClick = onShareButtonClick,
-        onResetButtonClicked = onResetButtonClicked,
-        onAddButtonClicked = onAddButtonClicked,
+        onClear = onClear,
+        onAddButtonClick = onAddButtonClick,
     )
 }
 
 /**
  * DHIS2 Input image. Wraps DHIS · [BasicInputImage].
  * @param title: controls the text to be shown for the title.
+ * @param load: to load an image stored in the resource, device memory or from network,
+ * we can use loadPainter, loadImageBitmap, loadSvgPainter or loadXmlImageVector.
+ * @param onDownloadButtonClick: callback to when download button is clicked.
+ * @param onShareButtonClick: callback to when share button is clicked.
+ * @param onClear: callback to when reset button is clicked.
+ * @param onAddButtonClick: callback to when add button is clicked.
+ * @param modifier: allows a modifier to be passed externally.
  * @param state: Manages the InputShell state.
  * @param inputStyle: manages the InputShell style.
  * @param supportingText: is a list of SupportingTextData that
@@ -92,23 +99,22 @@ fun InputImage(
  * @param downloadButtonVisible: controls whether the download button is visible or not.
  * @param shareOnly: when true, the image only offers the share action, see [ImageBlock].
  * @param isRequired: controls whether the field is mandatory or not.
- * @param load: to load an image stored in the resource, device memory or from network,
- * we can use loadPainter, loadImageBitmap, loadSvgPainter or loadXmlImageVector.
  * @param painterFor: is a composable function which controls how to paint the load param.
  * @param contentScaleFor: is a composable function which controls how to scale the painted image.
  * @param downloadButtonVisibleFor: is a composable function which controls whether the download
  * button is visible or not for the loaded item, defaults to [downloadButtonVisible].
  * @param clickableFor: is a composable function which controls whether the image can be tapped
  * to open full screen, defaults to always clickable.
- * @param modifier: allows a modifier to be passed externally.
- * @param onDownloadButtonClick: callback to when download button is clicked.
- * @param onShareButtonClick: callback to when share button is clicked.
- * @param onResetButtonClicked: callback to when reset button is clicked.
- * @param onAddButtonClicked: callback to when add button is clicked.
  */
 @Composable
 fun <T> InputImage(
     title: String,
+    load: suspend () -> T,
+    onDownloadButtonClick: () -> Unit,
+    onShareButtonClick: () -> Unit,
+    onClear: () -> Unit,
+    onAddButtonClick: () -> Unit,
+    modifier: Modifier = Modifier,
     state: InputShellState = InputShellState.UNFOCUSED,
     inputStyle: InputStyle = InputStyle.DarkInputStyle,
     supportingText: List<SupportingTextData>? = null,
@@ -118,16 +124,10 @@ fun <T> InputImage(
     downloadButtonVisible: Boolean = true,
     shareOnly: Boolean = false,
     isRequired: Boolean = false,
-    load: suspend () -> T,
     painterFor: (@Composable (T) -> Painter)? = null,
     contentScaleFor: @Composable (T) -> ContentScale = { ContentScale.Crop },
     downloadButtonVisibleFor: @Composable (T) -> Boolean = { downloadButtonVisible },
     clickableFor: @Composable (T) -> Boolean = { true },
-    modifier: Modifier = Modifier,
-    onDownloadButtonClick: () -> Unit,
-    onShareButtonClick: () -> Unit,
-    onResetButtonClicked: () -> Unit,
-    onAddButtonClicked: () -> Unit,
 ) {
     BasicInputImage(
         title = title,
@@ -150,7 +150,7 @@ fun <T> InputImage(
         modifier = modifier,
         onDownloadButtonClick = onDownloadButtonClick,
         onShareButtonClick = onShareButtonClick,
-        onResetButtonClicked = onResetButtonClicked,
-        onAddButtonClicked = onAddButtonClicked,
+        onClear = onClear,
+        onAddButtonClick = onAddButtonClick,
     )
 }

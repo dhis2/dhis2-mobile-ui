@@ -30,7 +30,7 @@ fun InputDateTimeScreen() {
         var dateTimeInput by remember { mutableStateOf(TextFieldValue("09:30")) }
         var hour24time by remember { mutableStateOf(TextFieldValue("16:30")) }
 
-        ColumnComponentContainer("Date Input (allowed dates from 01/09/2024 to 12/12/2025)") {
+        ColumnComponentContainer(subTitle = "Date Input (allowed dates from 01/09/2024 to 12/12/2025)") {
             InputDateTime(
                 state =
                     rememberInputDateTimeState(
@@ -43,11 +43,11 @@ fun InputDateTimeScreen() {
                             ),
                         inputTextFieldValue = date,
                     ),
-                onValueChanged = { date = it ?: TextFieldValue() },
+                onValueChange = { date = it ?: TextFieldValue() },
             )
         }
 
-        ColumnComponentContainer("Time Input") {
+        ColumnComponentContainer(subTitle = "Time Input") {
             InputDateTime(
                 state =
                     rememberInputDateTimeState(
@@ -60,11 +60,11 @@ fun InputDateTimeScreen() {
                             ),
                         inputTextFieldValue = dateTimeInput,
                     ),
-                onValueChanged = { dateTimeInput = it ?: TextFieldValue() },
+                onValueChange = { dateTimeInput = it ?: TextFieldValue() },
             )
         }
 
-        ColumnComponentContainer("24 hour format Time Input") {
+        ColumnComponentContainer(subTitle = "24 hour format Time Input") {
             InputDateTime(
                 state =
                     rememberInputDateTimeState(
@@ -77,11 +77,11 @@ fun InputDateTimeScreen() {
                             ),
                         inputTextFieldValue = hour24time,
                     ),
-                onValueChanged = { hour24time = it ?: TextFieldValue() },
+                onValueChange = { hour24time = it ?: TextFieldValue() },
             )
         }
 
-        ColumnComponentContainer("12 hour format Time Input") {
+        ColumnComponentContainer(subTitle = "12 hour format Time Input") {
             InputDateTime(
                 state =
                     rememberInputDateTimeState(
@@ -94,11 +94,11 @@ fun InputDateTimeScreen() {
                             ),
                         inputTextFieldValue = time,
                     ),
-                onValueChanged = { time = it ?: TextFieldValue() },
+                onValueChange = { time = it ?: TextFieldValue() },
             )
         }
 
-        ColumnComponentContainer("Date-Time Input") {
+        ColumnComponentContainer(subTitle = "Date-Time Input") {
             InputDateTime(
                 state =
                     rememberInputDateTimeState(
@@ -110,11 +110,11 @@ fun InputDateTimeScreen() {
                             ),
                         inputTextFieldValue = dateTime,
                     ),
-                onValueChanged = { dateTime = it ?: TextFieldValue() },
+                onValueChange = { dateTime = it ?: TextFieldValue() },
             )
         }
 
-        ColumnComponentContainer("Date-Time Input 24 hour ") {
+        ColumnComponentContainer(subTitle = "Date-Time Input 24 hour ") {
             InputDateTime(
                 state =
                     rememberInputDateTimeState(
@@ -127,11 +127,11 @@ fun InputDateTimeScreen() {
                             ),
                         inputTextFieldValue = dateTime24hour,
                     ),
-                onValueChanged = { dateTime24hour = it ?: TextFieldValue() },
+                onValueChange = { dateTime24hour = it ?: TextFieldValue() },
             )
         }
 
-        ColumnComponentContainer("Disabled") {
+        ColumnComponentContainer(subTitle = "Disabled") {
             InputDateTime(
                 state =
                     rememberInputDateTimeState(
@@ -144,13 +144,13 @@ fun InputDateTimeScreen() {
                         inputTextFieldValue = TextFieldValue(),
                         inputState = InputShellState.DISABLED,
                     ),
-                onValueChanged = {
+                onValueChange = {
                     // no-op
                 },
             )
         }
 
-        ColumnComponentContainer("Error") {
+        ColumnComponentContainer(subTitle = "Error") {
             InputDateTime(
                 state =
                     rememberInputDateTimeState(
@@ -164,7 +164,7 @@ fun InputDateTimeScreen() {
                         inputTextFieldValue = TextFieldValue(),
                         inputState = InputShellState.ERROR,
                     ),
-                onValueChanged = {
+                onValueChange = {
                     // no-op
                 },
             )
