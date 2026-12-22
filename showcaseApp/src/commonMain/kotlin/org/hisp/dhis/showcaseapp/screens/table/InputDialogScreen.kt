@@ -266,13 +266,13 @@ fun InputDialogScreen() {
                             modifier = Modifier.focusRequester(focusRequester),
                             title = "Label",
                             inputTextFieldValue = inputValue1,
-                            onValueChanged = {
+                            onValueChange = {
                                 if (it != null) {
                                     inputValue1 = it
                                 }
                             },
                             state = InputShellState.FOCUSED,
-                            onFocusChanged = {
+                            onFocusChange = {
                             },
                         )
                     },
@@ -330,13 +330,13 @@ fun InputDialogScreen() {
                             modifier = Modifier.focusRequester(focusRequester),
                             title = "Label",
                             inputTextFieldValue = inputValue1,
-                            onValueChanged = {
+                            onValueChange = {
                                 if (it != null) {
                                     inputValue5 = it
                                 }
                             },
                             state = InputShellState.FOCUSED,
-                            onFocusChanged = {
+                            onFocusChange = {
                             },
                         )
                     },
@@ -394,13 +394,13 @@ fun InputDialogScreen() {
                             modifier = Modifier.focusRequester(focusRequester),
                             title = "Label",
                             inputTextFieldValue = inputValue2,
-                            onValueChanged = {
+                            onValueChange = {
                                 if (it != null) {
                                     inputValue2 = it
                                 }
                             },
                             state = InputShellState.FOCUSED,
-                            onFocusChanged = {
+                            onFocusChange = {
                             },
                         )
                     },
@@ -513,7 +513,7 @@ fun InputDialogScreen() {
                             modifier = Modifier.focusRequester(focusRequester),
                             title = "Label",
                             inputTextFieldValue = inputValue3,
-                            onValueChanged = {
+                            onValueChange = {
                                 if (it != null) {
                                     inputValue3 = it
                                 }
@@ -534,7 +534,7 @@ fun InputDialogScreen() {
                                     ),
                                 ),
                             state = InputShellState.FOCUSED,
-                            onFocusChanged = {
+                            onFocusChange = {
                             },
                         )
                     },

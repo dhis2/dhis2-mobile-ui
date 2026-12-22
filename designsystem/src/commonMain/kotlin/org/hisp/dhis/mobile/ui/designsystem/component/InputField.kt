@@ -12,7 +12,6 @@ import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -32,14 +31,14 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.textFieldHoverPointerIcon
 
 /**
  * DHIS2 Basic Input. Wraps Material 3· [BasicTextField].
+ * @param onValueChange: gives access to the onTextChangedEvent.
+ * @param modifier: to pass a modifier if necessary.
  * @param helper: Manages the helper text to be shown.
  * @param enabled: Controls the enabled state of the component. When `false`, this component will not be
  * clickable and will appear disabled to accessibility services.
  * @param isSingleLine: manages the number of lines to be allowed in the input field.
  * @param helperStyle: manages the helper text style, NONE by default.
  * @param inputTextValue: manages the value of the input field text.
- * @param onInputChanged: gives access to the onTextChangedEvent.
- * @param modifier: to pass a modifier if necessary.
  * @param state: manages the color of cursor depending on the state of parent component.
  * @param keyboardOptions: manages the ImeAction to be shown on the keyboard.
  * @param visualTransformation: manages custom visual transformation. When null it
@@ -49,13 +48,13 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.textFieldHoverPointerIcon
  */
 @Composable
 fun BasicTextField(
+    onValueChange: (TextFieldValue) -> Unit,
+    modifier: Modifier = Modifier,
     helper: String? = null,
     enabled: Boolean = true,
     isSingleLine: Boolean = true,
     helperStyle: HelperStyle = HelperStyle.NONE,
     inputTextValue: TextFieldValue? = null,
-    onInputChanged: (TextFieldValue) -> Unit,
-    modifier: Modifier = Modifier,
     state: InputShellState = InputShellState.FOCUSED,
     keyboardOptions: KeyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
     visualTransformation: VisualTransformation? = null,
@@ -109,7 +108,7 @@ fun BasicTextField(
                     .textFieldHoverPointerIcon(enabled),
             value = inputTextValue ?: TextFieldValue(),
             onValueChange = {
-                onInputChanged.invoke(it)
+                onValueChange.invoke(it)
             },
             enabled = enabled,
             textStyle =

@@ -6,7 +6,6 @@ import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.ClickableText
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -53,15 +52,14 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.customRippleConfiguration
  * If the text to be shown has overflow the component will automatically add
  * the expand functionality.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SupportingText(
     text: String,
+    modifier: Modifier = Modifier,
     state: SupportingTextState = SupportingTextState.DEFAULT,
     maxLines: Int = 1,
     showMoreText: String = provideStringResource("show_more"),
     showLessText: String = provideStringResource("show_less"),
-    modifier: Modifier = Modifier,
     paddingValues: PaddingValues =
         PaddingValues(
             start = Spacing.Spacing16,

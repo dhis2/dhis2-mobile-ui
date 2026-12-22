@@ -41,7 +41,7 @@ class LoginSnapshotTest {
                         "Username",
                         inputTextFieldValue = TextFieldValue("android"),
                         state = InputShellState.UNFOCUSED,
-                        onValueChanged = { },
+                        onValueChange = { },
                     ),
                 )
                 InputPassword(
@@ -49,7 +49,7 @@ class LoginSnapshotTest {
                         "Password",
                         inputTextFieldValue = TextFieldValue("password"),
                         state = InputShellState.UNFOCUSED,
-                        onValueChanged = { },
+                        onValueChange = { },
                     ),
                 )
 

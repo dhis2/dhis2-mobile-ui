@@ -16,13 +16,13 @@ import org.hisp.dhis.mobile.ui.designsystem.component.SupportingTextState
 @Composable
 fun InputPositiveIntegerScreen() {
     ColumnScreenContainer(title = BasicTextInputs.INPUT_POSITIVE_INTEGER.label) {
-        ColumnComponentContainer("Basic Input Integer") {
+        ColumnComponentContainer(subTitle = "Basic Input Integer") {
             var inputValue1 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("12")) }
 
             InputPositiveInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue1,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue1 = it
                     }
@@ -31,12 +31,12 @@ fun InputPositiveIntegerScreen() {
             )
         }
 
-        ColumnComponentContainer("Basic Input Integer with error") {
+        ColumnComponentContainer(subTitle = "Basic Input Integer with error") {
             var inputValueError by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
             InputPositiveInteger(
                 title = "Label",
                 inputTextFieldValue = inputValueError,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValueError = it
                     }
@@ -46,14 +46,14 @@ fun InputPositiveIntegerScreen() {
             )
         }
 
-        ColumnComponentContainer("Disabled Input Integer ") {
+        ColumnComponentContainer(subTitle = "Disabled Input Integer ") {
             var inputValue6 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
 
             InputPositiveInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue6,
                 state = InputShellState.DISABLED,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue6 = it
                     }
@@ -61,13 +61,13 @@ fun InputPositiveIntegerScreen() {
             )
         }
 
-        ColumnComponentContainer("Disabled Input Integer with content ") {
+        ColumnComponentContainer(subTitle = "Disabled Input Integer with content ") {
             var inputValue7 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("1234")) }
             InputPositiveInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue7,
                 state = InputShellState.DISABLED,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue7 = it
                     }

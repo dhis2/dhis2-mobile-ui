@@ -49,7 +49,7 @@ class InputPasswordTest {
                 InputPasswordModel(
                     title = "Label",
                     inputTextFieldValue = inputValue,
-                    onValueChanged = {
+                    onValueChange = {
                         inputValue = it ?: TextFieldValue()
                     },
                     state = InputShellState.UNFOCUSED,
@@ -84,7 +84,7 @@ class InputPasswordTest {
                 InputPasswordModel(
                     title = "Label",
                     inputTextFieldValue = inputValue,
-                    onValueChanged = {
+                    onValueChange = {
                         inputValue = it ?: TextFieldValue()
                     },
                     state = InputShellState.UNFOCUSED,
@@ -106,7 +106,7 @@ class InputPasswordTest {
                 InputPasswordModel(
                     title = "Label",
                     inputTextFieldValue = inputValue,
-                    onValueChanged = {
+                    onValueChange = {
                         inputValue = it ?: TextFieldValue()
                     },
                     state = InputShellState.UNFOCUSED,
@@ -129,7 +129,7 @@ class InputPasswordTest {
                     title = "Label",
                     state = InputShellState.DISABLED,
                     inputTextFieldValue = inputValue,
-                    onValueChanged = {
+                    onValueChange = {
                         inputValue = it ?: TextFieldValue()
                     },
                 ),

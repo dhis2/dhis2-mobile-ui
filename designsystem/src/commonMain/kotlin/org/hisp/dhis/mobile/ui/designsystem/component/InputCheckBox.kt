@@ -112,7 +112,7 @@ fun InputCheckBox(
                             .fillMaxSize()
                             .alpha(0f)
                             .clickable(
-                                enabled = state != DISABLED,
+                                enabled = state != InputShellState.DISABLED,
                                 onClick = {
                                     focusRequester.requestFocus()
                                     showOptionsBottomSheet = true
@@ -143,7 +143,7 @@ fun InputCheckBox(
         primaryButton = {
             if (checkBoxData.size <= MAX_INLINE_OPTIONS_TO_DISPLAY) {
                 val isClearButtonVisible =
-                    checkBoxData.firstOrNull { it.checked } != null && state != DISABLED
+                    checkBoxData.firstOrNull { it.checked } != null && state != InputShellState.DISABLED
                 if (isClearButtonVisible) {
                     IconButton(
                         modifier = Modifier.testTag("INPUT_CHECK_BOX_CLEAR_BUTTON"),
@@ -167,7 +167,7 @@ fun InputCheckBox(
                         Modifier
                             .testTag("INPUT_DROP_DOWN_ICON_BUTTON")
                             .padding(Spacing.Spacing0),
-                    enabled = state != DISABLED,
+                    enabled = state != InputShellState.DISABLED,
                     icon = {
                         Icon(
                             imageVector = Icons.Filled.ArrowDropDown,
@@ -184,7 +184,7 @@ fun InputCheckBox(
         secondaryButton =
             if (
                 checkBoxData.size > MAX_INLINE_OPTIONS_TO_DISPLAY &&
-                state != DISABLED &&
+                state != InputShellState.DISABLED &&
                 checkBoxData.any { it.checked }
             ) {
                 {

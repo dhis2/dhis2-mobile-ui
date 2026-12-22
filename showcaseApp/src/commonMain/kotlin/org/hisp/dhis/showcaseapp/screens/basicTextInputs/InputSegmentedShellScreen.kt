@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.showcaseapp.screens.basicTextInputs
 
 import androidx.compose.foundation.background
@@ -56,7 +54,7 @@ fun InputSegmentedShellScreen() {
         }
 
     ColumnScreenContainer(title = BasicTextInputs.INPUT_SEGMENTED_SHELL.label) {
-        ColumnComponentContainer("Input Style") {
+        ColumnComponentContainer(subTitle = "Input Style") {
             RadioButtonBlock(
                 orientation = Orientation.HORIZONTAL,
                 content = styleOptions,
@@ -98,7 +96,7 @@ fun InputSegmentedShellScreen() {
                 initialValue = newValue,
                 supportingTextData = supportingTextData,
                 inputStyle = inputStyle,
-                onValueChanged = {
+                onValueChange = {
                     savedValue = it
                 },
             )

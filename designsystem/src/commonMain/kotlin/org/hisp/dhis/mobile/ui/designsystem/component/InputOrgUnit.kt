@@ -179,7 +179,7 @@ fun InputOrgUnit(
                     },
                 )
             },
-            onFocusChanged = onFocusChanged,
+            onFocusChange = onFocusChanged,
             inputStyle = inputStyle,
         )
         Box(

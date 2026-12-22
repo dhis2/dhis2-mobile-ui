@@ -20,20 +20,20 @@ import org.jetbrains.compose.resources.stringResource
  * DHIS2 Input email. Wraps DHIS · [BasicTextInput].
  * @param title: controls the text to be shown for the title.
  * @param state: Manages the InputShell state.
+ * @param onEmailActionClick: callback to when email button is clicked.
+ * @param modifier: allows a modifier to be passed externally.
  * @param supportingText: is a list of SupportingTextData that
  * manages all the messages to be shown.
  * @param legendData: manages the legendComponent.
  * @param inputTextFieldValue: manages the value of the text in the input field.
  * @param isRequiredField: controls whether the field is mandatory or not.
  * @param autoCompleteList: List of strings to be used for autocomplete dropdown.
- * @param autoCompleteItemSelected: gives access to the autocomplete item selection.
+ * @param onAutoCompleteItemSelected: gives access to the autocomplete item selection.
  * @param onImeActionClick: gives access to the imeAction event.
- * @param onValueChanged: gives access to the onValueChanged event.
- * @param onFocusChanged: gives access to the onFocusChanged returns true if
+ * @param onValueChange: gives access to the onValueChange event.
+ * @param onFocusChange: gives access to the onFocusChange returns true if
  * item is focused.
  * @param imeAction: controls the imeAction button to be shown.
- * @param modifier: allows a modifier to be passed externally.
- * @param onEmailActionCLicked: callback to when email button is clicked.
  * @param inputStyle: manages the InputShell style.
  * @param showDeleteButton: controls whether the delete button is shown or not.
  */
@@ -41,18 +41,18 @@ import org.jetbrains.compose.resources.stringResource
 fun InputEmail(
     title: String,
     state: InputShellState,
+    onEmailActionClick: () -> Unit,
+    modifier: Modifier = Modifier,
     supportingText: List<SupportingTextData>? = null,
     legendData: LegendData? = null,
     inputTextFieldValue: TextFieldValue? = null,
     isRequiredField: Boolean = false,
     autoCompleteList: List<String>? = null,
-    autoCompleteItemSelected: ((String?) -> Unit)? = null,
+    onAutoCompleteItemSelected: ((String?) -> Unit)? = null,
     onImeActionClick: ((ImeAction) -> Unit)? = null,
-    onValueChanged: ((TextFieldValue?) -> Unit)? = null,
-    onFocusChanged: ((Boolean) -> Unit)? = null,
+    onValueChange: ((TextFieldValue?) -> Unit)? = null,
+    onFocusChange: ((Boolean) -> Unit)? = null,
     imeAction: ImeAction = ImeAction.Next,
-    modifier: Modifier = Modifier,
-    onEmailActionCLicked: () -> Unit,
     inputStyle: InputStyle = InputStyle.DarkInputStyle,
     showDeleteButton: Boolean = true,
 ) {
@@ -65,7 +65,7 @@ fun InputEmail(
         inputTextFieldValue = inputTextFieldValue,
         isRequiredField = isRequiredField,
         onImeActionClick = onImeActionClick,
-        onValueChanged = onValueChanged,
+        onValueChange = onValueChange,
         keyboardOptions =
             KeyboardOptions(
                 imeAction = imeAction,
@@ -73,7 +73,7 @@ fun InputEmail(
             ),
         modifier = modifier,
         testTag = "EMAIL",
-        onFocusChanged = onFocusChanged,
+        onFocusChange = onFocusChange,
         actionButton = {
             SquareIconButton(
                 modifier = Modifier.testTag("EMAIL_BUTTON"),
@@ -84,11 +84,11 @@ fun InputEmail(
                         contentDescription = stringResource(Res.string.send_email),
                     )
                 },
-                onClick = onEmailActionCLicked,
+                onClick = onEmailActionClick,
             )
         },
         autoCompleteList = autoCompleteList,
-        autoCompleteItemSelected = autoCompleteItemSelected,
+        onAutoCompleteItemSelected = onAutoCompleteItemSelected,
         inputStyle = inputStyle,
         showDeleteButton = showDeleteButton,
     )

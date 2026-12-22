@@ -30,7 +30,7 @@ class InputEmailTest {
         rule.setContent {
             InputEmail(
                 title = "Label",
-                onEmailActionCLicked = {},
+                onEmailActionClick = {},
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -46,10 +46,10 @@ class InputEmailTest {
             InputEmail(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     inputValue = it ?: TextFieldValue()
                 },
-                onEmailActionCLicked = {},
+                onEmailActionClick = {},
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -64,7 +64,7 @@ class InputEmailTest {
             InputEmail(
                 title = "Label",
                 state = InputShellState.DISABLED,
-                onEmailActionCLicked = {},
+                onEmailActionClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_EMAIL").assertExists()
@@ -78,10 +78,10 @@ class InputEmailTest {
             InputEmail(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     inputValue = it ?: TextFieldValue()
                 },
-                onEmailActionCLicked = {},
+                onEmailActionClick = {},
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -99,10 +99,10 @@ class InputEmailTest {
             InputEmail(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     inputValue = it ?: TextFieldValue()
                 },
-                onEmailActionCLicked = {},
+                onEmailActionClick = {},
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -121,10 +121,10 @@ class InputEmailTest {
                 title = "Label",
                 state = InputShellState.DISABLED,
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     inputValue = it ?: TextFieldValue()
                 },
-                onEmailActionCLicked = {},
+                onEmailActionClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_EMAIL").assertExists()
@@ -138,7 +138,7 @@ class InputEmailTest {
                 title = "Label",
                 inputTextFieldValue = TextFieldValue("Input"),
                 legendData = LegendData(SurfaceColor.CustomGreen, "Legend"),
-                onEmailActionCLicked = {},
+                onEmailActionClick = {},
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -154,7 +154,7 @@ class InputEmailTest {
                 title = "Label",
                 inputTextFieldValue = TextFieldValue("Input"),
                 supportingText = listOf(SupportingTextData("Supporting text", SupportingTextState.DEFAULT)),
-                onEmailActionCLicked = {},
+                onEmailActionClick = {},
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -170,10 +170,10 @@ class InputEmailTest {
             InputEmail(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     inputValue = it ?: TextFieldValue()
                 },
-                onEmailActionCLicked = {},
+                onEmailActionClick = {},
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -203,10 +203,10 @@ class InputEmailTest {
             InputEmail(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     inputValue = it ?: TextFieldValue()
                 },
-                onEmailActionCLicked = {},
+                onEmailActionClick = {},
                 state = InputShellState.UNFOCUSED,
             )
         }

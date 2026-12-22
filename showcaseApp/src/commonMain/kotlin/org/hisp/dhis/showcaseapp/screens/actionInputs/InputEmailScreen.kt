@@ -15,23 +15,23 @@ import org.hisp.dhis.mobile.ui.designsystem.component.SupportingTextState
 
 @Composable
 fun InputEmailScreen() {
-    ColumnScreenContainer(ActionInputs.INPUT_EMAIL.label) {
-        ColumnComponentContainer("Basic Email ") {
+    ColumnScreenContainer(title = ActionInputs.INPUT_EMAIL.label) {
+        ColumnComponentContainer(subTitle = "Basic Email ") {
             var inputText1 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) }
 
             InputEmail(
                 title = "Label",
                 supportingText = listOf(SupportingTextData("Example: name@example.com")),
                 inputTextFieldValue = inputText1,
-                onValueChanged = {
+                onValueChange = {
                     inputText1 = it ?: TextFieldValue()
                 },
-                onEmailActionCLicked = {},
+                onEmailActionClick = {},
                 state = InputShellState.UNFOCUSED,
             )
         }
 
-        ColumnComponentContainer("Basic Email with content ") {
+        ColumnComponentContainer(subTitle = "Basic Email with content ") {
             var inputText2 by rememberSaveable(stateSaver = TextFieldValue.Saver) {
                 mutableStateOf(
                     TextFieldValue("fatiman92@gmail.com"),
@@ -42,15 +42,15 @@ fun InputEmailScreen() {
                 title = "Label",
                 supportingText = listOf(SupportingTextData("Example: name@example.com")),
                 inputTextFieldValue = inputText2,
-                onValueChanged = {
+                onValueChange = {
                     inputText2 = it ?: TextFieldValue()
                 },
-                onEmailActionCLicked = {},
+                onEmailActionClick = {},
                 state = InputShellState.UNFOCUSED,
             )
         }
 
-        ColumnComponentContainer("Error Email with content ") {
+        ColumnComponentContainer(subTitle = "Error Email with content ") {
             var inputText3 by rememberSaveable(stateSaver = TextFieldValue.Saver) {
                 mutableStateOf(
                     TextFieldValue("fatiman92@gmail.com"),
@@ -62,14 +62,14 @@ fun InputEmailScreen() {
                 state = InputShellState.ERROR,
                 supportingText = listOf(SupportingTextData("Enter a valid email address", SupportingTextState.ERROR)),
                 inputTextFieldValue = inputText3,
-                onValueChanged = {
+                onValueChange = {
                     inputText3 = it ?: TextFieldValue()
                 },
-                onEmailActionCLicked = {},
+                onEmailActionClick = {},
             )
         }
 
-        ColumnComponentContainer("Error Email required field ") {
+        ColumnComponentContainer(subTitle = "Error Email required field ") {
             var inputText4 by rememberSaveable(stateSaver = TextFieldValue.Saver) {
                 mutableStateOf(
                     TextFieldValue(),
@@ -81,15 +81,15 @@ fun InputEmailScreen() {
                 supportingText = listOf(SupportingTextData("Enter email address", SupportingTextState.ERROR)),
                 inputTextFieldValue = inputText4,
                 isRequiredField = true,
-                onValueChanged = {
+                onValueChange = {
                     inputText4 = it ?: TextFieldValue()
                 },
-                onEmailActionCLicked = {},
+                onEmailActionClick = {},
             )
         }
     }
 
-    ColumnComponentContainer("Disabled Email with content ") {
+    ColumnComponentContainer(subTitle = "Disabled Email with content ") {
         var inputText5 by rememberSaveable(stateSaver = TextFieldValue.Saver) {
             mutableStateOf(
                 TextFieldValue("fatiman92@gmail.com"),
@@ -99,10 +99,10 @@ fun InputEmailScreen() {
             title = "Label",
             state = InputShellState.DISABLED,
             inputTextFieldValue = inputText5,
-            onValueChanged = {
+            onValueChange = {
                 inputText5 = it ?: TextFieldValue()
             },
-            onEmailActionCLicked = {},
+            onEmailActionClick = {},
         )
     }
 }

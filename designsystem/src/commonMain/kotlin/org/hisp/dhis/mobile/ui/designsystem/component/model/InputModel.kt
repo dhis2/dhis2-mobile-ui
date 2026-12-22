@@ -19,10 +19,10 @@ sealed class BasicTextInputModel : InputModel {
     abstract val inputTextFieldValue: TextFieldValue?
     abstract val isRequiredField: Boolean
     abstract val autoCompleteList: List<String>?
-    abstract val autoCompleteItemSelected: ((String?) -> Unit)?
+    abstract val onAutoCompleteItemSelected: ((String?) -> Unit)?
 
-    abstract val onValueChanged: ((TextFieldValue?) -> Unit)?
-    abstract val onFocusChanged: ((Boolean) -> Unit)?
+    abstract val onValueChange: ((TextFieldValue?) -> Unit)?
+    abstract val onFocusChange: ((Boolean) -> Unit)?
     abstract val imeAction: ImeAction
     abstract val onImeActionClick: ((ImeAction) -> Unit)?
 }
@@ -37,10 +37,10 @@ sealed class BasicTextInputModel : InputModel {
  * @param inputTextFieldValue: Input of the component in the format of ddMMyyyy/HHMM/ddMMyyyyHHMM.
  * @param isRequiredField: Mark this input as required.
  * @param autoCompleteList: List of strings to be used for autocomplete dropdown.
- * @param autoCompleteItemSelected: gives access to the autocomplete item selection.
- * @param onValueChanged: gives access to the onValueChanged event.
+ * @param onAutoCompleteItemSelected: gives access to the autocomplete item selection.
+ * @param onValueChange: gives access to the onValueChange event.
  * @param imeAction: controls the imeAction button to be shown.
- * @param onFocusChanged: gives access to the on Focus changed callback.
+ * @param onFocusChange: gives access to the on Focus changed callback.
  * @param contentType: autofill [ContentType] of the field. Defaults to [ContentType.Username], null opts out.
  *
  */
@@ -53,9 +53,9 @@ data class InputUserModel(
     override val inputTextFieldValue: TextFieldValue? = null,
     override val isRequiredField: Boolean = false,
     override val autoCompleteList: List<String>? = null,
-    override val autoCompleteItemSelected: ((String?) -> Unit)? = null,
-    override val onValueChanged: ((TextFieldValue?) -> Unit)? = null,
-    override val onFocusChanged: ((Boolean) -> Unit)? = null,
+    override val onAutoCompleteItemSelected: ((String?) -> Unit)? = null,
+    override val onValueChange: ((TextFieldValue?) -> Unit)? = null,
+    override val onFocusChange: ((Boolean) -> Unit)? = null,
     override val imeAction: ImeAction = ImeAction.Next,
     override val onImeActionClick: ((ImeAction) -> Unit)? = null,
     val contentType: ContentType? = ContentType.Username,
@@ -80,10 +80,10 @@ data class InputUserModel(
  * @param inputTextFieldValue: Input of the component in the format of ddMMyyyy/HHMM/ddMMyyyyHHMM.
  * @param isRequiredField: Mark this input as required.
  * @param autoCompleteList: List of strings to be used for autocomplete dropdown.
- * @param autoCompleteItemSelected: gives access to the autocomplete item selection.
- * @param onValueChanged: gives access to the onValueChanged event.
+ * @param onAutoCompleteItemSelected: gives access to the autocomplete item selection.
+ * @param onValueChange: gives access to the onValueChange event.
  * @param imeAction: controls the imeAction button to be shown.
- * @param onFocusChanged: gives access to the on Focus changed callback.
+ * @param onFocusChange: gives access to the on Focus changed callback.
  * @param contentType: autofill [ContentType] of the field. Defaults to [ContentType.Password]. Passing null
  * removes the explicit hint, but Compose still infers [ContentType.Password] from the password keyboard type.
  *
@@ -97,16 +97,15 @@ data class InputPasswordModel(
     override val inputTextFieldValue: TextFieldValue? = null,
     override val isRequiredField: Boolean = false,
     override val autoCompleteList: List<String>? = null,
-    override val autoCompleteItemSelected: ((String?) -> Unit)? = null,
-    override val onValueChanged: ((TextFieldValue?) -> Unit)? = null,
-    override val onFocusChanged: ((Boolean) -> Unit)? = null,
+    override val onAutoCompleteItemSelected: ((String?) -> Unit)? = null,
+    override val onValueChange: ((TextFieldValue?) -> Unit)? = null,
+    override val onFocusChange: ((Boolean) -> Unit)? = null,
     override val imeAction: ImeAction = ImeAction.Next,
     override val onImeActionClick: ((ImeAction) -> Unit)? = null,
     val contentType: ContentType? = ContentType.Password,
 ) : BasicTextInputModel() {
     companion object {
         const val MAIN = "INPUT_PASSWORD"
-        const val INPUT_TYPE = "PASSWORD"
         const val RESET_BUTTON = "INPUT_PASSWORD_RESET_BUTTON"
         const val LEGEND = "INPUT_PASSWORD_LEGEND"
         const val SUPPORTING_TEXT = "INPUT_PASSWORD_SUPPORTING_TEXT"

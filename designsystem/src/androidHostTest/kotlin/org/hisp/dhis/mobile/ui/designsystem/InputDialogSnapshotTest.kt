@@ -82,10 +82,10 @@ class InputDialogSnapshotTest {
                             modifier = Modifier,
                             title = "Label",
                             inputTextFieldValue = TextFieldValue(text = "Label"),
-                            onValueChanged = {
+                            onValueChange = {
                             },
                             state = InputShellState.FOCUSED,
-                            onFocusChanged = {
+                            onFocusChange = {
                             },
                         )
                     },

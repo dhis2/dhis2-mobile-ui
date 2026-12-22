@@ -61,11 +61,11 @@ fun InputBarCode(
         inputTextFieldValue = inputTextFieldValue,
         isRequiredField = isRequiredField,
         onImeActionClick = onImeActionClick,
-        onValueChanged = onValueChanged,
+        onValueChange = onValueChanged,
         keyboardOptions = KeyboardOptions(imeAction = imeAction),
         modifier = modifier,
         testTag = "BAR_CODE",
-        onFocusChanged = onFocusChanged,
+        onFocusChange = onFocusChanged,
         actionButton = {
             SquareIconButton(
                 modifier = Modifier.testTag("INPUT_BAR_CODE_BUTTON"),
@@ -80,7 +80,7 @@ fun InputBarCode(
             )
         },
         autoCompleteList = autoCompleteList,
-        autoCompleteItemSelected = autoCompleteItemSelected,
+        onAutoCompleteItemSelected = autoCompleteItemSelected,
         inputStyle = inputStyle,
         showDeleteButton = showDeleteButton,
     )

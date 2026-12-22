@@ -64,9 +64,6 @@ sealed class InputStyle(
             unfocusedIndicatorColor = null,
             disabledIndicatorColor = null,
         ) {
-        @Deprecated("Use InputStyle.DarkInputStyle", ReplaceWith("InputStyle.DarkInputStyle"))
-        operator fun invoke(): DarkInputStyle = this
-
         override fun supportingTextBackgroundColor(supportingText: List<SupportingTextData>?): Color = Color.Transparent
 
         @Composable
@@ -86,9 +83,6 @@ sealed class InputStyle(
             unfocusedIndicatorColor = null,
             disabledIndicatorColor = null,
         ) {
-        @Deprecated("Use InputStyle.BrightInputStyle", ReplaceWith("InputStyle.BrightInputStyle"))
-        operator fun invoke(): BrightInputStyle = this
-
         override fun supportingTextBackgroundColor(supportingText: List<SupportingTextData>?): Color = Color.Transparent
 
         @Composable

@@ -54,7 +54,7 @@ fun InputPassword(
         title = uiModel.title,
         state = uiModel.state,
         isRequiredField = uiModel.isRequiredField,
-        onFocusChanged = uiModel.onFocusChanged,
+        onFocusChange = uiModel.onFocusChange,
         inputField = {
             BasicTextField(
                 modifier =
@@ -64,8 +64,8 @@ fun InputPassword(
                         .autofillContentType(uiModel.contentType),
                 inputTextValue = uiModel.inputTextFieldValue,
                 isSingleLine = true,
-                onInputChanged = { newText ->
-                    uiModel.onValueChanged?.invoke(newText)
+                onValueChange = { newText ->
+                    uiModel.onValueChange?.invoke(newText)
                 },
                 enabled = uiModel.state != InputShellState.DISABLED,
                 state = uiModel.state,
@@ -85,7 +85,7 @@ fun InputPassword(
                         )
                     },
                     onClick = {
-                        uiModel.onValueChanged?.invoke(TextFieldValue())
+                        uiModel.onValueChange?.invoke(TextFieldValue())
                         focusRequester.requestFocus()
                     },
                 )

@@ -17,7 +17,7 @@ import org.hisp.dhis.showcaseapp.screens.previews.LOREM_MEDIUM
 @Composable
 fun InputLongTextScreen() {
     ColumnScreenContainer(title = BasicTextInputs.INPUT_LONG_TEXT.label) {
-        ColumnComponentContainer(" Basic Input Long Text") {
+        ColumnComponentContainer(subTitle = " Basic Input Long Text") {
             var inputValue1 by rememberSaveable(stateSaver = TextFieldValue.Saver) {
                 mutableStateOf(
                     TextFieldValue(LOREM_MEDIUM),
@@ -26,7 +26,7 @@ fun InputLongTextScreen() {
             InputLongText(
                 title = "Label",
                 inputTextFieldValue = inputValue1,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue1 = it
                     }
@@ -35,7 +35,7 @@ fun InputLongTextScreen() {
             )
         }
 
-        ColumnComponentContainer(" Basic Input Long Text with error message") {
+        ColumnComponentContainer(subTitle = " Basic Input Long Text with error message") {
             var inputValueError by rememberSaveable(stateSaver = TextFieldValue.Saver) {
                 mutableStateOf(
                     TextFieldValue(LOREM_MEDIUM),
@@ -44,7 +44,7 @@ fun InputLongTextScreen() {
             InputLongText(
                 title = "Label",
                 inputTextFieldValue = inputValueError,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValueError = it
                     }
@@ -60,7 +60,7 @@ fun InputLongTextScreen() {
             )
         }
 
-        ColumnComponentContainer("Disabled Input Long Text ") {
+        ColumnComponentContainer(subTitle = "Disabled Input Long Text ") {
             var inputValue6 by rememberSaveable(stateSaver = TextFieldValue.Saver) {
                 mutableStateOf(
                     TextFieldValue(""),
@@ -70,7 +70,7 @@ fun InputLongTextScreen() {
                 title = "Label",
                 inputTextFieldValue = inputValue6,
                 state = InputShellState.DISABLED,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue6 = it
                     }
@@ -78,13 +78,13 @@ fun InputLongTextScreen() {
             )
         }
 
-        ColumnComponentContainer("Disabled Input text with content ") {
+        ColumnComponentContainer(subTitle = "Disabled Input text with content ") {
             var inputValue7 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("Content")) }
             InputLongText(
                 title = "Label",
                 inputTextFieldValue = inputValue7,
                 state = InputShellState.DISABLED,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue7 = it
                     }

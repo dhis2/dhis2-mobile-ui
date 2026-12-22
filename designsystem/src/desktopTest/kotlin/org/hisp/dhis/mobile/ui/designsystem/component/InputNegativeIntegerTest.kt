@@ -41,7 +41,7 @@ class InputNegativeIntegerTest {
             InputNegativeInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
@@ -73,7 +73,7 @@ class InputNegativeIntegerTest {
             InputNegativeInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
@@ -95,7 +95,7 @@ class InputNegativeIntegerTest {
             InputNegativeInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
@@ -145,7 +145,7 @@ class InputNegativeIntegerTest {
             InputNegativeInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
@@ -165,7 +165,7 @@ class InputNegativeIntegerTest {
             InputNegativeInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }

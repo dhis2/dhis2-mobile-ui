@@ -70,11 +70,11 @@ fun InputQRCode(
         inputTextFieldValue = inputTextFieldValue,
         isRequiredField = isRequiredField,
         onImeActionClick = onImeActionClick,
-        onValueChanged = onValueChanged,
+        onValueChange = onValueChanged,
         keyboardOptions = KeyboardOptions(imeAction = imeAction),
         modifier = modifier,
         testTag = "QR_CODE",
-        onFocusChanged = onFocusChanged,
+        onFocusChange = onFocusChanged,
         actionButton = {
             SquareIconButton(
                 modifier = Modifier.testTag("INPUT_QR_CODE_BUTTON"),
@@ -89,7 +89,7 @@ fun InputQRCode(
             )
         },
         autoCompleteList = autoCompleteList,
-        autoCompleteItemSelected = autoCompleteItemSelected,
+        onAutoCompleteItemSelected = autoCompleteItemSelected,
         showDeleteButton = showDeleteButton,
     )
 }

@@ -155,19 +155,19 @@ private fun TestingFields() {
     InputText(
         title = "Label",
         inputTextFieldValue = inputValue1,
-        onValueChanged = { inputValue1 = it ?: TextFieldValue() },
+        onValueChange = { inputValue1 = it ?: TextFieldValue() },
         state = InputShellState.UNFOCUSED,
     )
     InputText(
         title = "Label",
         inputTextFieldValue = inputValue2,
-        onValueChanged = { inputValue2 = it ?: TextFieldValue() },
+        onValueChange = { inputValue2 = it ?: TextFieldValue() },
         state = InputShellState.UNFOCUSED,
     )
     InputText(
         title = "Label",
         inputTextFieldValue = inputValue3,
-        onValueChanged = { inputValue3 = it ?: TextFieldValue() },
+        onValueChange = { inputValue3 = it ?: TextFieldValue() },
         state = InputShellState.UNFOCUSED,
     )
 }

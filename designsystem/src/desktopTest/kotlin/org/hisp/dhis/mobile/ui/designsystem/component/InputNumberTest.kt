@@ -46,7 +46,7 @@ class InputNumberTest {
                 title = "Label",
                 modifier = Modifier.testTag("INPUT_NUMBER"),
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
@@ -80,7 +80,7 @@ class InputNumberTest {
                 title = "Label",
                 modifier = Modifier.testTag("INPUT_NUMBER"),
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
@@ -103,7 +103,7 @@ class InputNumberTest {
                 title = "Label",
                 modifier = Modifier.testTag("INPUT_NUMBER"),
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
@@ -157,7 +157,7 @@ class InputNumberTest {
                 title = "Label",
                 modifier = Modifier.testTag("INPUT_NUMBER"),
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }

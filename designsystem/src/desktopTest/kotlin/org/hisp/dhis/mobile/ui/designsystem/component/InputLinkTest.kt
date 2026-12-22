@@ -30,7 +30,7 @@ class InputLinkTest {
         rule.setContent {
             InputLink(
                 title = "Label",
-                onLinkActionCLicked = {},
+                onLinkActionClick = {},
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -46,12 +46,12 @@ class InputLinkTest {
             InputLink(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
                 },
-                onLinkActionCLicked = {},
+                onLinkActionClick = {},
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -66,7 +66,7 @@ class InputLinkTest {
             InputLink(
                 title = "Label",
                 state = InputShellState.DISABLED,
-                onLinkActionCLicked = {},
+                onLinkActionClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_LINK").assertExists()
@@ -80,12 +80,12 @@ class InputLinkTest {
             InputLink(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
                 },
-                onLinkActionCLicked = {},
+                onLinkActionClick = {},
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -103,12 +103,12 @@ class InputLinkTest {
             InputLink(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
                 },
-                onLinkActionCLicked = {},
+                onLinkActionClick = {},
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -127,12 +127,12 @@ class InputLinkTest {
                 title = "Label",
                 state = InputShellState.DISABLED,
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
                 },
-                onLinkActionCLicked = {},
+                onLinkActionClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_LINK").assertExists()
@@ -146,7 +146,7 @@ class InputLinkTest {
                 title = "Label",
                 inputTextFieldValue = TextFieldValue("Input"),
                 legendData = LegendData(SurfaceColor.CustomGreen, "Legend"),
-                onLinkActionCLicked = {},
+                onLinkActionClick = {},
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -162,7 +162,7 @@ class InputLinkTest {
                 title = "Label",
                 inputTextFieldValue = TextFieldValue("Input"),
                 supportingText = listOf(SupportingTextData("Supporting text", SupportingTextState.DEFAULT)),
-                onLinkActionCLicked = {},
+                onLinkActionClick = {},
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -178,12 +178,12 @@ class InputLinkTest {
             InputLink(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
                 },
-                onLinkActionCLicked = {},
+                onLinkActionClick = {},
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -213,12 +213,12 @@ class InputLinkTest {
             InputLink(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
                 },
-                onLinkActionCLicked = {},
+                onLinkActionClick = {},
                 state = InputShellState.UNFOCUSED,
             )
         }

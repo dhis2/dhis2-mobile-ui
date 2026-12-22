@@ -59,10 +59,10 @@ import org.jetbrains.compose.resources.stringResource
  * @param inputTextFieldValue: manages the value of the text in the input field.
  * @param isRequiredField: controls whether the field is mandatory or not.
  * @param onImeActionClick: gives access to the imeAction event.
- * @param onValueChanged: gives access to the onValueChanged event.
- * @param onFocusChanged: gives access to the onFocusChanged event.
+ * @param onValueChange: gives access to the onValueChange event.
+ * @param onFocusChange: gives access to the onFocusChange event.
  * @param autoCompleteList: a list of strings to be used for autocomplete functionality.
- * @param autoCompleteItemSelected: gives access to the autocomplete item selection.
+ * @param onAutoCompleteItemSelected: gives access to the autocomplete item selection.
  * @param keyboardOptions: the input field keyboard options.
  * @param helper: manages the helper text to show.
  * @param helperStyle: manages the helper style to be used.
@@ -80,25 +80,25 @@ import org.jetbrains.compose.resources.stringResource
 internal fun BasicTextInput(
     title: String,
     state: InputShellState,
+    keyboardOptions: KeyboardOptions,
+    inputStyle: InputStyle,
+    showDeleteButton: Boolean,
+    modifier: Modifier = Modifier,
     supportingText: List<SupportingTextData>? = null,
     legendData: LegendData? = null,
     inputTextFieldValue: TextFieldValue? = null,
     isRequiredField: Boolean = false,
     onImeActionClick: ((ImeAction) -> Unit)? = null,
-    onValueChanged: ((TextFieldValue) -> Unit)? = null,
-    onFocusChanged: ((Boolean) -> Unit)? = null,
+    onValueChange: ((TextFieldValue) -> Unit)? = null,
+    onFocusChange: ((Boolean) -> Unit)? = null,
     autoCompleteList: List<String>? = null,
-    autoCompleteItemSelected: ((String?) -> Unit)? = null,
-    keyboardOptions: KeyboardOptions,
+    onAutoCompleteItemSelected: ((String?) -> Unit)? = null,
     allowedCharacters: Regex? = null,
     helper: String? = null,
     helperStyle: HelperStyle = HelperStyle.NONE,
     testTag: String = "",
     isSingleLine: Boolean = true,
     actionButton: @Composable (() -> Unit)? = null,
-    modifier: Modifier = Modifier,
-    inputStyle: InputStyle,
-    showDeleteButton: Boolean,
     contentType: ContentType? = null,
 ) {
     var inputValue by remember(inputTextFieldValue) { mutableStateOf(inputTextFieldValue) }
@@ -121,7 +121,7 @@ internal fun BasicTextInput(
     val scope = rememberCoroutineScope()
 
     var deleteButton:
-        @Composable()
+        @Composable
         (() -> Unit)? = null
     if (deleteButtonIsVisible && showDeleteButton) {
         deleteButton = {
@@ -138,7 +138,7 @@ internal fun BasicTextInput(
                 },
                 onClick = {
                     focusRequester.requestFocus()
-                    onValueChanged?.invoke(TextFieldValue(""))
+                    onValueChange?.invoke(TextFieldValue(""))
                     inputValue = TextFieldValue("")
                     deleteButtonIsVisible = false
                 },
@@ -194,7 +194,7 @@ internal fun BasicTextInput(
                     helper = helper,
                     isSingleLine = isSingleLine,
                     helperStyle = helperStyle,
-                    onInputChanged = { newValue ->
+                    onValueChange = { newValue ->
                         if (allowedCharacters != null) {
                             if (allowedCharacters == RegExValidations.SINGLE_LETTER.regex) {
                                 if (newValue.text
@@ -202,7 +202,7 @@ internal fun BasicTextInput(
                                         .matches(allowedCharacters) ||
                                     newValue.text.isEmpty()
                                 ) {
-                                    onValueChanged?.invoke(
+                                    onValueChange?.invoke(
                                         TextFieldValue(
                                             newValue.text.uppercase(),
                                             newValue.selection,
@@ -220,13 +220,13 @@ internal fun BasicTextInput(
                                 }
                             } else {
                                 if (newValue.text.matches(allowedCharacters) || newValue.text.isEmpty()) {
-                                    onValueChanged?.invoke(newValue)
+                                    onValueChange?.invoke(newValue)
                                     inputValue = newValue
                                     deleteButtonIsVisible = newValue.text.isNotEmpty()
                                 }
                             }
                         } else {
-                            onValueChanged?.invoke(newValue)
+                            onValueChange?.invoke(newValue)
                             inputValue = newValue
                             deleteButtonIsVisible = newValue.text.isNotEmpty()
                         }
@@ -256,7 +256,7 @@ internal fun BasicTextInput(
                                 .background(DHIS2Theme.colorScheme.surfaceBright),
                         expanded = expanded,
                         onDismissRequest = { expanded = false },
-                        offset = DpOffset(x = -16.dp, y = Spacing.Spacing12),
+                        offset = DpOffset(x = (-16).dp, y = Spacing.Spacing12),
                         properties =
                             PopupProperties(
                                 focusable = false,
@@ -271,8 +271,8 @@ internal fun BasicTextInput(
                                     text = { Text(it) },
                                     modifier = Modifier,
                                     onClick = {
-                                        autoCompleteItemSelected?.invoke(it)
-                                        onValueChanged?.invoke(
+                                        onAutoCompleteItemSelected?.invoke(it)
+                                        onValueChange?.invoke(
                                             TextFieldValue(
                                                 it,
                                                 TextRange(it.length),
@@ -287,7 +287,7 @@ internal fun BasicTextInput(
                     }
                 }
             },
-            onFocusChanged = onFocusChanged,
+            onFocusChange = onFocusChange,
             inputStyle = inputStyle,
         )
     }

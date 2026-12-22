@@ -46,7 +46,7 @@ class InputLongTextTest {
                 title = "Label",
                 modifier = Modifier.testTag("INPUT_LONG_TEXT"),
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
@@ -80,7 +80,7 @@ class InputLongTextTest {
                 title = "Label",
                 modifier = Modifier.testTag("INPUT_LONG_TEXT"),
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
@@ -103,7 +103,7 @@ class InputLongTextTest {
                 title = "Label",
                 modifier = Modifier.testTag("INPUT_LONG_TEXT"),
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }

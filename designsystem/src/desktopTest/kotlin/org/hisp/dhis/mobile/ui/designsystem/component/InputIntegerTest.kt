@@ -42,7 +42,7 @@ class InputIntegerTest {
             InputInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     inputValue = it ?: TextFieldValue()
                 },
                 state = InputShellState.UNFOCUSED,
@@ -72,7 +72,7 @@ class InputIntegerTest {
             InputInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     inputValue = it ?: TextFieldValue()
                 },
                 state = InputShellState.UNFOCUSED,
@@ -92,7 +92,7 @@ class InputIntegerTest {
             InputInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     inputValue = it ?: TextFieldValue()
                 },
                 state = InputShellState.UNFOCUSED,
@@ -141,7 +141,7 @@ class InputIntegerTest {
             InputInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     inputValue = it ?: TextFieldValue()
                 },
                 state = InputShellState.UNFOCUSED,
@@ -162,7 +162,7 @@ class InputIntegerTest {
             InputInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     inputValue = it ?: TextFieldValue()
                 },
                 state = InputShellState.UNFOCUSED,
@@ -181,7 +181,7 @@ class InputIntegerTest {
             InputInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     inputValue = it ?: TextFieldValue()
                 },
                 state = InputShellState.UNFOCUSED,

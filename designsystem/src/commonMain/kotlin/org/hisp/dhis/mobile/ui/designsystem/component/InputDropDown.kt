@@ -346,7 +346,7 @@ fun DropdownInputField(
             title = title,
             state = state,
             isRequiredField = isRequiredField,
-            onFocusChanged = onFocusChanged,
+            onFocusChange = onFocusChanged,
             supportingText = supportingTextData,
             supportingTextTestTag = "INPUT_DROPDOWN_SUPPORTING_TEXT",
             legend = {

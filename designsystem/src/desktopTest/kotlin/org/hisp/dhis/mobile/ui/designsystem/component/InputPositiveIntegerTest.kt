@@ -42,7 +42,7 @@ class InputPositiveIntegerTest {
             InputPositiveInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
@@ -74,7 +74,7 @@ class InputPositiveIntegerTest {
             InputPositiveInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
@@ -96,7 +96,7 @@ class InputPositiveIntegerTest {
             InputPositiveInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
@@ -147,7 +147,7 @@ class InputPositiveIntegerTest {
             InputPositiveInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
@@ -167,7 +167,7 @@ class InputPositiveIntegerTest {
             InputPositiveInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
@@ -187,7 +187,7 @@ class InputPositiveIntegerTest {
             InputPositiveInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }

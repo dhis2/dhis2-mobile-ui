@@ -43,7 +43,7 @@ fun LoginScreen() {
                 "Username",
                 inputTextFieldValue = userName,
                 state = InputShellState.UNFOCUSED,
-                onValueChanged = { userName = it ?: TextFieldValue() },
+                onValueChange = { userName = it ?: TextFieldValue() },
             ),
         )
         InputPassword(
@@ -51,7 +51,7 @@ fun LoginScreen() {
                 "Password",
                 inputTextFieldValue = password,
                 state = InputShellState.UNFOCUSED,
-                onValueChanged = { password = it ?: TextFieldValue() },
+                onValueChange = { password = it ?: TextFieldValue() },
             ),
         )
 

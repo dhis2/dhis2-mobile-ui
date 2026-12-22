@@ -19,9 +19,6 @@ data object ParameterInputStyle :
         unfocusedIndicatorColor = Outline.Light,
         disabledIndicatorColor = Outline.Light,
     ) {
-    @Deprecated("Use ParameterInputStyle", ReplaceWith("ParameterInputStyle"))
-    operator fun invoke(): ParameterInputStyle = this
-
     @Composable
     override fun themedUnfocusedIndicatorColor(): Color? =
         unfocusedIndicatorColor?.themedIfDefault(Outline.Light, DHIS2Theme.colorScheme.outlineVariant)

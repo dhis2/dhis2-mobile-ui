@@ -141,7 +141,7 @@ fun InputDateTime(
                 state.inputState,
             ),
         isRequiredField = uiData.isRequired,
-        onFocusChanged = onFocusChanged,
+        onFocusChange = onFocusChanged,
         inputField = {
             if (uiData.allowsManualInput) {
                 BasicTextField(
@@ -151,7 +151,7 @@ fun InputDateTime(
                             .fillMaxWidth(),
                     inputTextValue = uiValue,
                     isSingleLine = true,
-                    onInputChanged = { newText ->
+                    onValueChange = { newText ->
                         if (newText.text.length > uiData.visualTransformation.maskLength) {
                             return@BasicTextField
                         }

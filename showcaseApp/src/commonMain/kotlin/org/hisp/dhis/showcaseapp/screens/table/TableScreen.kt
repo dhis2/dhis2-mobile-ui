@@ -99,7 +99,7 @@ fun TableScreen() {
                             modifier = Modifier,
                             title = "Label",
                             inputTextFieldValue = textFieldValue,
-                            onValueChanged = { fieldValue ->
+                            onValueChange = { fieldValue ->
                                 textFieldValue = fieldValue ?: TextFieldValue()
                                 scope.launch {
                                     data =
@@ -166,7 +166,7 @@ fun TableScreen() {
                                 }
                             },
                             state = InputShellState.FOCUSED,
-                            onFocusChanged = {
+                            onFocusChange = {
                             },
                         )
                     },

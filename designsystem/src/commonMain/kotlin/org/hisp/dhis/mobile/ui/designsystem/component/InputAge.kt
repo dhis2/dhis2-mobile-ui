@@ -213,7 +213,7 @@ fun InputAge(
                         helper = if (helperText != null) provideStringResource(helperText).lowercase() else null,
                         isSingleLine = true,
                         helperStyle = helperStyle,
-                        onInputChanged = { newText ->
+                        onValueChange = { newText ->
                             if ((inputType is Age && newText.text.length > maxAgeCharLimit) ||
                                 (inputType is DateOfBirth && newText.text.length > DATE_MASK.length)
                             ) {

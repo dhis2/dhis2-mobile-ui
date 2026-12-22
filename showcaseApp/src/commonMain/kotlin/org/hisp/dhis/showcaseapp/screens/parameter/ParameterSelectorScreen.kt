@@ -126,7 +126,7 @@ fun ParameterSelectorScreen() {
                         state = InputShellState.UNFOCUSED,
                         inputTextFieldValue = inputTextValue,
                         inputStyle = ParameterInputStyle,
-                        onValueChanged = {
+                        onValueChange = {
                             inputTextValue = it ?: TextFieldValue()
                         },
                     )
@@ -331,7 +331,7 @@ fun ParameterSelectorScreen() {
                         state = InputShellState.UNFOCUSED,
                         inputTextFieldValue = TextFieldValue("android@dhis2.org"),
                         inputStyle = ParameterInputStyle,
-                        onEmailActionCLicked = {},
+                        onEmailActionClick = {},
                     )
                 },
                 onExpand = {},
@@ -345,7 +345,7 @@ fun ParameterSelectorScreen() {
                         state = InputShellState.UNFOCUSED,
                         inputTextFieldValue = TextFieldValue("http://dhis2.org"),
                         inputStyle = ParameterInputStyle,
-                        onLinkActionCLicked = {},
+                        onLinkActionClick = {},
                     )
                 },
                 onExpand = {},
@@ -440,7 +440,7 @@ fun ParameterSelectorScreen() {
                         state = InputShellState.UNFOCUSED,
                         inputTextFieldValue = TextFieldValue("999 666 888"),
                         inputStyle = ParameterInputStyle,
-                        onCallActionClicked = {},
+                        onCallActionClick = {},
                     )
                 },
                 onExpand = {},
@@ -482,7 +482,7 @@ fun ParameterSelectorScreen() {
                         state = InputShellState.UNFOCUSED,
                         inputTextFieldValue = inputTextValueWithSupportingText,
                         inputStyle = ParameterInputStyle,
-                        onValueChanged = {
+                        onValueChange = {
                             inputTextValueWithSupportingText = it ?: TextFieldValue()
                         },
                         supportingText =
@@ -508,7 +508,7 @@ fun ParameterSelectorScreen() {
                         state = InputShellState.ERROR,
                         inputTextFieldValue = inputTextValue,
                         inputStyle = ParameterInputStyle,
-                        onValueChanged = {
+                        onValueChange = {
                             inputTextValue = it ?: TextFieldValue()
                         },
                         supportingText =

@@ -16,12 +16,12 @@ import org.hisp.dhis.mobile.ui.designsystem.component.SupportingTextState
 @Composable
 fun InputNegativeIntegerScreen() {
     ColumnScreenContainer(title = BasicTextInputs.INPUT_NEGATIVE_INTEGER.label) {
-        ColumnComponentContainer("Basic Input Negative Integer") {
+        ColumnComponentContainer(subTitle = "Basic Input Negative Integer") {
             var inputValue1 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("-12")) }
             InputNegativeInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue1,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue1 = it
                     }
@@ -30,12 +30,12 @@ fun InputNegativeIntegerScreen() {
             )
         }
 
-        ColumnComponentContainer("Basic Input Integer with error") {
+        ColumnComponentContainer(subTitle = "Basic Input Integer with error") {
             var inputValueError by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
             InputNegativeInteger(
                 title = "Label",
                 inputTextFieldValue = inputValueError,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValueError = it
                     }
@@ -45,13 +45,13 @@ fun InputNegativeIntegerScreen() {
             )
         }
 
-        ColumnComponentContainer("Disabled Input Negative Integer ") {
+        ColumnComponentContainer(subTitle = "Disabled Input Negative Integer ") {
             var inputValue6 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
             InputNegativeInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue6,
                 state = InputShellState.DISABLED,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue6 = it
                     }
@@ -59,13 +59,13 @@ fun InputNegativeIntegerScreen() {
             )
         }
 
-        ColumnComponentContainer("Disabled Input Negative Integer with content ") {
+        ColumnComponentContainer(subTitle = "Disabled Input Negative Integer with content ") {
             var inputValue7 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("1234")) }
             InputNegativeInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue7,
                 state = InputShellState.DISABLED,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue7 = it
                     }
