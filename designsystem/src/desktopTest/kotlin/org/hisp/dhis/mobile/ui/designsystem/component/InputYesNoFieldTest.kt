@@ -30,7 +30,7 @@ class InputYesNoFieldTest {
                 title = "Label",
                 modifier = Modifier.testTag("INPUT_YES_NO_FIELD"),
                 itemSelected = selectedItem,
-                onItemChange = {
+                onItemSelected = {
                     selectedItem = it
                 },
                 state = InputShellState.UNFOCUSED,
@@ -51,7 +51,7 @@ class InputYesNoFieldTest {
                 title = "Label",
                 modifier = Modifier.testTag("INPUT_YES_NO_FIELD"),
                 itemSelected = selectedItem,
-                onItemChange = {
+                onItemSelected = {
                     selectedItem = it
                 },
                 state = InputShellState.UNFOCUSED,
@@ -73,7 +73,7 @@ class InputYesNoFieldTest {
                 modifier = Modifier.testTag("INPUT_YES_NO_FIELD"),
                 state = InputShellState.DISABLED,
                 itemSelected = selectedItem,
-                onItemChange = {
+                onItemSelected = {
                     selectedItem = it
                 },
             )
@@ -93,7 +93,7 @@ class InputYesNoFieldTest {
                 title = "Label",
                 modifier = Modifier.testTag("INPUT_YES_NO_FIELD"),
                 itemSelected = selectedItem,
-                onItemChange = {
+                onItemSelected = {
                     selectedItem = it
                 },
                 state = InputShellState.UNFOCUSED,
@@ -109,7 +109,7 @@ class InputYesNoFieldTest {
             InputYesNoField(
                 title = "Label",
                 modifier = Modifier.testTag("INPUT_YES_NO_FIELD"),
-                onItemChange = {
+                onItemSelected = {
                 },
                 state = InputShellState.UNFOCUSED,
             )
@@ -129,7 +129,7 @@ class InputYesNoFieldTest {
                 state = InputShellState.DISABLED,
                 itemSelected = selectedItem,
                 modifier = Modifier.testTag("INPUT_YES_NO_FIELD"),
-                onItemChange = {
+                onItemSelected = {
                     selectedItem = it
                 },
             )
@@ -148,7 +148,7 @@ class InputYesNoFieldTest {
                 title = "Label",
                 modifier = Modifier.testTag("INPUT_YES_NO_FIELD"),
                 itemSelected = selectedItem,
-                onItemChange = {
+                onItemSelected = {
                     selectedItem = it
                 },
                 state = InputShellState.UNFOCUSED,
@@ -167,7 +167,7 @@ class InputYesNoFieldTest {
             InputYesNoField(
                 title = "Label",
                 legendData = LegendData(SurfaceColor.CustomGreen, "Legend"),
-                onItemChange = {},
+                onItemSelected = {},
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -183,7 +183,7 @@ class InputYesNoFieldTest {
             InputYesNoField(
                 title = "Label",
                 supportingText = listOf(SupportingTextData("Supporting text", SupportingTextState.DEFAULT)),
-                onItemChange = {},
+                onItemSelected = {},
                 state = InputShellState.UNFOCUSED,
             )
         }

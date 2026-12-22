@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Done
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
@@ -32,22 +31,21 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.customRippleConfiguration
  * @param label: the text to be shown.
  * @param selected: whether the chip is selected or not.
  * @param modifier: optional [Modifier].
- * @param onSelected: Will be called when the user taps the chip.
+ * @param onSelectedChange: Will be called when the user taps the chip.
  * @param badge: the text to be displayed within the badge.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FilterChip(
-    modifier: Modifier = Modifier,
     label: String,
+    modifier: Modifier = Modifier,
     selected: Boolean = false,
-    onSelected: ((Boolean) -> Unit)? = null,
+    onSelectedChange: ((Boolean) -> Unit)? = null,
     badge: String? = null,
 ) {
     Box(modifier = modifier) {
         CompositionLocalProvider(LocalRippleConfiguration provides customRippleConfiguration()) {
             FilterChip(
-                onClick = { onSelected?.invoke(!selected) },
+                onClick = { onSelectedChange?.invoke(!selected) },
                 label = { Text(label, color = DHIS2Theme.colorScheme.onSurfaceVariant) },
                 selected = selected,
                 colors =

@@ -274,7 +274,7 @@ fun Main(
                 },
                 useDropDown = false,
                 onItemSelected = { _, item -> onSectionChanged(getCurrentScreen(item.label)) },
-                onResetButtonClicked = { onSectionChanged(Groups.NO_GROUP_SELECTED) },
+                onClear = { onSectionChanged(Groups.NO_GROUP_SELECTED) },
                 state = InputShellState.UNFOCUSED,
                 expanded = currentScreen == Groups.NO_GROUP_SELECTED,
                 selectedItem = DropdownItem(currentScreen.label),

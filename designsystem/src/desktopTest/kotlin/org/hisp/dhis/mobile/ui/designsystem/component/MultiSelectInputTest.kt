@@ -20,7 +20,7 @@ class MultiSelectInputTest {
                 onItemsSelected = { _ ->
                     // no-op
                 },
-                onClearItemSelection = {
+                onClear = {
                     // no-op
                 },
                 isRequired = false,
@@ -58,7 +58,7 @@ class MultiSelectInputTest {
                 onItemsSelected = { _ ->
                     // no-op
                 },
-                onClearItemSelection = {
+                onClear = {
                     // no-op
                 },
                 isRequired = false,
@@ -97,7 +97,7 @@ class MultiSelectInputTest {
                 onItemsSelected = { _ ->
                     // no-op
                 },
-                onClearItemSelection = {
+                onClear = {
                     // no-op
                 },
                 isRequired = false,
@@ -135,7 +135,7 @@ class MultiSelectInputTest {
                 onItemsSelected = { _ ->
                     // no-op
                 },
-                onClearItemSelection = {
+                onClear = {
                     // no-op
                 },
                 isRequired = false,
@@ -203,7 +203,7 @@ class MultiSelectInputTest {
                 onItemsSelected = { _ ->
                     // no-op
                 },
-                onClearItemSelection = {
+                onClear = {
                     // no-op
                 },
                 isRequired = false,
@@ -271,7 +271,7 @@ class MultiSelectInputTest {
                 onItemsSelected = { _ ->
                     // no-op
                 },
-                onClearItemSelection = {
+                onClear = {
                     // no-op
                 },
                 isRequired = false,
@@ -345,7 +345,7 @@ class MultiSelectInputTest {
                 onItemsSelected = { _ ->
                     // no-op
                 },
-                onClearItemSelection = {
+                onClear = {
                     // no-op
                 },
                 isRequired = false,
@@ -415,7 +415,7 @@ class MultiSelectInputTest {
                 onItemsSelected = { _ ->
                     // no-op
                 },
-                onClearItemSelection = {
+                onClear = {
                     // no-op
                 },
                 isRequired = false,

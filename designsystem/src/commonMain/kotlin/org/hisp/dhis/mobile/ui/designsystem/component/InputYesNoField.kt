@@ -20,27 +20,27 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * DHIS2 Input Yes/No Field. Wraps DHIS · [RadioButton].
  * @param title: controls the text to be shown for the title.
- * @param modifier: allows a modifier to be passed externally.
  * @param state: Manages the InputShell state.
+ * @param onItemSelected: is a callback to notify which item has changed into the block.
+ * @param modifier: allows a modifier to be passed externally.
  * @param inputStyle: manages the InputShell style.
  * @param supportingText: is a list of SupportingTextData that
  * manages all the messages to be shown.
  * @param legendData: manages the legendComponent.
  * @param isRequired: controls whether the field is mandatory or not.
  * @param itemSelected: controls which item is selected.
- * @param onItemChange: is a callback to notify which item has changed into the block.
  */
 @Composable
 fun InputYesNoField(
     title: String,
-    modifier: Modifier = Modifier,
     state: InputShellState,
+    onItemSelected: (InputYesNoFieldValues?) -> Unit,
+    modifier: Modifier = Modifier,
     inputStyle: InputStyle = InputStyle.DarkInputStyle,
     supportingText: List<SupportingTextData>? = null,
     legendData: LegendData? = null,
     isRequired: Boolean = false,
     itemSelected: InputYesNoFieldValues? = null,
-    onItemChange: (InputYesNoFieldValues?) -> Unit,
 ) {
     val focusRequester = remember { FocusRequester() }
 
@@ -70,16 +70,17 @@ fun InputYesNoField(
                     )
                 }
             RadioButtonBlock(
-                Orientation.HORIZONTAL,
-                options,
-                options.find { it.selected },
-                Modifier.offset(x = -Spacing.Spacing8),
-            ) { radioButtonData ->
-                focusRequester.requestFocus()
-                onItemChange.invoke(
-                    InputYesNoFieldValues.entries.firstOrNull { it.name.equals(radioButtonData.uid, true) },
-                )
-            }
+                orientation = Orientation.HORIZONTAL,
+                content = options,
+                itemSelected = options.find { it.selected },
+                modifier = Modifier.offset(x = -Spacing.Spacing8),
+                onItemSelected = { radioButtonData ->
+                    focusRequester.requestFocus()
+                    onItemSelected.invoke(
+                        InputYesNoFieldValues.entries.firstOrNull { it.name.equals(radioButtonData.uid, true) },
+                    )
+                },
+            )
         },
         primaryButton = {
             val isClearButtonVisible = itemSelected != null && state != InputShellState.DISABLED
@@ -94,7 +95,7 @@ fun InputYesNoField(
                     },
                     onClick = {
                         focusRequester.requestFocus()
-                        onItemChange.invoke(null)
+                        onItemSelected.invoke(null)
                     },
                 )
             }

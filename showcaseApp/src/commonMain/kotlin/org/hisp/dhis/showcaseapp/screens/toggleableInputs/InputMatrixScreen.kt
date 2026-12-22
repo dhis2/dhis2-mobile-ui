@@ -74,12 +74,12 @@ fun InputMatrixScreen(imageBitmapLoader: (() -> ImageBitmap)?) {
             inputCardData.filterIsInstance<ImageCardData.CustomIconData>().map { it },
         )
     ColumnScreenContainer(title = ToggleableInputs.INPUT_MATRIX.label) {
-        ColumnComponentContainer("Basic state") {
+        ColumnComponentContainer(subTitle = "Basic state") {
             InputMatrix(
                 title = "Label",
                 data = inputCardData.filterNotNull(),
                 selectedData = matrixSelectedItem,
-                onSelectionChanged = { newSelectedItem ->
+                onSelectionChange = { newSelectedItem ->
                     matrixSelectedItem =
                         if (matrixSelectedItem == newSelectedItem) {
                             null
@@ -91,14 +91,14 @@ fun InputMatrixScreen(imageBitmapLoader: (() -> ImageBitmap)?) {
                 painterFor = sampleImage,
             )
         }
-        ColumnComponentContainer("Disabled state") {
+        ColumnComponentContainer(subTitle = "Disabled state") {
             InputMatrix(
                 title = "Label",
                 data = inputCardData.filterNotNull(),
                 selectedData = matrixSelectedItem,
                 state = InputShellState.DISABLED,
                 itemCount = 3,
-                onSelectionChanged = {
+                onSelectionChange = {
                     // no-op
                 },
                 painterFor = sampleImage,

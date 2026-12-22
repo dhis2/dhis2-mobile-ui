@@ -84,7 +84,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/AgeInputType$N
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/AssistChipKt {
-	public static final fun AssistChip (Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function2;ZLkotlin/jvm/functions/Function0;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun AssistChip (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;ZLjava/lang/String;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/AvatarKt {
@@ -235,8 +235,8 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/CheckBoxData :
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/CheckBoxKt {
-	public static final fun CheckBox (Lorg/hisp/dhis/mobile/ui/designsystem/component/CheckBoxData;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
-	public static final fun CheckBoxBlock (Lorg/hisp/dhis/mobile/ui/designsystem/component/Orientation;Ljava/util/List;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CheckBox (Lorg/hisp/dhis/mobile/ui/designsystem/component/CheckBoxData;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CheckBoxBlock (Lorg/hisp/dhis/mobile/ui/designsystem/component/Orientation;Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ColorStyle : java/lang/Enum {
@@ -269,7 +269,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSing
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$FilterChipKt {
 	public static final field INSTANCE Lorg/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$FilterChipKt;
 	public fun <init> ()V
-	public final fun getLambda$-491649692$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-791509776$designsystem ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$FullScreenDialogKt {
@@ -304,9 +304,9 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSing
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$InputCheckBoxKt {
 	public static final field INSTANCE Lorg/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$InputCheckBoxKt;
 	public fun <init> ()V
-	public final fun getLambda$-1346411977$designsystem ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-2014556138$designsystem ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$454619337$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1680044199$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$145747622$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$813891783$designsystem ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$InputCoordinateKt {
@@ -342,8 +342,8 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSing
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$InputDropDownKt {
 	public static final field INSTANCE Lorg/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$InputDropDownKt;
 	public fun <init> ()V
-	public final fun getLambda$-1702266221$designsystem ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$1710883678$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1036605166$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-717318482$designsystem ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$InputEmailKt {
@@ -375,9 +375,9 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSing
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$InputMultiSelectionKt {
 	public static final field INSTANCE Lorg/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$InputMultiSelectionKt;
 	public fun <init> ()V
-	public final fun getLambda$-525451320$designsystem ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1055826082$designsystem ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1741305257$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1636665093$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1851278479$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$2035451600$designsystem ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$InputOrgUnitKt {
@@ -411,9 +411,9 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSing
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$InputRadioButtonKt {
 	public static final field INSTANCE Lorg/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$InputRadioButtonKt;
 	public fun <init> ()V
-	public final fun getLambda$-141108235$designsystem ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-264059754$designsystem ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-764344280$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1192431283$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1315382802$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1815667328$designsystem ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$InputUserKt {
@@ -426,7 +426,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSing
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$InputYesNoFieldKt {
 	public static final field INSTANCE Lorg/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$InputYesNoFieldKt;
 	public fun <init> ()V
-	public final fun getLambda$220622056$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-2117088762$designsystem ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$LegendKt {
@@ -550,7 +550,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/FABStyle : jav
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/FilterChipKt {
-	public static final fun FilterChip (Landroidx/compose/ui/Modifier;Ljava/lang/String;ZLkotlin/jvm/functions/Function1;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun FilterChip (Ljava/lang/String;Landroidx/compose/ui/Modifier;ZLkotlin/jvm/functions/Function1;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/FullScreenDialogKt {
@@ -653,11 +653,11 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/InputBarCodeKt
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InputCheckBoxKt {
-	public static final fun InputCheckBox (Ljava/lang/String;Ljava/util/List;Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/Orientation;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;ZLorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;III)V
+	public static final fun InputCheckBox (Ljava/lang/String;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/Orientation;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;ZLorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/compose/runtime/Composer;III)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InputChipKt {
-	public static final fun InputChip (Landroidx/compose/ui/Modifier;Ljava/lang/String;ZZZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Ljava/lang/String;ZLandroidx/compose/ui/focus/FocusRequester;Landroidx/compose/runtime/Composer;II)V
+	public static final fun InputChip (Ljava/lang/String;Landroidx/compose/ui/Modifier;ZZZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Ljava/lang/String;ZLandroidx/compose/ui/focus/FocusRequester;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InputCoordinateKt {
@@ -677,9 +677,9 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/InputDialogKt 
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InputDropDownKt {
-	public static final fun DropdownInputField (Ljava/lang/String;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;ZZLandroidx/compose/ui/focus/FocusRequester;Lkotlin/jvm/functions/Function1;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;Lorg/hisp/dhis/mobile/ui/designsystem/component/DropdownItem;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;III)V
-	public static final fun DropdownListItem (Lorg/hisp/dhis/mobile/ui/designsystem/component/DropdownItem;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/ui/Modifier;ZZLkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
-	public static final fun InputDropDown (Ljava/lang/String;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;ILkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lorg/hisp/dhis/mobile/ui/designsystem/component/DropdownItem;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;ZLandroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;ZZZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Ljava/lang/String;Ljava/lang/String;ZLandroidx/compose/runtime/Composer;IIII)V
+	public static final fun DropdownInputField (Ljava/lang/String;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;ZZLandroidx/compose/ui/focus/FocusRequester;Lkotlin/jvm/functions/Function1;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;Lorg/hisp/dhis/mobile/ui/designsystem/component/DropdownItem;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;ZLandroidx/compose/runtime/Composer;III)V
+	public static final fun DropdownListItem (Lorg/hisp/dhis/mobile/ui/designsystem/component/DropdownItem;Landroidx/compose/foundation/layout/PaddingValues;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZZLandroidx/compose/runtime/Composer;II)V
+	public static final fun InputDropDown (Ljava/lang/String;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;ILkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;Lorg/hisp/dhis/mobile/ui/designsystem/component/DropdownItem;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;ZLkotlin/jvm/functions/Function1;ZZZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Ljava/lang/String;ZLandroidx/compose/runtime/Composer;IIII)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InputEmailKt {
@@ -716,12 +716,12 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/InputLongTextK
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InputMatrixKt {
-	public static final fun InputMatrix (Ljava/lang/String;Ljava/util/List;ILorg/hisp/dhis/mobile/ui/designsystem/component/ImageCardData;Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;ZLjava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/util/Map;Landroidx/compose/runtime/Composer;III)V
+	public static final fun InputMatrix (Ljava/lang/String;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;ILorg/hisp/dhis/mobile/ui/designsystem/component/ImageCardData;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;ZLjava/lang/String;Ljava/util/Map;Landroidx/compose/runtime/Composer;III)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InputMultiSelectionKt {
-	public static final fun InputMultiSelection-xU9onR4 (Ljava/util/List;Ljava/lang/String;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Lkotlin/jvm/functions/Function2;FLjava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;ZLkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;Lkotlin/jvm/functions/Function0;ZILandroidx/compose/runtime/Composer;III)V
-	public static final fun MultiSelectBottomSheet (Ljava/util/List;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+	public static final fun InputMultiSelection (Ljava/util/List;Ljava/lang/String;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;ZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;ZILandroidx/compose/runtime/Composer;III)V
+	public static final fun MultiSelectBottomSheet (Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ILkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InputNegativeIntegerKt {
@@ -769,7 +769,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/InputQRCodeKt 
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InputRadioButtonKt {
-	public static final fun InputRadioButton (Ljava/lang/String;Ljava/util/List;Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/Orientation;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;ZILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/hisp/dhis/mobile/ui/designsystem/component/RadioButtonData;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;III)V
+	public static final fun InputRadioButton (Ljava/lang/String;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/Orientation;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;ZILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/hisp/dhis/mobile/ui/designsystem/component/RadioButtonData;Landroidx/compose/runtime/Composer;III)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InputSegmentedShellKt {
@@ -777,7 +777,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/InputSegmented
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InputSequentialKt {
-	public static final fun InputSequential (Ljava/lang/String;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/ImageCardData;Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;ZLjava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/util/Map;Landroidx/compose/runtime/Composer;III)V
+	public static final fun InputSequential (Ljava/lang/String;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/ImageCardData;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;ZLjava/lang/String;Ljava/util/Map;Landroidx/compose/runtime/Composer;III)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InputShellState : java/lang/Enum {
@@ -845,7 +845,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/InputUserKt {
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InputYesNoFieldKt {
-	public static final fun InputYesNoField (Ljava/lang/String;Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;ZLorg/hisp/dhis/mobile/ui/designsystem/component/InputYesNoFieldValues;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun InputYesNoField (Ljava/lang/String;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;ZLorg/hisp/dhis/mobile/ui/designsystem/component/InputYesNoFieldValues;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InputYesNoFieldValues : java/lang/Enum {
@@ -858,11 +858,11 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/InputYesNoFiel
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InputYesOnlyCheckBoxKt {
-	public static final fun InputYesOnlyCheckBox (Lorg/hisp/dhis/mobile/ui/designsystem/component/CheckBoxData;Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;ZLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun InputYesOnlyCheckBox (Lorg/hisp/dhis/mobile/ui/designsystem/component/CheckBoxData;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;ZLandroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InputYesOnlySwitchKt {
-	public static final fun InputYesOnlySwitch (Ljava/lang/String;Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;ZZLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun InputYesOnlySwitch (Ljava/lang/String;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;ZLkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputStyle;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/LegendData;ZLandroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/LegendData {
@@ -1141,8 +1141,8 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/RadioButtonDat
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/RadioButtonKt {
-	public static final fun RadioButton (Lorg/hisp/dhis/mobile/ui/designsystem/component/RadioButtonData;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
-	public static final fun RadioButtonBlock (Lorg/hisp/dhis/mobile/ui/designsystem/component/Orientation;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/RadioButtonData;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun RadioButton (Lorg/hisp/dhis/mobile/ui/designsystem/component/RadioButtonData;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun RadioButtonBlock (Lorg/hisp/dhis/mobile/ui/designsystem/component/Orientation;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/RadioButtonData;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/SearchBarKt {
@@ -1229,7 +1229,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/SupportingText
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/SwitchKt {
-	public static final fun Switch (Landroidx/compose/ui/Modifier;ZZLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun Switch (Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;ZZLandroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/TagType : java/lang/Enum {

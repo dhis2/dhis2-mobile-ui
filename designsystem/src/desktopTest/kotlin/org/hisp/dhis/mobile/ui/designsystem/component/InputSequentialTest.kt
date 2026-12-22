@@ -46,7 +46,7 @@ class InputSequentialTest {
                 data = data,
                 selectedData = null,
                 state = InputShellState.DISABLED,
-                onSelectionChanged = {
+                onSelectionChange = {
                     // no-op
                 },
             )
@@ -64,7 +64,7 @@ class InputSequentialTest {
                 data = data,
                 selectedData = null,
                 state = InputShellState.UNFOCUSED,
-                onSelectionChanged = {
+                onSelectionChange = {
                     // no-op
                 },
             )
@@ -84,7 +84,7 @@ class InputSequentialTest {
                 itemCount = 2,
                 state = InputShellState.UNFOCUSED,
                 legendData = LegendData(SurfaceColor.CustomGreen, "Legend"),
-                onSelectionChanged = {
+                onSelectionChange = {
                     // no-op
                 },
             )
@@ -103,7 +103,7 @@ class InputSequentialTest {
                 selectedData = null,
                 state = InputShellState.UNFOCUSED,
                 supportingText = listOf(SupportingTextData("Supporting text", SupportingTextState.DEFAULT)),
-                onSelectionChanged = {
+                onSelectionChange = {
                     // no-op
                 },
             )

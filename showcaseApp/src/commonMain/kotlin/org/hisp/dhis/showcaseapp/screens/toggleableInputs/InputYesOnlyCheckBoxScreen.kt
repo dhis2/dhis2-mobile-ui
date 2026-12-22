@@ -31,48 +31,53 @@ fun InputYesOnlyCheckBoxScreen() {
         val checkboxData4 by remember {
             mutableStateOf(CheckBoxData(uid = "0", checked = true, enabled = true, textInput = "Label"))
         }
-        ColumnComponentContainer("Basic state") {
+        ColumnComponentContainer(subTitle = "Basic state") {
             InputYesOnlyCheckBox(
                 checkBoxData = checkboxData,
                 state = InputShellState.UNFOCUSED,
-            ) {
-                checkboxData = checkboxData.copy(checked = !checkboxData.checked)
-            }
+                onClick = {
+                    checkboxData = checkboxData.copy(checked = !checkboxData.checked)
+                },
+            )
         }
 
-        ColumnComponentContainer("Selected state") {
+        ColumnComponentContainer(subTitle = "Selected state") {
             InputYesOnlyCheckBox(
                 checkBoxData = checkboxData1,
                 state = InputShellState.UNFOCUSED,
-            ) {
-                checkboxData1 = checkboxData1.copy(checked = !checkboxData.checked)
-            }
+                onClick = {
+                    checkboxData1 = checkboxData1.copy(checked = !checkboxData.checked)
+                },
+            )
         }
 
-        ColumnComponentContainer("Error state") {
+        ColumnComponentContainer(subTitle = "Error state") {
             InputYesOnlyCheckBox(
                 checkBoxData = checkboxData2,
                 state = InputShellState.ERROR,
                 supportingText = listOf(SupportingTextData("Error text", SupportingTextState.ERROR)),
-            ) {
-                checkboxData2 = checkboxData2.copy(checked = !checkboxData.checked)
-            }
+                onClick = {
+                    checkboxData2 = checkboxData2.copy(checked = !checkboxData.checked)
+                },
+            )
         }
 
-        ColumnComponentContainer("Disabled selected state") {
+        ColumnComponentContainer(subTitle = "Disabled selected state") {
             InputYesOnlyCheckBox(
                 checkBoxData = checkboxData3,
                 state = InputShellState.DISABLED,
-            ) {
-            }
+                onClick = {
+                },
+            )
         }
 
-        ColumnComponentContainer("Disabled state") {
+        ColumnComponentContainer(subTitle = "Disabled state") {
             InputYesOnlyCheckBox(
                 checkBoxData = checkboxData4,
                 state = InputShellState.DISABLED,
-            ) {
-            }
+                onClick = {
+                },
+            )
         }
     }
 }

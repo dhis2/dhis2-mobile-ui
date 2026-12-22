@@ -56,7 +56,7 @@ internal fun TimeUnitSelector(
                     end = Spacing.Spacing8,
                 ),
     ) {
-        RadioButtonBlock(orientation = orientation, content = options, itemSelected = selectedOption, onItemChange = {
+        RadioButtonBlock(orientation = orientation, content = options, itemSelected = selectedOption, onItemSelected = {
             selectedOption = it
             val selectedTimeUnit = TimeUnitValues.entries.first { it.name == selectedOption.uid }
             onClick.invoke(selectedTimeUnit)

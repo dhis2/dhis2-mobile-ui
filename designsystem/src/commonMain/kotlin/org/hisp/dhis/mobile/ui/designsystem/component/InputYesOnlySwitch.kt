@@ -21,27 +21,27 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing
 /**
  * DHIS2 Input Yes Only Switch. Wraps DHIS · [InputShell].
  * @param title: the label to be displayed.
- * @param modifier: allows a modifier to be passed externally.
  * @param state: Manages the InputShell state.
+ * @param isChecked: whether the switch is selected or not.
+ * @param onClick: will be called when the user taps the radio button.
+ * @param modifier: allows a modifier to be passed externally.
  * @param inputStyle: manages the InputShell style.
  * @param supportingText: is a list of SupportingTextData that
  * manages all the messages to be shown.
  * @param legendData: manages the legendComponent.
  * @param isRequired: controls whether the field is mandatory or not.
- * @param isChecked: whether the switch is selected or not.
- * @param onClick: will be called when the user taps the radio button.
  */
 @Composable
 fun InputYesOnlySwitch(
     title: String,
-    modifier: Modifier = Modifier,
     state: InputShellState,
+    isChecked: Boolean,
+    onClick: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
     inputStyle: InputStyle = InputStyle.DarkInputStyle,
     supportingText: List<SupportingTextData>? = null,
     legendData: LegendData? = null,
     isRequired: Boolean = false,
-    isChecked: Boolean,
-    onClick: (Boolean) -> Unit,
 ) {
     val focusRequester = remember { FocusRequester() }
     var isFocused by remember { mutableStateOf<Boolean?>(null) }
@@ -87,10 +87,11 @@ fun InputYesOnlySwitch(
                 Switch(
                     isChecked = isChecked,
                     enabled = state != InputShellState.DISABLED,
-                ) {
-                    focusRequester.requestFocus()
-                    onClick.invoke(it)
-                }
+                    onCheckedChange = {
+                        focusRequester.requestFocus()
+                        onClick.invoke(it)
+                    },
+                )
             }
         },
         inputStyle = inputStyle,

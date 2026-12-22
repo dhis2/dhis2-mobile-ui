@@ -38,7 +38,7 @@ class InputRadioButtonTest {
                 radioButtonData = radioButtonData,
                 itemSelected = selectedItem,
                 modifier = Modifier.testTag("RADIO_BUTTON_INPUT"),
-                onItemChange = {
+                onItemSelected = {
                     selectedItem = it
                 },
                 state = InputShellState.UNFOCUSED,
@@ -66,7 +66,7 @@ class InputRadioButtonTest {
                 radioButtonData = radioButtonData,
                 modifier = Modifier.testTag("RADIO_BUTTON_INPUT"),
                 itemSelected = selectedItem,
-                onItemChange = {
+                onItemSelected = {
                     selectedItem = it
                 },
                 state = InputShellState.UNFOCUSED,
@@ -95,7 +95,7 @@ class InputRadioButtonTest {
                 modifier = Modifier.testTag("RADIO_BUTTON_INPUT"),
                 state = InputShellState.DISABLED,
                 itemSelected = selectedItem,
-                onItemChange = {
+                onItemSelected = {
                     selectedItem = it
                 },
             )
@@ -122,7 +122,7 @@ class InputRadioButtonTest {
                 radioButtonData = radioButtonData,
                 modifier = Modifier.testTag("RADIO_BUTTON_INPUT"),
                 itemSelected = selectedItem,
-                onItemChange = {
+                onItemSelected = {
                     selectedItem = it
                 },
                 state = InputShellState.UNFOCUSED,
@@ -148,7 +148,7 @@ class InputRadioButtonTest {
                 title = "Label",
                 radioButtonData = radioButtonData,
                 modifier = Modifier.testTag("RADIO_BUTTON_INPUT"),
-                onItemChange = {
+                onItemSelected = {
                     selectedItem = it
                 },
                 state = InputShellState.UNFOCUSED,
@@ -176,7 +176,7 @@ class InputRadioButtonTest {
                 state = InputShellState.DISABLED,
                 itemSelected = selectedItem,
                 modifier = Modifier.testTag("RADIO_BUTTON_INPUT"),
-                onItemChange = {
+                onItemSelected = {
                     selectedItem = it
                 },
             )
@@ -202,7 +202,7 @@ class InputRadioButtonTest {
                 radioButtonData = radioButtonData,
                 modifier = Modifier.testTag("RADIO_BUTTON_INPUT"),
                 itemSelected = selectedItem,
-                onItemChange = {
+                onItemSelected = {
                     selectedItem = it
                 },
                 state = InputShellState.UNFOCUSED,
@@ -228,7 +228,7 @@ class InputRadioButtonTest {
                 title = "Label",
                 radioButtonData = radioButtonData,
                 legendData = LegendData(SurfaceColor.CustomGreen, "Legend"),
-                onItemChange = {},
+                onItemSelected = {},
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -251,7 +251,7 @@ class InputRadioButtonTest {
                 title = "Label",
                 radioButtonData = radioButtonData,
                 supportingText = listOf(SupportingTextData("Supporting text", SupportingTextState.DEFAULT)),
-                onItemChange = {},
+                onItemSelected = {},
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -277,7 +277,7 @@ class InputRadioButtonTest {
             InputRadioButton(
                 title = "Label",
                 radioButtonData = radioButtonData,
-                onItemChange = {},
+                onItemSelected = {},
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -309,7 +309,7 @@ class InputRadioButtonTest {
                 title = "Label",
                 radioButtonData = radioButtonData,
                 itemSelected = selectedItem,
-                onItemChange = { selectedItem = it },
+                onItemSelected = { selectedItem = it },
                 state = InputShellState.UNFOCUSED,
             )
         }

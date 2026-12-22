@@ -85,7 +85,7 @@ fun MultiSelectInputScreen() {
                 ),
             )
 
-        ColumnComponentContainer("Basic state with no inputs") {
+        ColumnComponentContainer(subTitle = "Basic state with no inputs") {
             InputMultiSelection(
                 items = emptyList(),
                 title = "Multi Select Empty",
@@ -93,7 +93,7 @@ fun MultiSelectInputScreen() {
                 onItemsSelected = { _ ->
                     // no-op
                 },
-                onClearItemSelection = {
+                onClear = {
                     // no-op
                 },
                 isRequired = false,
@@ -102,7 +102,7 @@ fun MultiSelectInputScreen() {
             )
         }
 
-        ColumnComponentContainer("Basic state with <=7 inputs") {
+        ColumnComponentContainer(subTitle = "Basic state with <=7 inputs") {
             InputMultiSelection(
                 items = multiSelect1Items,
                 title = "Multi Select 1",
@@ -113,7 +113,7 @@ fun MultiSelectInputScreen() {
                         multiSelect1Items[index] = selectedItem
                     }
                 },
-                onClearItemSelection = {
+                onClear = {
                     multiSelect1Items.replaceAll { it.copy(checked = false) }
                 },
                 isRequired = false,
@@ -122,7 +122,7 @@ fun MultiSelectInputScreen() {
             )
         }
 
-        ColumnComponentContainer("Error state") {
+        ColumnComponentContainer(subTitle = "Error state") {
             InputMultiSelection(
                 items = multiSelect1Items,
                 title = "Multi Select 1 Error",
@@ -133,7 +133,7 @@ fun MultiSelectInputScreen() {
                         multiSelect1Items[index] = selectedItem
                     }
                 },
-                onClearItemSelection = {
+                onClear = {
                     multiSelect1Items.replaceAll { it.copy(checked = false) }
                 },
                 isRequired = false,
@@ -142,7 +142,7 @@ fun MultiSelectInputScreen() {
             )
         }
 
-        ColumnComponentContainer("Disabled state") {
+        ColumnComponentContainer(subTitle = "Disabled state") {
             InputMultiSelection(
                 items = multiSelect1Items,
                 title = "Multi Select 1 Disabled",
@@ -153,7 +153,7 @@ fun MultiSelectInputScreen() {
                         multiSelect1Items[index] = selectedItem
                     }
                 },
-                onClearItemSelection = {
+                onClear = {
                     multiSelect1Items.replaceAll { it.copy(checked = false) }
                 },
                 isRequired = false,
@@ -162,7 +162,7 @@ fun MultiSelectInputScreen() {
             )
         }
 
-        ColumnComponentContainer("Basic state with >=7 inputs") {
+        ColumnComponentContainer(subTitle = "Basic state with >=7 inputs") {
             InputMultiSelection(
                 items = multiSelect2Items,
                 title = "Multi Select 2",
@@ -173,7 +173,7 @@ fun MultiSelectInputScreen() {
                         multiSelect2Items[index] = selectedItem
                     }
                 },
-                onClearItemSelection = {
+                onClear = {
                     multiSelect2Items.replaceAll { it.copy(checked = false) }
                 },
                 isRequired = false,
@@ -182,7 +182,7 @@ fun MultiSelectInputScreen() {
             )
         }
 
-        ColumnComponentContainer("Disabled state with >=7 inputs") {
+        ColumnComponentContainer(subTitle = "Disabled state with >=7 inputs") {
             InputMultiSelection(
                 items = multiSelect2Items,
                 title = "Multi Select 2 Disabled",
@@ -193,7 +193,7 @@ fun MultiSelectInputScreen() {
                         multiSelect2Items[index] = selectedItem
                     }
                 },
-                onClearItemSelection = {
+                onClear = {
                     multiSelect2Items.replaceAll { it.copy(checked = false) }
                 },
                 isRequired = false,
@@ -202,7 +202,7 @@ fun MultiSelectInputScreen() {
             )
         }
 
-        ColumnComponentContainer("With 5000 items") {
+        ColumnComponentContainer(subTitle = "With 5000 items") {
             val multiSelectItems = mutableListOf<CheckBoxData>()
             for (i in 1..5000) {
                 multiSelectItems.add(
@@ -224,7 +224,7 @@ fun MultiSelectInputScreen() {
                         multiSelectItems[index] = selectedItem
                     }
                 },
-                onClearItemSelection = {
+                onClear = {
                     multiSelectItems.replaceAll { it.copy(checked = false) }
                 },
                 isRequired = false,
@@ -236,7 +236,7 @@ fun MultiSelectInputScreen() {
 }
 
 fun <T> MutableList<T>.replaceAll(newValueFrom: (T) -> T) {
-    this.map {
+    this.forEach {
         newValueFrom(it)
     }
 }

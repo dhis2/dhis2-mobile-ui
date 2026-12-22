@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.offset
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -35,14 +34,13 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.customRippleConfiguration
  * @param onClick: Will be called when the user taps the chip.
  * @param badge: the text to be displayed within the badge.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AssistChip(
-    modifier: Modifier = Modifier,
     label: String,
+    onClick: (() -> Unit),
+    modifier: Modifier = Modifier,
     icon: @Composable (() -> Unit)? = null,
     enabled: Boolean = true,
-    onClick: (() -> Unit),
     badge: String? = null,
 ) {
     val interactionSource = remember { MutableInteractionSource() }

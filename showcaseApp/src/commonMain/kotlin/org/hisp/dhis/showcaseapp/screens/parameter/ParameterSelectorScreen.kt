@@ -271,8 +271,8 @@ fun ParameterSelectorScreen() {
                                     textInput = "option 2",
                                 ),
                             ),
-                        onClearSelection = {},
-                        onItemChange = {},
+                        onClear = {},
+                        onItemSelected = {},
                     )
                 },
                 onExpand = {},
@@ -314,7 +314,7 @@ fun ParameterSelectorScreen() {
                             DropdownItem("Item $index")
                         },
                         onItemSelected = { _, _ -> },
-                        onResetButtonClicked = {},
+                        onClear = {},
                         loadOptions = {
                             // no-op
                         },
@@ -402,7 +402,7 @@ fun ParameterSelectorScreen() {
                                     iconTint = Color(0xFFEB0085),
                                 ),
                             ),
-                        onSelectionChanged = {},
+                        onSelectionChange = {},
                     )
                 },
                 onExpand = {},
@@ -468,7 +468,7 @@ fun ParameterSelectorScreen() {
                                     textInput = "option2",
                                 ),
                             ),
-                        onItemChange = {},
+                        onItemSelected = {},
                     )
                 },
                 onExpand = {},

@@ -38,11 +38,11 @@ class InputCheckBoxTest {
                 title = "Label",
                 checkBoxData = checkBoxDataList,
                 modifier = Modifier.testTag("INPUT_CHECK_BOX"),
-                onItemChange = { checkBoxData ->
+                onItemSelected = { checkBoxData ->
                     val index = checkBoxDataList.withIndex().first { it.value.uid == checkBoxData.uid }.index
                     checkBoxDataList[index] = checkBoxData.copy(checked = !checkBoxData.checked)
                 },
-                onClearSelection = { checkBoxDataList.replaceAll { it.copy(checked = false) } },
+                onClear = { checkBoxDataList.replaceAll { it.copy(checked = false) } },
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -67,11 +67,11 @@ class InputCheckBoxTest {
                 title = "Label",
                 checkBoxData = checkBoxDataList,
                 modifier = Modifier.testTag("INPUT_CHECK_BOX"),
-                onItemChange = { checkBoxData ->
+                onItemSelected = { checkBoxData ->
                     val index = checkBoxDataList.withIndex().first { it.value.uid == checkBoxData.uid }.index
                     checkBoxDataList[index] = checkBoxData.copy(checked = !checkBoxData.checked)
                 },
-                onClearSelection = { checkBoxDataList.replaceAll { it.copy(checked = false) } },
+                onClear = { checkBoxDataList.replaceAll { it.copy(checked = false) } },
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -97,8 +97,8 @@ class InputCheckBoxTest {
                 checkBoxData = checkBoxDataList,
                 modifier = Modifier.testTag("INPUT_CHECK_BOX"),
                 state = InputShellState.DISABLED,
-                onItemChange = { },
-                onClearSelection = { },
+                onItemSelected = { },
+                onClear = { },
             )
         }
         rule.onNodeWithTag("INPUT_CHECK_BOX").assertExists()
@@ -123,11 +123,11 @@ class InputCheckBoxTest {
                 title = "Label",
                 checkBoxData = checkBoxDataList,
                 modifier = Modifier.testTag("INPUT_CHECK_BOX"),
-                onItemChange = { checkBoxData ->
+                onItemSelected = { checkBoxData ->
                     val index = checkBoxDataList.withIndex().first { it.value.uid == checkBoxData.uid }.index
                     checkBoxDataList[index] = checkBoxData.copy(checked = !checkBoxData.checked)
                 },
-                onClearSelection = { checkBoxDataList.replaceAll { it.copy(checked = false) } },
+                onClear = { checkBoxDataList.replaceAll { it.copy(checked = false) } },
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -151,11 +151,11 @@ class InputCheckBoxTest {
                 title = "Label",
                 checkBoxData = checkBoxDataList,
                 modifier = Modifier.testTag("INPUT_CHECK_BOX"),
-                onItemChange = { checkBoxData ->
+                onItemSelected = { checkBoxData ->
                     val index = checkBoxDataList.withIndex().first { it.value.uid == checkBoxData.uid }.index
                     checkBoxDataList[index] = checkBoxData.copy(checked = !checkBoxData.checked)
                 },
-                onClearSelection = { checkBoxDataList.replaceAll { it.copy(checked = false) } },
+                onClear = { checkBoxDataList.replaceAll { it.copy(checked = false) } },
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -180,8 +180,8 @@ class InputCheckBoxTest {
                 checkBoxData = checkBoxDataList,
                 modifier = Modifier.testTag("INPUT_CHECK_BOX"),
                 state = InputShellState.DISABLED,
-                onItemChange = { },
-                onClearSelection = { },
+                onItemSelected = { },
+                onClear = { },
             )
         }
         rule.onNodeWithTag("INPUT_CHECK_BOX").assertExists()
@@ -204,11 +204,11 @@ class InputCheckBoxTest {
                 title = "Label",
                 checkBoxData = checkBoxDataList,
                 modifier = Modifier.testTag("INPUT_CHECK_BOX"),
-                onItemChange = { checkBoxData ->
+                onItemSelected = { checkBoxData ->
                     val index = checkBoxDataList.withIndex().first { it.value.uid == checkBoxData.uid }.index
                     checkBoxDataList[index] = checkBoxData.copy(checked = !checkBoxData.checked)
                 },
-                onClearSelection = { checkBoxDataList.replaceAll { it.copy(checked = false) } },
+                onClear = { checkBoxDataList.replaceAll { it.copy(checked = false) } },
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -236,8 +236,8 @@ class InputCheckBoxTest {
                 title = "Label",
                 checkBoxData = checkBoxDataList,
                 legendData = LegendData(SurfaceColor.CustomGreen, "Legend"),
-                onItemChange = { },
-                onClearSelection = { },
+                onItemSelected = { },
+                onClear = { },
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -263,8 +263,8 @@ class InputCheckBoxTest {
                 title = "Label",
                 checkBoxData = checkBoxDataList,
                 supportingText = listOf(SupportingTextData("Supporting text", SupportingTextState.DEFAULT)),
-                onItemChange = { },
-                onClearSelection = { },
+                onItemSelected = { },
+                onClear = { },
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -294,11 +294,11 @@ class InputCheckBoxTest {
                 title = "Label",
                 checkBoxData = checkBoxDataList,
                 modifier = Modifier.testTag("INPUT_CHECK_BOX"),
-                onItemChange = { checkBoxData ->
+                onItemSelected = { checkBoxData ->
                     val index = checkBoxDataList.withIndex().first { it.value.uid == checkBoxData.uid }.index
                     checkBoxDataList[index] = checkBoxData.copy(checked = !checkBoxData.checked)
                 },
-                onClearSelection = { checkBoxDataList.replaceAll { it.copy(checked = false) } },
+                onClear = { checkBoxDataList.replaceAll { it.copy(checked = false) } },
                 state = InputShellState.UNFOCUSED,
             )
         }
@@ -330,11 +330,11 @@ class InputCheckBoxTest {
                 title = "Label",
                 checkBoxData = checkBoxDataList,
                 modifier = Modifier.testTag("INPUT_CHECK_BOX"),
-                onItemChange = { checkBoxData ->
+                onItemSelected = { checkBoxData ->
                     val index = checkBoxDataList.withIndex().first { it.value.uid == checkBoxData.uid }.index
                     checkBoxDataList[index] = checkBoxData.copy(checked = !checkBoxData.checked)
                 },
-                onClearSelection = { checkBoxDataList.replaceAll { it.copy(checked = false) } },
+                onClear = { checkBoxDataList.replaceAll { it.copy(checked = false) } },
                 state = InputShellState.UNFOCUSED,
             )
         }

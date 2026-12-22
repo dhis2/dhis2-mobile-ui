@@ -47,7 +47,7 @@ class InputMatrixTest {
                 selectedData = null,
                 itemCount = 2,
                 state = InputShellState.DISABLED,
-                onSelectionChanged = {
+                onSelectionChange = {
                     // no-op
                 },
             )
@@ -66,7 +66,7 @@ class InputMatrixTest {
                 selectedData = null,
                 itemCount = 2,
                 state = InputShellState.UNFOCUSED,
-                onSelectionChanged = {
+                onSelectionChange = {
                     // no-op
                 },
             )
@@ -86,7 +86,7 @@ class InputMatrixTest {
                 itemCount = 2,
                 state = InputShellState.UNFOCUSED,
                 legendData = LegendData(SurfaceColor.CustomGreen, "Legend"),
-                onSelectionChanged = {
+                onSelectionChange = {
                     // no-op
                 },
             )
@@ -105,7 +105,7 @@ class InputMatrixTest {
                 selectedData = null,
                 state = InputShellState.UNFOCUSED,
                 supportingText = listOf(SupportingTextData("Supporting text", SupportingTextState.DEFAULT)),
-                onSelectionChanged = {
+                onSelectionChange = {
                     // no-op
                 },
             )

@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -35,12 +34,11 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.hoverPointerIcon
  * @param onClick Will be called when the user clicks the button.
  *
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RadioButton(
     radioButtonData: RadioButtonData,
-    modifier: Modifier = Modifier,
     onClick: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val interactionSource = if (radioButtonData.enabled) remember { MutableInteractionSource() } else MutableInteractionSource()
     Row(
@@ -112,23 +110,23 @@ fun RadioButton(
 * @param content Contains all the data that will be displayed, the list type is RadioButtonData,
 * this data class contains all data for [RadioButton] composable.
  * @param itemSelected controls which item is selected.
-* @param onItemChange is a callback to notify which item has changed into the block.
+* @param onItemSelected is a callback to notify which item has changed into the block.
 */
 @Composable
 fun RadioButtonBlock(
     orientation: Orientation,
     content: List<RadioButtonData>,
     itemSelected: RadioButtonData?,
+    onItemSelected: (RadioButtonData) -> Unit,
     modifier: Modifier = Modifier,
-    onItemChange: (RadioButtonData) -> Unit,
 ) {
     if (orientation == Orientation.HORIZONTAL) {
         FlowRowComponentsContainer(
-            null,
-            Spacing.Spacing16,
-            modifier,
+            title = null,
+            spacing = Spacing.Spacing16,
+            modifier = modifier,
             content = {
-                content.map { radioButtonData ->
+                content.forEach { radioButtonData ->
                     RadioButton(
                         RadioButtonData(
                             radioButtonData.uid,
@@ -136,19 +134,20 @@ fun RadioButtonBlock(
                             radioButtonData.enabled,
                             radioButtonData.textInput,
                         ),
-                    ) {
-                        onItemChange.invoke(radioButtonData)
-                    }
+                        onClick = {
+                            onItemSelected.invoke(radioButtonData)
+                        },
+                    )
                 }
             },
         )
     } else {
         FlowColumnComponentsContainer(
-            null,
-            Spacing.Spacing0,
-            modifier,
+            title = null,
+            spacing = Spacing.Spacing0,
+            modifier = modifier,
             content = {
-                content.map { radioButtonData ->
+                content.forEach { radioButtonData ->
                     RadioButton(
                         RadioButtonData(
                             radioButtonData.uid,
@@ -156,9 +155,10 @@ fun RadioButtonBlock(
                             radioButtonData.enabled,
                             radioButtonData.textInput,
                         ),
-                    ) {
-                        onItemChange.invoke(radioButtonData)
-                    }
+                        onClick = {
+                            onItemSelected.invoke(radioButtonData)
+                        },
+                    )
                 }
             },
         )

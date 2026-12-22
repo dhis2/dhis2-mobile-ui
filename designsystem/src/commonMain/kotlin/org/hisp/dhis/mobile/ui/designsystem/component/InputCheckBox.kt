@@ -29,7 +29,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import org.hisp.dhis.mobile.designsystem.generated.resources.Res
 import org.hisp.dhis.mobile.designsystem.generated.resources.clear
 import org.hisp.dhis.mobile.designsystem.generated.resources.show_options
-import org.hisp.dhis.mobile.ui.designsystem.component.InputShellState.DISABLED
 import org.hisp.dhis.mobile.ui.designsystem.resource.provideStringResource
 import org.hisp.dhis.mobile.ui.designsystem.theme.DHIS2Theme
 import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing
@@ -41,25 +40,27 @@ private const val MAX_INLINE_OPTIONS_TO_DISPLAY = 7
  * DHIS2 Input Check Box. Wraps DHIS · [InputShell].
  * @param title: controls the text to be shown for the title.
  * @param checkBoxData: data class [CheckBoxData] used for checkboxes to be displayed.
+ * @param state: Manages the InputShell state.
+ * @param onItemSelected: is a callback to notify which item has changed into the block.
+ * @param onClear: is a callback to notify all items has cleared into the block.
  * @param modifier: allows a modifier to be passed externally.
  * @param orientation: Controls how the check boxes will be displayed, HORIZONTAL for rows or
  * VERTICAL for columns.
- * @param state: Manages the InputShell state.
  * @param supportingText: is a list of SupportingTextData that
  * manages all the messages to be shown.
  * @param legendData: manages the legendComponent.
  * @param isRequired: controls whether the field is mandatory or not.
  * @param inputStyle: manages the InputShell style.
- * @param onItemChange: is a callback to notify which item has changed into the block.
- * @param onClearSelection: is a callback to notify all items has cleared into the block.
  */
 @Composable
 fun InputCheckBox(
     title: String,
     checkBoxData: List<CheckBoxData>,
+    state: InputShellState,
+    onItemSelected: (CheckBoxData) -> Unit,
+    onClear: () -> Unit,
     modifier: Modifier = Modifier,
     orientation: Orientation = Orientation.VERTICAL,
-    state: InputShellState,
     supportingText: List<SupportingTextData>? = null,
     legendData: LegendData? = null,
     isRequired: Boolean = false,
@@ -68,8 +69,6 @@ fun InputCheckBox(
     noResultsFoundString: String = provideStringResource("no_results_found"),
     searchToFindMoreString: String = provideStringResource("search_to_see_more"),
     doneButtonText: String = provideStringResource("done"),
-    onItemChange: (CheckBoxData) -> Unit,
-    onClearSelection: () -> Unit,
 ) {
     val focusRequester = remember { FocusRequester() }
     var showOptionsBottomSheet by remember { mutableStateOf(false) }
@@ -99,9 +98,9 @@ fun InputCheckBox(
                     orientation = orientation,
                     content = updatedCheckBoxData,
                     modifier = Modifier.offset(x = -Spacing.Spacing8),
-                    onItemChange = {
+                    onItemSelected = {
                         focusRequester.requestFocus()
-                        onItemChange.invoke(it)
+                        onItemSelected.invoke(it)
                     },
                 )
             } else {
@@ -129,7 +128,7 @@ fun InputCheckBox(
                     style =
                         MaterialTheme.typography.bodyLarge.copy(
                             color =
-                                if (state != DISABLED) {
+                                if (state != InputShellState.DISABLED) {
                                     DHIS2Theme.colorScheme.onSurface
                                 } else {
                                     DHIS2Theme.extendedColors.onDisabledSurface
@@ -155,7 +154,7 @@ fun InputCheckBox(
                         },
                         onClick = {
                             focusRequester.requestFocus()
-                            onClearSelection.invoke()
+                            onClear.invoke()
                         },
                     )
                 } else {
@@ -198,7 +197,7 @@ fun InputCheckBox(
                         },
                         onClick = {
                             focusRequester.requestFocus()
-                            onClearSelection.invoke()
+                            onClear.invoke()
                         },
                     )
                 }
@@ -220,13 +219,13 @@ fun InputCheckBox(
                     orientation = orientation,
                     content = filteredItems.filterIsInstance<CheckBoxData>(),
                     modifier = Modifier.fillMaxWidth(),
-                    onItemChange = {
+                    onItemSelected = {
                         focusRequester.requestFocus()
-                        onItemChange.invoke(it)
+                        onItemSelected.invoke(it)
                     },
                 )
             },
-            onDismiss = {
+            onDismissRequest = {
                 showOptionsBottomSheet = false
             },
         )

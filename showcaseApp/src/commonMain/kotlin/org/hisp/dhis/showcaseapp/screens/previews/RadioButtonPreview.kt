@@ -10,8 +10,9 @@ internal fun RadioButtonPreview(
     enabled: Boolean = true,
 ) {
     RadioButton(
-        RadioButtonData("", selected, enabled, textInput = null),
-    ) { }
+        radioButtonData = RadioButtonData("", selected, enabled, textInput = null),
+        onClick = { },
+    )
 }
 
 @Composable

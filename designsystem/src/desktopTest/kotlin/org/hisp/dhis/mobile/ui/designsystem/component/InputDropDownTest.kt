@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalTestApi::class)
-
 package org.hisp.dhis.mobile.ui.designsystem.component
 
 import androidx.compose.runtime.getValue
@@ -7,9 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -45,7 +41,7 @@ class InputDropDownTest {
                 loadOptions = {
                 },
                 state = InputShellState.UNFOCUSED,
-                onResetButtonClicked = {},
+                onClear = {},
                 onItemSelected = { _, _ -> },
             )
         }
@@ -68,7 +64,7 @@ class InputDropDownTest {
                 loadOptions = {
                 },
                 state = InputShellState.DISABLED,
-                onResetButtonClicked = {},
+                onClear = {},
                 onItemSelected = { _, _ -> },
             )
         }
@@ -93,7 +89,7 @@ class InputDropDownTest {
                 },
                 selectedItem = options[0],
                 state = InputShellState.UNFOCUSED,
-                onResetButtonClicked = {},
+                onClear = {},
                 onItemSelected = { _, _ -> },
             )
         }
@@ -116,7 +112,7 @@ class InputDropDownTest {
                 loadOptions = {
                 },
                 state = InputShellState.UNFOCUSED,
-                onResetButtonClicked = {},
+                onClear = {},
                 onItemSelected = { _, _ -> },
             )
         }
@@ -141,7 +137,7 @@ class InputDropDownTest {
                 },
                 selectedItem = options[0],
                 state = InputShellState.DISABLED,
-                onResetButtonClicked = {},
+                onClear = {},
                 onItemSelected = { _, _ -> },
             )
         }
@@ -167,7 +163,7 @@ class InputDropDownTest {
                 },
                 selectedItem = itemSelected,
                 state = InputShellState.UNFOCUSED,
-                onResetButtonClicked = {
+                onClear = {
                     itemSelected = null
                 },
                 onItemSelected = { _, item ->
@@ -198,7 +194,7 @@ class InputDropDownTest {
                 },
                 legendData = LegendData(SurfaceColor.CustomGreen, "Legend"),
                 state = InputShellState.UNFOCUSED,
-                onResetButtonClicked = {},
+                onClear = {},
                 onItemSelected = { _, _ -> },
             )
         }
@@ -228,7 +224,7 @@ class InputDropDownTest {
                         ),
                     ),
                 state = InputShellState.UNFOCUSED,
-                onResetButtonClicked = {},
+                onClear = {},
                 onItemSelected = { _, _ -> },
             )
         }
@@ -267,7 +263,7 @@ class InputDropDownTest {
                         ),
                     ),
                 state = InputShellState.UNFOCUSED,
-                onResetButtonClicked = {},
+                onClear = {},
                 onItemSelected = { _, _ -> },
             )
         }
@@ -308,7 +304,7 @@ class InputDropDownTest {
                         ),
                     ),
                 state = InputShellState.UNFOCUSED,
-                onResetButtonClicked = {},
+                onClear = {},
                 onItemSelected = { _, _ -> },
                 useDropDown = false,
             )
@@ -355,7 +351,7 @@ class InputDropDownTest {
                         ),
                     ),
                 state = InputShellState.UNFOCUSED,
-                onResetButtonClicked = {},
+                onClear = {},
                 onItemSelected = { _, _ -> },
                 useDropDown = false,
             )
@@ -426,7 +422,7 @@ class InputDropDownTest {
                         ),
                     ),
                 state = InputShellState.UNFOCUSED,
-                onResetButtonClicked = {},
+                onClear = {},
                 onItemSelected = { _, _ -> },
                 useDropDown = false,
                 noResultsFoundString = "No results found",
@@ -484,7 +480,7 @@ class InputDropDownTest {
                         ),
                     ),
                 state = InputShellState.UNFOCUSED,
-                onResetButtonClicked = {},
+                onClear = {},
                 onItemSelected = { _, _ -> },
                 showSearchBar = false,
                 useDropDown = false,
@@ -531,7 +527,7 @@ class InputDropDownTest {
                         ),
                     ),
                 state = InputShellState.UNFOCUSED,
-                onResetButtonClicked = {},
+                onClear = {},
                 onItemSelected = { _, item ->
                     selectedItem = item
                 },
@@ -580,7 +576,7 @@ class InputDropDownTest {
                         ),
                     ),
                 state = InputShellState.UNFOCUSED,
-                onResetButtonClicked = {},
+                onClear = {},
                 onItemSelected = { _, item ->
                     selectedItem = item
                 },
@@ -627,7 +623,7 @@ class InputDropDownTest {
                         ),
                     ),
                 state = InputShellState.UNFOCUSED,
-                onResetButtonClicked = {},
+                onClear = {},
                 onItemSelected = { _, _ -> },
                 useDropDown = false,
                 noResultsFoundString = "No results found",

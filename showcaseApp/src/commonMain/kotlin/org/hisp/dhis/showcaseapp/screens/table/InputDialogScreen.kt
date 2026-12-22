@@ -460,7 +460,7 @@ fun InputDialogScreen() {
                                     ),
                                 ),
                             itemSelected = selectedItem,
-                            onItemChange = {
+                            onItemSelected = {
                                 selectedItem = it
                             },
                         )
@@ -587,7 +587,7 @@ fun InputDialogScreen() {
                             title = "Label",
                             state = InputShellState.ERROR,
                             itemSelected = selectedItem2,
-                            onItemChange = {
+                            onItemSelected = {
                                 selectedItem2 = it
                             },
                             supportingText =
@@ -710,7 +710,7 @@ fun InputDialogScreen() {
                                         }
                                 }
                             },
-                            onClearItemSelection = {
+                            onClear = {
                                 multiSelect2Items =
                                     multiSelect2Items.toMutableList().map {
                                         it.copy(checked = false)

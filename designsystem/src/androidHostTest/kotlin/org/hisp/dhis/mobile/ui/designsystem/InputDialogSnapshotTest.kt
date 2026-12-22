@@ -123,7 +123,7 @@ class InputDialogSnapshotTest {
                                     ),
                                 ),
                             itemSelected = InputYesNoFieldValues.YES,
-                            onItemChange = {
+                            onItemSelected = {
                             },
                         )
                     },
@@ -152,7 +152,7 @@ class InputDialogSnapshotTest {
                             title = "Label",
                             state = InputShellState.FOCUSED,
                             itemSelected = InputYesNoFieldValues.YES,
-                            onItemChange = {
+                            onItemSelected = {
                             },
                             supportingText =
                                 listOf(

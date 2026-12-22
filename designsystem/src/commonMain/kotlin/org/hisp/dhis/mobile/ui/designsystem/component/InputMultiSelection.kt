@@ -5,7 +5,6 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,7 +18,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.outlined.Cancel
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,7 +36,6 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.hisp.dhis.mobile.designsystem.generated.resources.Res
 import org.hisp.dhis.mobile.designsystem.generated.resources.clear
@@ -48,7 +45,6 @@ import org.hisp.dhis.mobile.ui.designsystem.component.state.BottomSheetShellUISt
 import org.hisp.dhis.mobile.ui.designsystem.resource.provideStringResource
 import org.hisp.dhis.mobile.ui.designsystem.theme.DHIS2Theme
 import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing
-import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing.Spacing0
 import org.jetbrains.compose.resources.stringResource
 
 private const val INLINE_CHECKBOXES_MIN_REQ_ITEMS = 6
@@ -68,26 +64,24 @@ private const val MAX_CHECKBOXES_ITEMS_TO_SHOW = 50
  * @param modifier: optional modifier.
  * @param noResultsFoundString: text to be shown in pop up when no results are found.
  * @param doneButtonText: text to be shown for accept button in pop up.
- * @param onClearItemSelection: callback for clear item selection.
+ * @param onClear: callback for clear item selection.
  */
-@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun InputMultiSelection(
     items: List<CheckBoxData>,
     title: String,
     state: InputShellState,
-    windowInsets: @Composable () -> WindowInsets = { BottomSheetShellDefaults.windowInsets() },
-    bottomSheetLowerPadding: Dp = Spacing0,
     supportingTextData: List<SupportingTextData>?,
     legendData: LegendData?,
     isRequired: Boolean,
     onItemsSelected: (List<CheckBoxData>) -> Unit,
+    onClear: () -> Unit,
     modifier: Modifier = Modifier,
+    windowInsets: @Composable () -> WindowInsets = { BottomSheetShellDefaults.windowInsets() },
     noResultsFoundString: String = provideStringResource("no_results_found"),
     searchToFindMoreString: String = provideStringResource("search_to_see_more"),
     doneButtonText: String = provideStringResource("done"),
     inputStyle: InputStyle = InputStyle.DarkInputStyle,
-    onClearItemSelection: () -> Unit,
     bottomSheetExpanded: Boolean = false,
     maxItemsToShow: Int = MAX_CHECKBOXES_ITEMS_TO_SHOW,
 ) {
@@ -110,7 +104,7 @@ fun InputMultiSelection(
                     },
                     onClick = {
                         focusRequester.requestFocus()
-                        onClearItemSelection()
+                        onClear()
                     },
                 )
             }
@@ -253,7 +247,7 @@ fun InputMultiSelection(
                     onItemsSelected(it)
                     showMultiSelectBottomSheet = false
                 },
-                onDismiss = {
+                onDismissRequest = {
                     showMultiSelectBottomSheet = false
                 },
             )
@@ -268,7 +262,7 @@ private fun SelectedItemChip(
     focusRequester: FocusRequester,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    onClearItemSelection: (CheckBoxData) -> Unit,
+    onClear: (CheckBoxData) -> Unit,
 ) {
     if (item.checked) {
         InputChip(
@@ -280,26 +274,26 @@ private fun SelectedItemChip(
             enabled = enabled,
             withTrailingIcon = true,
             hasTransparentBackground = true,
-            onIconSelected = {
-                onClearItemSelection(item.copy(checked = false))
+            onIconClick = {
+                onClear(item.copy(checked = false))
             },
             focusRequester = focusRequester,
         )
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MultiSelectBottomSheet(
     items: List<CheckBoxData>,
     title: String,
-    maxItemsToShow: Int = MAX_CHECKBOXES_ITEMS_TO_SHOW,
     noResultsFoundString: String,
     searchToFindMoreString: String,
     doneButtonText: String,
-    windowInsets: @Composable () -> WindowInsets = { BottomSheetShellDefaults.windowInsets() },
     onItemsSelected: (List<CheckBoxData>) -> Unit,
-    onDismiss: () -> Unit,
+    onDismissRequest: () -> Unit,
+    modifier: Modifier = Modifier,
+    maxItemsToShow: Int = MAX_CHECKBOXES_ITEMS_TO_SHOW,
+    windowInsets: @Composable () -> WindowInsets = { BottomSheetShellDefaults.windowInsets() },
 ) {
     var searchQuery by remember { mutableStateOf("") }
 
@@ -316,7 +310,7 @@ fun MultiSelectBottomSheet(
                 title = title,
                 searchQuery = searchQuery,
             ),
-        modifier = Modifier.testTag("INPUT_MULTI_SELECT_BOTTOM_SHEET"),
+        modifier = modifier.testTag("INPUT_MULTI_SELECT_BOTTOM_SHEET"),
         content = {
             LazyColumn(
                 modifier =
@@ -399,7 +393,7 @@ fun MultiSelectBottomSheet(
         },
         onSearchQueryChanged = { searchQuery = it },
         onSearch = { searchQuery = it },
-        onDismiss = onDismiss,
+        onDismiss = onDismissRequest,
     )
 }
 

@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.showcaseapp.screens.toggleableInputs
 
 import androidx.compose.runtime.Composable
@@ -100,12 +98,12 @@ fun InputRadioButtonScreen() {
             showSupportingText = !showSupportingText
         })
 
-        ColumnComponentContainer("Basic state with vertical orientation") {
+        ColumnComponentContainer(subTitle = "Basic state with vertical orientation") {
             InputRadioButton(
                 title = "Label",
                 radioButtonData = radioButtonDataItemsVertical,
                 itemSelected = selectedItemVertical,
-                onItemChange = {
+                onItemSelected = {
                     selectedItemVertical = it
                 },
                 state = InputShellState.UNFOCUSED,
@@ -120,12 +118,12 @@ fun InputRadioButtonScreen() {
                     },
             )
         }
-        ColumnComponentContainer("Basic state with large options") {
+        ColumnComponentContainer(subTitle = "Basic state with large options") {
             InputRadioButton(
                 title = "Label",
                 radioButtonData = radioButtonDataItemsLarge,
                 itemSelected = selectedItemLarge,
-                onItemChange = {
+                onItemSelected = {
                     selectedItemLarge = it
                 },
                 orientation = Orientation.HORIZONTAL,
@@ -141,34 +139,34 @@ fun InputRadioButtonScreen() {
                     },
             )
         }
-        ColumnComponentContainer("Error state with vertical orientation") {
+        ColumnComponentContainer(subTitle = "Error state with vertical orientation") {
             InputRadioButton(
                 title = "Label",
                 radioButtonData = radioButtonDataItemsError,
                 state = InputShellState.ERROR,
                 itemSelected = selectedItemError,
-                onItemChange = {
+                onItemSelected = {
                     selectedItemError = it
                 },
             )
         }
-        ColumnComponentContainer("Disabled state with vertical orientation") {
+        ColumnComponentContainer(subTitle = "Disabled state with vertical orientation") {
             InputRadioButton(
                 title = "Label",
                 radioButtonData = radioButtonDataItemsDisabled,
                 state = InputShellState.DISABLED,
-                onItemChange = {
+                onItemSelected = {
                     selectedItemDisabled = it
                 },
             )
         }
-        ColumnComponentContainer("Basic state with horizontal orientation") {
+        ColumnComponentContainer(subTitle = "Basic state with horizontal orientation") {
             InputRadioButton(
                 title = "Label",
                 radioButtonData = radioButtonDataItemsHorizontal,
                 orientation = Orientation.HORIZONTAL,
                 itemSelected = selectedItemHorizontal,
-                onItemChange = {
+                onItemSelected = {
                     selectedItemHorizontal = it
                 },
                 state = InputShellState.UNFOCUSED,

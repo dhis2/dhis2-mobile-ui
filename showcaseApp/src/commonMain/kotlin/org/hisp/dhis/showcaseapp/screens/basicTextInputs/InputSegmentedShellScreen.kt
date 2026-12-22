@@ -59,7 +59,7 @@ fun InputSegmentedShellScreen() {
                 orientation = Orientation.HORIZONTAL,
                 content = styleOptions,
                 itemSelected = selectedStyle,
-                onItemChange = { selectedStyle = it },
+                onItemSelected = { selectedStyle = it },
             )
         }
         ColumnComponentContainer(

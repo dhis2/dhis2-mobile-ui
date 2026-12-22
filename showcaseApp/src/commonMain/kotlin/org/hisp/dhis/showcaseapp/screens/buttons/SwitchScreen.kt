@@ -13,7 +13,7 @@ import org.hisp.dhis.mobile.ui.designsystem.component.Switch
 @Composable
 fun SwitchScreen() {
     ColumnScreenContainer(title = ButtonScreens.SWITCH.label) {
-        ColumnComponentContainer("Toggled enabled and disabled switch") {
+        ColumnComponentContainer(subTitle = "Toggled enabled and disabled switch") {
             var switchOne by remember { mutableStateOf(true) }
             var switchTwo by remember { mutableStateOf(true) }
             RowComponentContainer {
@@ -22,7 +22,7 @@ fun SwitchScreen() {
             }
         }
 
-        ColumnComponentContainer("Unselected enabled and disabled switch") {
+        ColumnComponentContainer(subTitle = "Unselected enabled and disabled switch") {
             var switchThree by remember { mutableStateOf(false) }
             var switchFour by remember { mutableStateOf(false) }
             RowComponentContainer {
