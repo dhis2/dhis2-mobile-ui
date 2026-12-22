@@ -33,10 +33,10 @@ import org.jetbrains.compose.resources.Font
 
 @Composable
 fun <T> NavigationBar(
-    modifier: Modifier = Modifier,
     items: List<NavigationBarItem<T>>,
-    selectedItemIndex: Int? = null,
     onItemClick: (T) -> Unit,
+    modifier: Modifier = Modifier,
+    selectedItemIndex: Int? = null,
 ) {
     Column(
         modifier = modifier.testTag(NAVIGATION_BAR_CONTAINER),

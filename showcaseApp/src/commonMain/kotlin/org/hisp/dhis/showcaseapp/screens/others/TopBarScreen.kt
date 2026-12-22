@@ -8,7 +8,6 @@ import androidx.compose.material.icons.outlined.Menu
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -24,13 +23,12 @@ import org.hisp.dhis.mobile.ui.designsystem.component.TopBarDropdownMenuIcon
 import org.hisp.dhis.mobile.ui.designsystem.component.TopBarType
 import org.hisp.dhis.showcaseapp.screens.Groups
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TopBarScreen() {
     ColumnScreenContainer(
         title = Groups.TOP_BAR.label,
     ) {
-        ColumnComponentContainer("Default") {
+        ColumnComponentContainer(subTitle = "Default") {
             TopBar(
                 type = TopBarType.DEFAULT,
                 title = {
@@ -88,7 +86,7 @@ fun TopBarScreen() {
             )
         }
 
-        ColumnComponentContainer("Back") {
+        ColumnComponentContainer(subTitle = "Back") {
             TopBar(
                 type = TopBarType.DEFAULT,
                 title = {
@@ -118,7 +116,7 @@ fun TopBarScreen() {
             )
         }
 
-        ColumnComponentContainer("Back") {
+        ColumnComponentContainer(subTitle = "Back") {
             TopBar(
                 type = TopBarType.DEFAULT,
                 title = {
@@ -183,7 +181,7 @@ fun TopBarScreen() {
             )
         }
 
-        ColumnComponentContainer("Without Icons") {
+        ColumnComponentContainer(subTitle = "Without Icons") {
             TopBar(
                 type = TopBarType.DEFAULT,
                 title = {
@@ -209,7 +207,7 @@ fun TopBarScreen() {
             )
         }
 
-        ColumnComponentContainer("Centered") {
+        ColumnComponentContainer(subTitle = "Centered") {
             TopBar(
                 type = TopBarType.CENTERED,
                 title = {

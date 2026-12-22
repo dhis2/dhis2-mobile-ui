@@ -14,13 +14,13 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.Shape
 
 @Composable
 fun <T> DropDownMenu(
-    modifier: Modifier = Modifier,
     items: List<MenuItemData<T>>,
+    onDismissRequest: () -> Unit,
+    onItemClick: (T) -> Unit,
+    modifier: Modifier = Modifier,
     expanded: Boolean = false,
     offset: DpOffset = DpOffset(0.dp, 0.dp),
     selectedItemIndex: Int? = null,
-    onDismissRequest: () -> Unit,
-    onItemClick: (T) -> Unit,
 ) {
     MaterialTheme(shapes = DHISShapes.copy(extraSmall = Shape.Small)) {
         DropdownMenu(
@@ -43,9 +43,10 @@ fun <T> DropDownMenu(
                                     item.state
                                 },
                         ),
-                ) {
-                    onItemClick(item.id)
-                }
+                    onItemClick = {
+                        onItemClick(item.id)
+                    },
+                )
             }
         }
     }

@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.showcaseapp.screens.table
 
 import androidx.compose.animation.AnimatedVisibility
@@ -294,7 +292,7 @@ fun InputDialogScreen() {
                             modifier = Modifier.fillMaxWidth(),
                         )
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                         showInputDialogWithContent = false
                     },
                     modifier = Modifier,
@@ -358,7 +356,7 @@ fun InputDialogScreen() {
                             modifier = Modifier.fillMaxWidth(),
                         )
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                         showInputDialogWithSmallContent = false
                     },
                     modifier = Modifier,
@@ -419,7 +417,7 @@ fun InputDialogScreen() {
                             modifier = Modifier.fillMaxWidth(),
                         )
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                         showInputDialogWithoutContent = false
                     },
                     modifier = Modifier,
@@ -480,7 +478,7 @@ fun InputDialogScreen() {
                             modifier = Modifier.fillMaxWidth(),
                         )
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                         showInputDialogWithError = false
                     },
                     modifier = Modifier,
@@ -553,7 +551,7 @@ fun InputDialogScreen() {
                             modifier = Modifier.fillMaxWidth(),
                         )
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                         showInputDialogWithSupportingText = false
                     },
                     modifier = Modifier,
@@ -620,7 +618,7 @@ fun InputDialogScreen() {
                             modifier = Modifier.fillMaxWidth(),
                         )
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                         showInputDialogWithSupportingTextAndLegend = false
                     },
                     modifier = Modifier,
@@ -736,7 +734,7 @@ fun InputDialogScreen() {
                             modifier = Modifier.fillMaxWidth(),
                         )
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                         showInputDialogWithBigOptionSet = false
                     },
                     modifier = Modifier,

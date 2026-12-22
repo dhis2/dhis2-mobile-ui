@@ -40,32 +40,32 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * Composable function to display the table header row.
  *
- * @param modifier The modifier to be applied to the layout.
  * @param cornerUiState The UI state of the table corner.
  * @param tableModel The model containing the table data.
  * @param horizontalScrollState The scroll state for horizontal scrolling.
- * @param cellStyle A composable function to provide the style for each cell.
- * @param onTableCornerClick Callback function invoked when the table corner is clicked.
- * @param onHeaderCellClick Callback function invoked when a header cell is clicked.
- * @param onHeaderResize Callback function invoked when the header is resized.
- * @param onResizing Callback function invoked during the resizing of the header.
- * @param onResetResize Callback function invoked to reset the resize state.
  * @param totalTableColumns max number of columns in the table, including extra columns and empty non-selectable ones.
  * @param maxRowColumnHeaders number of columns in the row that have a column header.
+ * @param cellStyle A composable function to provide the style for each cell.
+ * @param onHeaderResize Callback function invoked when the header is resized.
+ * @param onResizing Callback function invoked during the resizing of the header.
+ * @param modifier The modifier to be applied to the layout.
+ * @param onTableCornerClick Callback function invoked when the table corner is clicked.
+ * @param onHeaderCellClick Callback function invoked when a header cell is clicked.
+ * @param onResetResize Callback function invoked to reset the resize state.
  */
 @Composable
 internal fun TableHeaderRow(
-    modifier: Modifier = Modifier,
     cornerUiState: TableCornerUiState,
     tableModel: TableModel,
     horizontalScrollState: ScrollState,
     totalTableColumns: Int,
     maxRowColumnHeaders: Int,
     cellStyle: @Composable (headerColumnIndex: Int, headerRowIndex: Int, disabled: Boolean) -> CellStyle.HeaderStyle,
-    onTableCornerClick: () -> Unit = {},
-    onHeaderCellClick: (headerColumnIndex: Int, headerRowIndex: Int) -> Unit = { _, _ -> },
     onHeaderResize: (Int, Float) -> Unit,
     onResizing: (ResizingCell?) -> Unit,
+    modifier: Modifier = Modifier,
+    onTableCornerClick: () -> Unit = {},
+    onHeaderCellClick: (headerColumnIndex: Int, headerRowIndex: Int) -> Unit = { _, _ -> },
     onResetResize: () -> Unit = {},
 ) {
     Column(

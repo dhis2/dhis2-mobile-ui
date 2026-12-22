@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.showcaseapp.screens.table
 
 import androidx.compose.foundation.layout.Box
@@ -170,7 +168,7 @@ fun TableScreen() {
                             },
                         )
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                         selectedTableCell = null
                     },
                     actionButton = {

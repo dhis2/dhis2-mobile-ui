@@ -32,7 +32,8 @@ class MenuItemTest {
                         id = "menu_item",
                         label = "Menu Item",
                     ),
-            ) {}
+                onItemClick = {},
+            )
         }
         rule.onNodeWithTag(MENU_ITEM_CONTAINER).assertExists()
         rule.onNodeWithTag(MENU_ITEM_TEXT, true).assertExists()
@@ -48,7 +49,8 @@ class MenuItemTest {
                         label = "Menu Item",
                         supportingText = "Supporting Text",
                     ),
-            ) {}
+                onItemClick = {},
+            )
         }
         rule.onNodeWithTag(MENU_ITEM_CONTAINER).assertExists()
         rule.onNodeWithTag(MENU_ITEM_SUPPORTING_TEXT, true).assertExists()
@@ -64,7 +66,8 @@ class MenuItemTest {
                         label = "Menu Item",
                         showDivider = true,
                     ),
-            ) {}
+                onItemClick = {},
+            )
         }
         rule.onNodeWithTag(MENU_ITEM_CONTAINER).assertExists()
         rule.onNodeWithTag(MENU_ITEM_DIVIDER, true).assertExists()
@@ -80,7 +83,8 @@ class MenuItemTest {
                         label = "Menu Item",
                         leadingElement = MenuLeadingElement.Indent,
                     ),
-            ) {}
+                onItemClick = {},
+            )
         }
         rule.onNodeWithTag(MENU_ITEM_CONTAINER).assertExists()
         rule.onNodeWithTag(MENU_ITEM_LEADING_INDENT, true).assertExists()
@@ -99,7 +103,8 @@ class MenuItemTest {
                                 icon = Icons.Outlined.Done,
                             ),
                     ),
-            ) {}
+                onItemClick = {},
+            )
         }
         rule.onNodeWithTag(MENU_ITEM_CONTAINER).assertExists()
         rule.onNodeWithTag(MENU_ITEM_LEADING_ICON, true).assertExists()
@@ -118,7 +123,8 @@ class MenuItemTest {
                                 icon = Icons.Outlined.Done,
                             ),
                     ),
-            ) {}
+                onItemClick = {},
+            )
         }
         rule.onNodeWithTag(MENU_ITEM_CONTAINER).assertExists()
         rule.onNodeWithTag(MENU_ITEM_TRAILING_ICON, true).assertExists()
@@ -137,7 +143,8 @@ class MenuItemTest {
                                 text = "Trailing Text",
                             ),
                     ),
-            ) {}
+                onItemClick = {},
+            )
         }
         rule.onNodeWithTag(MENU_ITEM_CONTAINER).assertExists()
         rule.onNodeWithTag(MENU_ITEM_TRAILING_TEXT, true).assertExists()

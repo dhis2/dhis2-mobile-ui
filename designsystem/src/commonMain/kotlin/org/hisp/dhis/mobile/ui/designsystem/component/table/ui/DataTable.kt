@@ -40,6 +40,7 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing
  * Composable function to display a data table.
  *
  * @param tableList The list of table models to be displayed.
+ * @param modifier Optional [Modifier] for the table container.
  * @param currentSelection The current table selection.
  * @param tableInteractions Optional table interactions callback.
  * @param onResizedActions Optional table resize actions callback.
@@ -50,6 +51,7 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing
 @Composable
 fun DataTable(
     tableList: List<TableModel>,
+    modifier: Modifier = Modifier,
     currentSelection: TableSelection = TableSelection.Unselected(),
     tableInteractions: TableInteractions? = null,
     onResizedActions: TableResizeActions? = null,
@@ -246,6 +248,7 @@ fun DataTable(
         LocalInteraction provides defaultsTableInteractions,
     ) {
         Table(
+            modifier = modifier,
             tableList = tableList,
             tableHeaderRow = { index, tableModel ->
                 val isSingleValue =

@@ -35,8 +35,8 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.hoverPointerIcon
 
 @Composable
 fun ParameterSelectorItem(
-    modifier: Modifier = Modifier,
     model: ParameterSelectorItemModel,
+    modifier: Modifier = Modifier,
 ) {
     AnimatedVisibility(
         visible = model.status == CLOSED,

@@ -30,11 +30,6 @@ class NavigationBarTest {
     enum class NavigationItem {
         DESCRIPTION,
         VISUALIZATION,
-        LIST,
-        MAPS,
-        RELATIONSHIPS,
-        NOTES,
-        ASSIGNMENT,
     }
 
     @Test
@@ -59,8 +54,9 @@ class NavigationBarTest {
             NavigationBar(
                 items = items,
                 selectedItemIndex = null,
-            ) {
-            }
+                onItemClick = {
+                },
+            )
         }
 
         rule.onNodeWithTag(NAVIGATION_BAR_CONTAINER).assertExists()
@@ -105,9 +101,10 @@ class NavigationBarTest {
             NavigationBar(
                 items = items,
                 selectedItemIndex = selectedItemIndex,
-            ) { navigationItemId ->
-                selectedItemIndex = items.indexOfFirst { it.id == navigationItemId }
-            }
+                onItemClick = { navigationItemId ->
+                    selectedItemIndex = items.indexOfFirst { it.id == navigationItemId }
+                },
+            )
         }
 
         rule.onNodeWithTag("NAVIGATION_BAR_ITEM_DEFAULT_ICON_Description", true).assertExists()
@@ -143,9 +140,10 @@ class NavigationBarTest {
             NavigationBar(
                 items = items,
                 selectedItemIndex = selectedItemIndex,
-            ) { navigationItemId ->
-                selectedItemIndex = items.indexOfFirst { it.id == navigationItemId }
-            }
+                onItemClick = { navigationItemId ->
+                    selectedItemIndex = items.indexOfFirst { it.id == navigationItemId }
+                },
+            )
         }
 
         rule

@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.mobile.ui.designsystem
 
 import androidx.compose.foundation.layout.Arrangement
@@ -106,7 +104,7 @@ class InputDialogSnapshotTest {
                             modifier = Modifier.fillMaxWidth(),
                         )
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                     },
                     modifier = Modifier,
                 )
@@ -141,7 +139,7 @@ class InputDialogSnapshotTest {
                             modifier = Modifier.fillMaxWidth(),
                         )
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                     },
                     modifier = Modifier,
                 )
@@ -183,7 +181,7 @@ class InputDialogSnapshotTest {
                             modifier = Modifier.fillMaxWidth(),
                         )
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                     },
                     modifier = Modifier,
                 )

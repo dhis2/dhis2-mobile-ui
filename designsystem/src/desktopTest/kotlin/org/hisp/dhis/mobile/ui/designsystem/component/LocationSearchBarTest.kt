@@ -25,8 +25,8 @@ class LocationSearchBarTest {
         rule.setContent {
             LocationBar(
                 currentResults = emptyList(),
-                onBackClicked = {},
-                onClearLocation = {},
+                onBackClick = {},
+                onClear = {},
                 onSearchLocation = {},
                 onLocationSelected = {},
                 searching = false,
@@ -57,8 +57,8 @@ class LocationSearchBarTest {
                             0.0,
                         ),
                     ),
-                onBackClicked = {},
-                onClearLocation = {},
+                onBackClick = {},
+                onClear = {},
                 onSearchLocation = {},
                 onLocationSelected = {},
                 searching = false,
@@ -93,9 +93,9 @@ class LocationSearchBarTest {
             }
             LocationBar(
                 currentResults = items,
-                onBackClicked = {},
-                onClearLocation = {},
-                onSearchLocation = { querySearch ->
+                onBackClick = {},
+                onClear = {},
+                onSearchLocation = { _ ->
                     items = listOf()
                 },
                 onLocationSelected = {},
@@ -134,8 +134,8 @@ class LocationSearchBarTest {
 
             LocationBar(
                 currentResults = items,
-                onBackClicked = {},
-                onClearLocation = {},
+                onBackClick = {},
+                onClear = {},
                 onSearchLocation = {
                     items =
                         listOf(
@@ -184,8 +184,8 @@ class LocationSearchBarTest {
 
             LocationBar(
                 currentResults = items,
-                onBackClicked = {},
-                onClearLocation = {},
+                onBackClick = {},
+                onClear = {},
                 onSearchLocation = {
                     items =
                         listOf(

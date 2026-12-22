@@ -275,9 +275,9 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSing
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$FullScreenDialogKt {
 	public static final field INSTANCE Lorg/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$FullScreenDialogKt;
 	public fun <init> ()V
-	public final fun getLambda$-1010292896$designsystem ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-410296985$designsystem ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1201080849$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-175023447$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-775019358$designsystem ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1436354387$designsystem ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$FullScreenImageKt {
@@ -333,10 +333,10 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSing
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$InputDialogKt {
 	public static final field INSTANCE Lorg/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$InputDialogKt;
 	public fun <init> ()V
-	public final fun getLambda$-1788148640$designsystem ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1516100645$designsystem ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$284426883$designsystem ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$863232$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1152738816$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-869175165$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1353216608$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$362498597$designsystem ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$InputDropDownKt {
@@ -444,13 +444,13 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSing
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$LocationSearchBarKt {
 	public static final field INSTANCE Lorg/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$LocationSearchBarKt;
 	public fun <init> ()V
-	public final fun getLambda$-1417770987$designsystem ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-158063942$designsystem ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1881876439$designsystem ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-202647119$designsystem ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-581716451$designsystem ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$1470664333$designsystem ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$688961654$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1616303078$designsystem ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1655525053$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1655988194$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$2077902825$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$2112665838$designsystem ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$594362202$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$85942918$designsystem ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$OptionsBottomSheetKt {
@@ -469,9 +469,9 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSing
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$SearchBarKt {
 	public static final field INSTANCE Lorg/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$SearchBarKt;
 	public fun <init> ()V
-	public final fun getLambda$-1301496135$designsystem ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1664744109$designsystem ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$294094300$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-620476627$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-983724601$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$975113808$designsystem ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$SectionsKt {
@@ -673,7 +673,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/InputDateTimeK
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InputDialogKt {
-	public static final fun InputDialog (Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun InputDialog (Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InputDropDownKt {
@@ -952,9 +952,9 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/ListCardTitleM
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/LocationSearchBarKt {
-	public static final fun LocationBar (Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/SearchBarMode;Lorg/hisp/dhis/mobile/ui/designsystem/component/OnSearchAction;ZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
-	public static final fun LocationItem (Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/model/LocationItemModel;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
-	public static final fun LocationItemIcon-1wkBAMs (Landroidx/compose/ui/graphics/vector/ImageVector;JJLandroidx/compose/runtime/Composer;I)V
+	public static final fun LocationBar (Ljava/util/List;ZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/SearchBarMode;Lorg/hisp/dhis/mobile/ui/designsystem/component/OnSearchAction;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun LocationItem (Lorg/hisp/dhis/mobile/ui/designsystem/component/model/LocationItemModel;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun LocationItemIcon-eopBjH0 (Landroidx/compose/ui/graphics/vector/ImageVector;JJLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/MetadataAvatarKt {
@@ -1146,7 +1146,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/RadioButtonKt 
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/SearchBarKt {
-	public static final fun SearchBar (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/focus/FocusRequester;Landroidx/compose/runtime/Composer;II)V
+	public static final fun SearchBar (Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lorg/hisp/dhis/mobile/ui/designsystem/component/InputShellState;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/focus/FocusRequester;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/SearchBarMode : java/lang/Enum {
@@ -1267,9 +1267,9 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/TimeUnitValues
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/TopBarKt {
-	public static final fun TopBar (Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/TopBarType;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;Landroidx/compose/material3/TopAppBarColors;Landroidx/compose/runtime/Composer;II)V
-	public static final fun TopBarActionIcon-sW7UJKQ (Landroidx/compose/ui/graphics/vector/ImageVector;JLjava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
-	public static final fun TopBarDropdownMenuIcon-3J-VO9M (JLkotlin/jvm/functions/Function4;Landroidx/compose/runtime/Composer;II)V
+	public static final fun TopBar (Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/TopBarType;Landroidx/compose/material3/TopAppBarColors;Landroidx/compose/runtime/Composer;II)V
+	public static final fun TopBarActionIcon-uDo3WH8 (Landroidx/compose/ui/graphics/vector/ImageVector;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;JLjava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun TopBarDropdownMenuIcon-3IgeMak (Landroidx/compose/ui/Modifier;JLkotlin/jvm/functions/Function4;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/TopBarType : java/lang/Enum {
@@ -1302,7 +1302,6 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/UploadState : 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/VerticalTabsDefaults {
 	public static final field $stable I
 	public static final field INSTANCE Lorg/hisp/dhis/mobile/ui/designsystem/component/VerticalTabsDefaults;
-	public final fun Indicator-fG1BIFo (Landroidx/compose/ui/Modifier;FFJFLandroidx/compose/runtime/Composer;I)V
 	public final fun backgroundColor-XeAY9LY (Lorg/hisp/dhis/mobile/ui/designsystem/component/model/TabColorStyle;Landroidx/compose/runtime/Composer;I)J
 	public final fun getBackgroundColor (Landroidx/compose/runtime/Composer;I)J
 	public final fun getBackgroundColorVariant (Landroidx/compose/runtime/Composer;I)J
@@ -1321,7 +1320,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/VerticalTabsDe
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/VerticalTabsKt {
-	public static final fun VerticalTabs (Landroidx/compose/ui/Modifier;Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/model/TabStyle;Lorg/hisp/dhis/mobile/ui/designsystem/component/model/TabColorStyle;ILandroidx/compose/ui/graphics/Shape;Lkotlin/jvm/functions/Function1;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/runtime/Composer;II)V
+	public static final fun VerticalTabs (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/model/TabStyle;Lorg/hisp/dhis/mobile/ui/designsystem/component/model/TabColorStyle;ILandroidx/compose/ui/graphics/Shape;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/internal/image/ImageProviderKt {
@@ -1385,7 +1384,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/layout/TwoPane
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/menu/DropDownMenuKt {
-	public static final fun DropDownMenu-4kj-_NE (Landroidx/compose/ui/Modifier;Ljava/util/List;ZJLjava/lang/Integer;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun DropDownMenu-wXjn5To (Ljava/util/List;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;ZJLjava/lang/Integer;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/menu/MenuItemData {
@@ -1416,7 +1415,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/menu/MenuItemD
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/menu/MenuItemKt {
-	public static final fun MenuItem (Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/menu/MenuItemData;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun MenuItem (Lorg/hisp/dhis/mobile/ui/designsystem/component/menu/MenuItemData;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/menu/MenuItemState : java/lang/Enum {
@@ -1885,7 +1884,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/navigationBar/
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/navigationBar/NavigationBarKt {
-	public static final fun NavigationBar (Landroidx/compose/ui/Modifier;Ljava/util/List;Ljava/lang/Integer;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun NavigationBar (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ljava/lang/Integer;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/parameter/ParameterInputStyle : org/hisp/dhis/mobile/ui/designsystem/component/InputStyle$CustomInputStyle {
@@ -1898,7 +1897,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/parameter/Para
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/parameter/ParameterSelectorKt {
-	public static final fun ParameterSelectorItem (Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/parameter/model/ParameterSelectorItemModel;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ParameterSelectorItem (Lorg/hisp/dhis/mobile/ui/designsystem/component/parameter/model/ParameterSelectorItemModel;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/parameter/model/ComposableSingletons$ParameterSelectorItemModelKt {
@@ -2541,7 +2540,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/table/model/Va
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/table/ui/DataTableKt {
-	public static final fun DataTable (Ljava/util/List;Lorg/hisp/dhis/mobile/ui/designsystem/component/table/ui/TableSelection;Lorg/hisp/dhis/mobile/ui/designsystem/component/table/actions/TableInteractions;Lorg/hisp/dhis/mobile/ui/designsystem/component/table/actions/TableResizeActions;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/foundation/layout/PaddingValues;ZLandroidx/compose/runtime/Composer;II)V
+	public static final fun DataTable (Ljava/util/List;Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/table/ui/TableSelection;Lorg/hisp/dhis/mobile/ui/designsystem/component/table/actions/TableInteractions;Lorg/hisp/dhis/mobile/ui/designsystem/component/table/actions/TableResizeActions;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/foundation/layout/PaddingValues;ZLandroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/table/ui/TableColors {
@@ -2796,15 +2795,15 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/table/ui/Table
 public final class org/hisp/dhis/mobile/ui/designsystem/component/table/ui/internal/ComposableSingletons$TableHeaderRowKt {
 	public static final field INSTANCE Lorg/hisp/dhis/mobile/ui/designsystem/component/table/ui/internal/ComposableSingletons$TableHeaderRowKt;
 	public fun <init> ()V
-	public final fun getLambda$913635056$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1066917080$designsystem ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/table/ui/internal/ComposableSingletons$TableKt {
 	public static final field INSTANCE Lorg/hisp/dhis/mobile/ui/designsystem/component/table/ui/internal/ComposableSingletons$TableKt;
 	public fun <init> ()V
-	public final fun getLambda$1744583982$designsystem ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-2065084687$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-27990875$designsystem ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda$516789306$designsystem ()Lkotlin/jvm/functions/Function4;
-	public final fun getLambda$653577570$designsystem ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/table/ui/semantics/TableSemanticsKt {

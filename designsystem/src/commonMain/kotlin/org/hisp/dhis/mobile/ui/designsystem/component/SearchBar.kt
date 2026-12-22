@@ -66,13 +66,13 @@ import org.jetbrains.compose.resources.stringResource
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SearchBar(
+    modifier: Modifier = Modifier,
     text: String = "",
     placeHolderText: String = provideStringResource("search"),
     onActiveChange: (Boolean) -> Unit = {},
     onSearch: (String) -> Unit = {},
     onQueryChange: (String) -> Unit = {},
     state: InputShellState = InputShellState.FOCUSED,
-    modifier: Modifier = Modifier,
     leadingIcon: @Composable (() -> Unit)? = null,
     focusRequester: FocusRequester = remember { FocusRequester() },
 ) {

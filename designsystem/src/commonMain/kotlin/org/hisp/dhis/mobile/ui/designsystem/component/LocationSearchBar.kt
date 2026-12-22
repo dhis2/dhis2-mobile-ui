@@ -56,7 +56,6 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.DHIS2SCustomTextStyles
 import org.hisp.dhis.mobile.ui.designsystem.theme.DHIS2Theme
 import org.hisp.dhis.mobile.ui.designsystem.theme.Shape
 import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing
-import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing.Spacing16
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -82,26 +81,28 @@ enum class OnSearchAction {
 /**
  * DHIS2 Location Bar.
  * @param currentResults: the available location items to display before/after search.
- * @param mode: the initial mode for the composable.
- * @param searchAction: How the search result selection is carried out.
  * @param searching: whether the search is currently in progress.
- * @param onBackClicked: callback for when the back button is clicked.
- * @param onClearLocation: callback for when the clear location button is clicked.
+ * @param onBackClick: callback for when the back button is clicked.
+ * @param onClear: callback for when the clear location button is clicked.
  * @param onSearchLocation: callback for when the search location button is clicked.
  * @param onLocationSelected: callback for when a location item is selected.
- * @param onModeChanged: optional callback for when the mode is changed.
+ * @param modifier: optional modifier.
+ * @param mode: the initial mode for the composable.
+ * @param searchAction: How the search result selection is carried out.
+ * @param onModeChange: optional callback for when the mode is changed.
  */
 @Composable
 fun LocationBar(
     currentResults: List<LocationItemModel>,
-    mode: SearchBarMode = SearchBarMode.BUTTON,
-    searchAction: OnSearchAction = OnSearchAction.Default,
     searching: Boolean,
-    onBackClicked: () -> Unit,
-    onClearLocation: () -> Unit,
+    onBackClick: () -> Unit,
+    onClear: () -> Unit,
     onSearchLocation: (query: String) -> Unit,
     onLocationSelected: (LocationItemModel) -> Unit,
-    onModeChanged: (currentMode: SearchBarMode) -> Unit = {},
+    modifier: Modifier = Modifier,
+    mode: SearchBarMode = SearchBarMode.BUTTON,
+    searchAction: OnSearchAction = OnSearchAction.Default,
+    onModeChange: (currentMode: SearchBarMode) -> Unit = {},
 ) {
     var currentMode by remember { mutableStateOf(mode) }
     var currentSearch: String by remember { mutableStateOf("") }
@@ -113,7 +114,7 @@ fun LocationBar(
     }
 
     LaunchedEffect(currentMode) {
-        onModeChanged(currentMode)
+        onModeChange(currentMode)
     }
 
     LaunchedEffect(searchAction, currentResults) {
@@ -130,11 +131,12 @@ fun LocationBar(
     when (currentMode) {
         SearchBarMode.BUTTON ->
             LocationSearchBarButton(
+                modifier = modifier,
                 currentSearch = currentSearch,
-                onBackClicked = onBackClicked,
-                onClearLocation = {
+                onBackClick = onBackClick,
+                onClear = {
                     currentSearch = ""
-                    onClearLocation()
+                    onClear()
                 },
                 onClick = {
                     currentMode = SearchBarMode.SEARCH
@@ -143,6 +145,7 @@ fun LocationBar(
 
         SearchBarMode.SEARCH ->
             LocationSearchBar(
+                modifier = modifier,
                 currentSearch = currentSearch,
                 currentResults = currentResults,
                 activeSearching = searching,
@@ -150,10 +153,10 @@ fun LocationBar(
                     currentSearch = it
                     onSearchLocation(currentSearch)
                 },
-                onBackClicked = {
+                onBackClick = {
                     currentMode = SearchBarMode.BUTTON
                 },
-                onSearch = { searchQuery ->
+                onSearch = { _ ->
                     currentMode = SearchBarMode.BUTTON
                 },
                 onLocationSelected = {
@@ -168,14 +171,15 @@ fun LocationBar(
 
 @Composable
 private fun LocationSearchBarButton(
-    currentSearch: String = "",
-    onBackClicked: () -> Unit,
-    onClearLocation: () -> Unit,
+    onBackClick: () -> Unit,
+    onClear: () -> Unit,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    currentSearch: String = "",
 ) {
     Row(
         modifier =
-            Modifier
+            modifier
                 .testTag("SEARCH_BAR_BUTTON")
                 .fillMaxWidth()
                 .wrapContentHeight()
@@ -190,7 +194,7 @@ private fun LocationSearchBarButton(
     ) {
         IconButton(
             style = IconButtonStyle.STANDARD,
-            onClick = onBackClicked,
+            onClick = onBackClick,
             icon = {
                 Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = null)
             },
@@ -217,7 +221,7 @@ private fun LocationSearchBarButton(
         } else {
             IconButton(
                 style = IconButtonStyle.STANDARD,
-                onClick = onClearLocation,
+                onClick = onClear,
                 icon = {
                     Icon(imageVector = Icons.Outlined.Cancel, contentDescription = null)
                 },
@@ -228,13 +232,14 @@ private fun LocationSearchBarButton(
 
 @Composable
 private fun LocationSearchBar(
-    currentSearch: String = "",
     currentResults: List<LocationItemModel>,
     activeSearching: Boolean,
     onSearchChanged: (String) -> Unit,
     onSearch: (String) -> Unit,
-    onBackClicked: () -> Unit,
+    onBackClick: () -> Unit,
     onLocationSelected: (LocationItemModel) -> Unit,
+    modifier: Modifier = Modifier,
+    currentSearch: String = "",
 ) {
     val scrollState = rememberLazyListState()
     val focusRequester = remember { FocusRequester() }
@@ -243,7 +248,7 @@ private fun LocationSearchBar(
     var searching by remember(currentSearch) { mutableStateOf(false) }
 
     Column(
-        modifier = Modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize(),
         verticalArrangement = spacedBy(Spacing.Spacing16),
     ) {
         SearchBar(
@@ -255,7 +260,7 @@ private fun LocationSearchBar(
             leadingIcon = {
                 IconButton(
                     style = IconButtonStyle.STANDARD,
-                    onClick = onBackClicked,
+                    onClick = onBackClick,
                     icon = {
                         Icon(
                             imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
@@ -313,7 +318,7 @@ private fun LocationSearchBar(
                 HorizontalDivider(
                     thickness = 1.dp,
                     color = DHIS2Theme.extendedColors.outlineMedium,
-                    modifier = Modifier.padding(vertical = Spacing16),
+                    modifier = Modifier.padding(vertical = Spacing.Spacing16),
                 )
             }
 
@@ -334,7 +339,7 @@ private fun LocationSearchBar(
                                 contentDescription = null,
                             )
                         },
-                        onClick = onBackClicked,
+                        onClick = onBackClick,
                     )
                 }
             }
@@ -344,10 +349,10 @@ private fun LocationSearchBar(
 
 @Composable
 fun LocationItem(
-    modifier: Modifier = Modifier,
     locationItemModel: LocationItemModel,
     icon: @Composable () -> Unit,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Row(
         modifier =
@@ -422,16 +427,18 @@ private fun SearchResultLocationItem(
  * @param icon: the ImageVector to display as an icon.
  * @param tintedColor: the color to tint the icon with.
  * @param bgColor: the color for the background.
+ * @param modifier: optional modifier.
  */
 @Composable
 fun LocationItemIcon(
     icon: ImageVector,
     tintedColor: Color,
     bgColor: Color,
+    modifier: Modifier = Modifier,
 ) {
     Box(
         modifier =
-            Modifier
+            modifier
                 .size(Spacing.Spacing40)
                 .clip(Shape.Full)
                 .background(color = bgColor, shape = Shape.Full),

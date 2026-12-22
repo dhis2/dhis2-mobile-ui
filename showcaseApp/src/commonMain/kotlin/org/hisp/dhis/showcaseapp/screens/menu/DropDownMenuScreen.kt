@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.showcaseapp.screens.menu
 
 import androidx.compose.foundation.layout.Box
@@ -47,9 +45,9 @@ enum class EnrollmentMenuItem {
 
 @Composable
 fun DropDownMenuScreen() {
-    ColumnScreenContainer(Groups.MENU.label) {
+    ColumnScreenContainer(title = Groups.MENU.label) {
         ColumnComponentContainer(
-            "Enrollment dashboard menu",
+            subTitle = "Enrollment dashboard menu",
         ) {
             val enrollmentMenuItems by remember {
                 mutableStateOf(

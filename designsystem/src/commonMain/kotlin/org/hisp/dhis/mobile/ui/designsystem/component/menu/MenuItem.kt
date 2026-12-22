@@ -38,15 +38,15 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.hoverPointerIcon
 
 /**
  * DHIS2 [MenuItem] Used for dropdown menu.
- * @param modifier: allows a modifier to be passed externally.
  * @param menuItemData: manages the [MenuItemData]
  * @param onItemClick: callback to when menu item is clicked.
+ * @param modifier: allows a modifier to be passed externally.
  */
 @Composable
 fun <T> MenuItem(
-    modifier: Modifier = Modifier,
     menuItemData: MenuItemData<T>,
     onItemClick: (T) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val itemContainerBackground =
         when (menuItemData.state) {

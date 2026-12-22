@@ -27,20 +27,20 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing
 /**
  * Composable function to display the table corner.
  *
- * @param modifier The modifier to be applied to the layout.
  * @param tableCornerUiState The state of the table corner.
  * @param tableId The ID of the table.
  * @param onClick The action to be executed
+ * @param modifier The modifier to be applied to the layout.
  */
 @Composable
 internal fun TableCorner(
-    modifier: Modifier = Modifier,
     tableCornerUiState: TableCornerUiState,
     tableId: String,
     label: String?,
     rowColumnHeaders: Int,
     maxRowColumnHeaders: Int,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val isSelected = TableTheme.tableSelection.isCornerSelected(tableId)
     val config = TableTheme.configuration

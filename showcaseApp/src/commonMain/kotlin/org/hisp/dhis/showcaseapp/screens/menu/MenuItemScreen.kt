@@ -23,8 +23,8 @@ import org.hisp.dhis.showcaseapp.screens.Groups
 
 @Composable
 fun MenuItemScreen() {
-    ColumnScreenContainer(Groups.MENU.label) {
-        ColumnComponentContainer("Menu list item") {
+    ColumnScreenContainer(title = Groups.MENU.label) {
+        ColumnComponentContainer(subTitle = "Menu list item") {
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -49,7 +49,8 @@ fun MenuItemScreen() {
                                         icon = Icons.AutoMirrored.Outlined.ArrowRight,
                                     ),
                             ),
-                    ) {}
+                        onItemClick = {},
+                    )
 
                     MenuItem(
                         modifier = Modifier.weight(1f),
@@ -69,7 +70,8 @@ fun MenuItemScreen() {
                                         icon = Icons.AutoMirrored.Outlined.ArrowRight,
                                     ),
                             ),
-                    ) {}
+                        onItemClick = {},
+                    )
                 }
 
                 Row(
@@ -93,7 +95,8 @@ fun MenuItemScreen() {
                                         icon = Icons.AutoMirrored.Outlined.ArrowRight,
                                     ),
                             ),
-                    ) {}
+                        onItemClick = {},
+                    )
 
                     MenuItem(
                         modifier = Modifier.weight(1f),
@@ -114,7 +117,8 @@ fun MenuItemScreen() {
                                         icon = Icons.AutoMirrored.Outlined.ArrowRight,
                                     ),
                             ),
-                    ) {}
+                        onItemClick = {},
+                    )
                 }
 
                 Row(
@@ -138,7 +142,8 @@ fun MenuItemScreen() {
                                         icon = Icons.AutoMirrored.Outlined.ArrowRight,
                                     ),
                             ),
-                    ) {}
+                        onItemClick = {},
+                    )
 
                     MenuItem(
                         modifier = Modifier.weight(1f),
@@ -159,19 +164,21 @@ fun MenuItemScreen() {
                                         icon = Icons.AutoMirrored.Outlined.ArrowRight,
                                     ),
                             ),
-                    ) {}
+                        onItemClick = {},
+                    )
                 }
             }
         }
 
-        ColumnComponentContainer("Menu item with leading element variations") {
+        ColumnComponentContainer(subTitle = "Menu item with leading element variations") {
             MenuItem(
                 menuItemData =
                     MenuItemData(
                         id = "menu_item",
                         label = "No Leading Element",
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -180,7 +187,8 @@ fun MenuItemScreen() {
                         label = "Indent Leading Element",
                         leadingElement = MenuLeadingElement.Indent,
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -192,7 +200,8 @@ fun MenuItemScreen() {
                                 icon = Icons.Outlined.Check,
                             ),
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -202,7 +211,8 @@ fun MenuItemScreen() {
                         leadingElement = MenuLeadingElement.Indent,
                         state = MenuItemState.SELECTED,
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -215,7 +225,8 @@ fun MenuItemScreen() {
                             ),
                         state = MenuItemState.SELECTED,
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -225,7 +236,8 @@ fun MenuItemScreen() {
                         leadingElement = MenuLeadingElement.Indent,
                         state = MenuItemState.DISABLED,
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -238,10 +250,11 @@ fun MenuItemScreen() {
                             ),
                         state = MenuItemState.DISABLED,
                     ),
-            ) {}
+                onItemClick = {},
+            )
         }
 
-        ColumnComponentContainer("Menu item with divider") {
+        ColumnComponentContainer(subTitle = "Menu item with divider") {
             MenuItem(
                 menuItemData =
                     MenuItemData(
@@ -249,10 +262,11 @@ fun MenuItemScreen() {
                         label = "Menu Item",
                         showDivider = true,
                     ),
-            ) {}
+                onItemClick = {},
+            )
         }
 
-        ColumnComponentContainer("Menu item with trailing element variations") {
+        ColumnComponentContainer(subTitle = "Menu item with trailing element variations") {
             MenuItem(
                 menuItemData =
                     MenuItemData(
@@ -263,7 +277,8 @@ fun MenuItemScreen() {
                                 icon = Icons.Outlined.Check,
                             ),
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -279,7 +294,8 @@ fun MenuItemScreen() {
                                 icon = Icons.AutoMirrored.Outlined.ArrowRight,
                             ),
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -295,7 +311,8 @@ fun MenuItemScreen() {
                                 text = "⌘C",
                             ),
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -312,7 +329,8 @@ fun MenuItemScreen() {
                                 icon = Icons.AutoMirrored.Outlined.ArrowRight,
                             ),
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -329,7 +347,8 @@ fun MenuItemScreen() {
                                 text = "⌘C",
                             ),
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -346,7 +365,8 @@ fun MenuItemScreen() {
                                 icon = Icons.AutoMirrored.Outlined.ArrowRight,
                             ),
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -363,10 +383,11 @@ fun MenuItemScreen() {
                                 text = "⌘C",
                             ),
                     ),
-            ) {}
+                onItemClick = {},
+            )
         }
 
-        ColumnComponentContainer("Alert Menu item with leading element variations") {
+        ColumnComponentContainer(subTitle = "Alert Menu item with leading element variations") {
             MenuItem(
                 menuItemData =
                     MenuItemData(
@@ -374,7 +395,8 @@ fun MenuItemScreen() {
                         label = "No Leading Element",
                         style = MenuItemStyle.ALERT,
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -384,7 +406,8 @@ fun MenuItemScreen() {
                         leadingElement = MenuLeadingElement.Indent,
                         style = MenuItemStyle.ALERT,
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -397,7 +420,8 @@ fun MenuItemScreen() {
                             ),
                         style = MenuItemStyle.ALERT,
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -408,7 +432,8 @@ fun MenuItemScreen() {
                         style = MenuItemStyle.ALERT,
                         state = MenuItemState.SELECTED,
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -422,7 +447,8 @@ fun MenuItemScreen() {
                         style = MenuItemStyle.ALERT,
                         state = MenuItemState.SELECTED,
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -433,7 +459,8 @@ fun MenuItemScreen() {
                         style = MenuItemStyle.ALERT,
                         state = MenuItemState.DISABLED,
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -447,10 +474,11 @@ fun MenuItemScreen() {
                         style = MenuItemStyle.ALERT,
                         state = MenuItemState.DISABLED,
                     ),
-            ) {}
+                onItemClick = {},
+            )
         }
 
-        ColumnComponentContainer("Alert Menu item with divider") {
+        ColumnComponentContainer(subTitle = "Alert Menu item with divider") {
             MenuItem(
                 menuItemData =
                     MenuItemData(
@@ -459,10 +487,11 @@ fun MenuItemScreen() {
                         showDivider = true,
                         style = MenuItemStyle.ALERT,
                     ),
-            ) {}
+                onItemClick = {},
+            )
         }
 
-        ColumnComponentContainer("Alert Menu item with trailing element variations") {
+        ColumnComponentContainer(subTitle = "Alert Menu item with trailing element variations") {
             MenuItem(
                 menuItemData =
                     MenuItemData(
@@ -474,7 +503,8 @@ fun MenuItemScreen() {
                                 icon = Icons.Outlined.Check,
                             ),
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -491,7 +521,8 @@ fun MenuItemScreen() {
                                 icon = Icons.AutoMirrored.Outlined.ArrowRight,
                             ),
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -508,7 +539,8 @@ fun MenuItemScreen() {
                                 text = "⌘C",
                             ),
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -526,7 +558,8 @@ fun MenuItemScreen() {
                                 icon = Icons.AutoMirrored.Outlined.ArrowRight,
                             ),
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -544,7 +577,8 @@ fun MenuItemScreen() {
                                 text = "⌘C",
                             ),
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -562,7 +596,8 @@ fun MenuItemScreen() {
                                 icon = Icons.AutoMirrored.Outlined.ArrowRight,
                             ),
                     ),
-            ) {}
+                onItemClick = {},
+            )
 
             MenuItem(
                 menuItemData =
@@ -580,7 +615,8 @@ fun MenuItemScreen() {
                                 text = "⌘C",
                             ),
                     ),
-            ) {}
+                onItemClick = {},
+            )
         }
     }
 }
