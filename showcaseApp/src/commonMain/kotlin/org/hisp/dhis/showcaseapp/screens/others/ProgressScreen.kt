@@ -13,7 +13,7 @@ import org.hisp.dhis.mobile.ui.designsystem.component.RowComponentContainer
 @Composable
 internal fun ProgressScreen() {
     ColumnScreenContainer(title = "Progress Indicator component") {
-        ColumnComponentContainer("Linear indicator") {
+        ColumnComponentContainer(subTitle = "Linear indicator") {
             ProgressIndicator(
                 progress = 0.25f,
                 type = ProgressIndicatorType.LINEAR,
@@ -40,7 +40,7 @@ internal fun ProgressScreen() {
             )
         }
 
-        ColumnComponentContainer("Linear indicator - Error") {
+        ColumnComponentContainer(subTitle = "Linear indicator - Error") {
             ProgressIndicator(
                 progress = 0.70f,
                 type = ProgressIndicatorType.LINEAR,
@@ -52,7 +52,7 @@ internal fun ProgressScreen() {
             )
         }
 
-        ColumnComponentContainer("Circular indicator") {
+        ColumnComponentContainer(subTitle = "Circular indicator") {
             RowComponentContainer {
                 ProgressIndicator(
                     progress = 0.25f,
@@ -118,7 +118,7 @@ internal fun ProgressScreen() {
             )
         }
 
-        ColumnComponentContainer("Circular indicator - Error") {
+        ColumnComponentContainer(subTitle = "Circular indicator - Error") {
             RowComponentContainer {
                 ProgressIndicator(
                     progress = 0.70f,

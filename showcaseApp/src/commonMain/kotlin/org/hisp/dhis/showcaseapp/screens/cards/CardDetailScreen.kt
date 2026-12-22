@@ -9,7 +9,7 @@ import org.hisp.dhis.showcaseapp.screens.previews.teiDetailList
 @Composable
 fun CardDetailScreen() {
     ColumnScreenContainer(title = Cards.CARD_DETAIL.label) {
-        ColumnComponentContainer("Card Detail") {
+        ColumnComponentContainer(subTitle = "Card Detail") {
             CardDetail(
                 avatar = null,
                 title = "Narayan Khanna, M, 32",

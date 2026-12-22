@@ -12,10 +12,10 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/AdditionalInfo
 	public final fun copy-pO7O5F0 (Lkotlin/jvm/functions/Function2;Ljava/lang/String;Ljava/lang/String;ZLandroidx/compose/ui/graphics/Color;ZLkotlin/jvm/functions/Function0;)Lorg/hisp/dhis/mobile/ui/designsystem/component/AdditionalInfoItem;
 	public static synthetic fun copy-pO7O5F0$default (Lorg/hisp/dhis/mobile/ui/designsystem/component/AdditionalInfoItem;Lkotlin/jvm/functions/Function2;Ljava/lang/String;Ljava/lang/String;ZLandroidx/compose/ui/graphics/Color;ZLkotlin/jvm/functions/Function0;ILjava/lang/Object;)Lorg/hisp/dhis/mobile/ui/designsystem/component/AdditionalInfoItem;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getAction ()Lkotlin/jvm/functions/Function0;
 	public final fun getColor-QN2ZGVo ()Landroidx/compose/ui/graphics/Color;
 	public final fun getIcon ()Lkotlin/jvm/functions/Function2;
 	public final fun getKey ()Ljava/lang/String;
+	public final fun getOnClick ()Lkotlin/jvm/functions/Function0;
 	public final fun getTruncate ()Z
 	public final fun getValue ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -145,7 +145,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/BarcodeBlockKt
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/BaseCardKt {
-	public static final fun ExpandableItemColumn-vz2T9sI (Landroidx/compose/ui/Modifier;Ljava/util/List;FFLkotlin/jvm/functions/Function5;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ExpandableItemColumn-vz2T9sI (Ljava/util/List;Landroidx/compose/ui/Modifier;FFLkotlin/jvm/functions/Function5;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/BottomSheetKt {
@@ -275,9 +275,9 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSing
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$FullScreenDialogKt {
 	public static final field INSTANCE Lorg/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$FullScreenDialogKt;
 	public fun <init> ()V
-	public final fun getLambda$-175023447$designsystem ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-775019358$designsystem ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$1436354387$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-20473983$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-620469894$designsystem ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1590903851$designsystem ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$FullScreenImageKt {
@@ -438,7 +438,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSing
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$ListCardKt {
 	public static final field INSTANCE Lorg/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$ListCardKt;
 	public fun <init> ()V
-	public final fun getLambda$-398427687$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-627252379$designsystem ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$LocationSearchBarKt {
@@ -477,14 +477,14 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSing
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$SectionsKt {
 	public static final field INSTANCE Lorg/hisp/dhis/mobile/ui/designsystem/component/ComposableSingletons$SectionsKt;
 	public fun <init> ()V
-	public final fun getLambda$-1309942291$designsystem ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1925099835$designsystem ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ContainerKt {
-	public static final fun ColumnComponentContainer (Ljava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
-	public static final fun ColumnScreenContainer (Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/layout/Arrangement$Vertical;Landroidx/compose/ui/Alignment$Horizontal;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
-	public static final fun FadingRowComponentContainer (Ljava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
-	public static final fun RowComponentContainer (Ljava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ColumnComponentContainer (Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ColumnScreenContainer (Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/foundation/layout/Arrangement$Vertical;Landroidx/compose/ui/Alignment$Horizontal;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun FadingRowComponentContainer (Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun RowComponentContainer (Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/Coordinates {
@@ -554,7 +554,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/FilterChipKt {
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/FullScreenDialogKt {
-	public static final fun FullScreenDialog (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun FullScreenDialog (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/FullScreenImageKt {
@@ -636,12 +636,12 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/IndicatorKt {
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InfoBarKt {
-	public static final fun InfoBar-FAJjwEA (Landroidx/compose/ui/Modifier;Ljava/lang/String;JLjava/lang/String;JLkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
-	public static final fun InfoBar-Y0xEhic (Landroidx/compose/ui/Modifier;Ljava/lang/String;JJZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun InfoBar-gg3fqwA (Ljava/lang/String;JLjava/lang/String;JLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun InfoBar-qi6gXK8 (Ljava/lang/String;JJLandroidx/compose/ui/Modifier;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InfoCardKt {
-	public static final fun InfoCard (Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/state/ListCardState;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun InfoCard (Lorg/hisp/dhis/mobile/ui/designsystem/component/state/ListCardState;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/InputAgeKt {
@@ -925,9 +925,9 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/ListCardDescri
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ListCardKt {
-	public static final fun CardDetail (Lkotlin/jvm/functions/Function2;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function2;Ljava/lang/String;Ljava/lang/String;ZLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
-	public static final fun ListCard (Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/state/ListCardState;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
-	public static final fun VerticalInfoListCard (Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/state/ListCardState;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CardDetail (Ljava/lang/String;Ljava/util/List;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Ljava/lang/String;Ljava/lang/String;ZLandroidx/compose/runtime/Composer;II)V
+	public static final fun ListCard (Lorg/hisp/dhis/mobile/ui/designsystem/component/state/ListCardState;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun VerticalInfoListCard (Lorg/hisp/dhis/mobile/ui/designsystem/component/state/ListCardState;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ListCardTitleModel {
@@ -1105,7 +1105,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/Orientation : 
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ProgressIndicatorKt {
-	public static final fun ProgressIndicator (Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/ProgressIndicatorType;Ljava/lang/Float;ZLandroidx/compose/runtime/Composer;II)V
+	public static final fun ProgressIndicator (Lorg/hisp/dhis/mobile/ui/designsystem/component/ProgressIndicatorType;Landroidx/compose/ui/Modifier;Ljava/lang/Float;ZLandroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/ProgressIndicatorType : java/lang/Enum {
@@ -1169,7 +1169,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/SectionState :
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/SectionsKt {
-	public static final fun Section (Landroidx/compose/ui/Modifier;ZLjava/lang/String;Ljava/lang/String;IILorg/hisp/dhis/mobile/ui/designsystem/component/SectionState;ILjava/lang/String;ILjava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;III)V
+	public static final fun Section (Ljava/lang/String;Ljava/lang/String;IILorg/hisp/dhis/mobile/ui/designsystem/component/SectionState;IILkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLjava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;III)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/SelectableDates {
@@ -1380,7 +1380,7 @@ public final class org/hisp/dhis/mobile/ui/designsystem/component/layout/TwoPane
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/layout/TwoPaneLayoutKt {
-	public static final fun TwoPaneLayout (Landroidx/compose/ui/Modifier;Lorg/hisp/dhis/mobile/ui/designsystem/component/layout/TwoPaneConfig;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun TwoPaneLayout (Lorg/hisp/dhis/mobile/ui/designsystem/component/layout/TwoPaneConfig;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class org/hisp/dhis/mobile/ui/designsystem/component/menu/DropDownMenuKt {

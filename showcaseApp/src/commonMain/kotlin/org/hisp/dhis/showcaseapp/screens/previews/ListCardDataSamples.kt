@@ -72,7 +72,7 @@ val teiDetailList =
                 )
             },
             color = SurfaceColor.Primary,
-            action = {},
+            onClick = {},
         ),
         AdditionalInfoItem(key = LOREM_MEDIUM, value = LOREM),
         AdditionalInfoItem(key = "Enrolled in", value = "PHC Blueberry"),
@@ -82,7 +82,7 @@ val teiDetailList =
             value =
                 "Tuberculosis, Nutrition, " +
                     "Assistance Program, Malaria Diagnosis",
-            action = {},
+            onClick = {},
             color = SurfaceColor.Primary,
         ),
     )

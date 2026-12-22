@@ -113,7 +113,7 @@ fun InputImageScreen() {
             )
         }
 
-        ColumnComponentContainer("Image Block with share action only") {
+        ColumnComponentContainer(subTitle = "Image Block with share action only") {
             val sampleImage4 = provideSampleImage()
             ImageBlock(
                 title = "Label",

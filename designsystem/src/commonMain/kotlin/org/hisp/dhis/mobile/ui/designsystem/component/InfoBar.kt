@@ -25,19 +25,19 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing
 /**
  * DHIS2 InfoBar.
  * InfoBars provide brief messages about app status.
- * @param modifier: optional modifier.
  * @param text: main text to be displayed within the item.
  * @param textColor: text color.
  * @param backgroundColor: background color.
- * @param icon: the icon to be displayed before the text.
+ * @param modifier: optional modifier.
  * @param displayProgress: whether to display a progress indicator on the top-end corner.
+ * @param icon: the icon to be displayed before the text.
  */
 @Composable
 fun InfoBar(
-    modifier: Modifier = Modifier,
     text: String,
     textColor: Color,
     backgroundColor: Color,
+    modifier: Modifier = Modifier,
     displayProgress: Boolean = false,
     icon: @Composable (() -> Unit)? = null,
 ) {
@@ -55,23 +55,23 @@ fun InfoBar(
 /**
  * DHIS2 InfoBar.
  * InfoBars provide brief messages about app status and provides an action button.
- * @param modifier: optional modifier.
  * @param text: main text to be displayed within the item.
  * @param textColor: text color.
- * @param backgroundColor: background color.
- * @param icon: the icon to be displayed before the text.
  * @param actionText: the text to be used for action button.
+ * @param backgroundColor: background color.
  * @param onActionClick: callback for the action button.
+ * @param modifier: optional modifier.
+ * @param icon: the icon to be displayed before the text.
  */
 @Composable
 fun InfoBar(
-    modifier: Modifier = Modifier,
     text: String,
     textColor: Color,
     actionText: String,
     backgroundColor: Color,
-    icon: @Composable (() -> Unit)? = null,
     onActionClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    icon: @Composable (() -> Unit)? = null,
 ) {
     BasicInfoBar(
         modifier = modifier,

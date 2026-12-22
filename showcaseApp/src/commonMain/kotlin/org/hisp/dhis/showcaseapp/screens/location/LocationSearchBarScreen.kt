@@ -48,7 +48,7 @@ fun LocationSearchBarScreen(
             itemList = defaultLocationItems
             currentScreen.value = getCurrentScreen(it.label)
         },
-        onResetButtonClicked = {
+        onClear = {
             itemList = defaultLocationItems
             currentScreen.value = LocationSearchBarOptions.DEFAULT_BEHAVIOUR
         },

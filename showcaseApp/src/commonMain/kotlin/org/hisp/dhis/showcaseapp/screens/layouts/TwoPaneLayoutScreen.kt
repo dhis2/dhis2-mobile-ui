@@ -19,9 +19,9 @@ import org.hisp.dhis.showcaseapp.screens.Groups
 
 @Composable
 fun TwoPaneLayoutScreen() {
-    ColumnScreenContainer(Groups.TWO_PANE_LAYOUT.label) {
+    ColumnScreenContainer(title = Groups.TWO_PANE_LAYOUT.label) {
         ColumnComponentContainer(
-            "Primary pane 70% of the screen",
+            subTitle = "Primary pane 70% of the screen",
         ) {
             TwoPaneLayout(
                 modifier = Modifier.fillMaxWidth().height(300.dp),
@@ -35,7 +35,7 @@ fun TwoPaneLayoutScreen() {
             )
         }
         ColumnComponentContainer(
-            "Primary pane fixed 200 dp width",
+            subTitle = "Primary pane fixed 200 dp width",
         ) {
             TwoPaneLayout(
                 modifier = Modifier.fillMaxWidth().height(300.dp),
@@ -49,7 +49,7 @@ fun TwoPaneLayoutScreen() {
             )
         }
         ColumnComponentContainer(
-            "Secondary pane fixed 100 dp width",
+            subTitle = "Secondary pane fixed 100 dp width",
         ) {
             TwoPaneLayout(
                 modifier = Modifier.fillMaxWidth().height(300.dp),

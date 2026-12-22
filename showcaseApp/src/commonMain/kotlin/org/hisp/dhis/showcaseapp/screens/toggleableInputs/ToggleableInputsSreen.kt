@@ -21,7 +21,7 @@ fun ToggleableInputsScreen(imageBitmapLoader: (() -> ImageBitmap)?) {
     GroupComponentDropDown(
         dropdownItems = screenDropdownItemList.toList(),
         onItemSelected = { currentScreen.value = getCurrentScreen(it.label) },
-        onResetButtonClicked = { currentScreen.value = ToggleableInputs.NO_COMPONENT_SELECTED },
+        onClear = { currentScreen.value = ToggleableInputs.NO_COMPONENT_SELECTED },
         selectedItem = DropdownItem(currentScreen.value.label),
     )
     when (currentScreen.value) {

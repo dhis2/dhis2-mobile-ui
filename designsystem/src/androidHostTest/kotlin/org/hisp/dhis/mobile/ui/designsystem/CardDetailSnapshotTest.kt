@@ -33,7 +33,7 @@ class CardDetailSnapshotTest {
                     )
                 },
                 color = DHIS2Theme.colorScheme.primary,
-                action = {},
+                onClick = {},
             ),
             AdditionalInfoItem(key = lorem, value = lorem),
             AdditionalInfoItem(
@@ -50,7 +50,7 @@ class CardDetailSnapshotTest {
                 value =
                     "Tuberculosis, Nutrition, " +
                         "Assistance Program, Malaria Diagnosis",
-                action = {},
+                onClick = {},
                 color = DHIS2Theme.colorScheme.primary,
                 isConstantItem = true,
             ),
@@ -59,7 +59,7 @@ class CardDetailSnapshotTest {
                 value =
                     "Tuberculosis, Nutrition, " +
                         "Assistance Program, Malaria Diagnosis",
-                action = {},
+                onClick = {},
                 color = DHIS2Theme.colorScheme.primary,
             ),
         )

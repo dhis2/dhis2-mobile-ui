@@ -19,7 +19,7 @@ import org.hisp.dhis.showcaseapp.screens.previews.LOREM_SHORT
 @Composable
 fun SectionScreen() {
     ColumnScreenContainer(title = "Section Header component") {
-        ColumnComponentContainer("Collapsible header") {
+        ColumnComponentContainer(subTitle = "Collapsible header") {
             Section(
                 title = "Section title",
                 description = null,
@@ -82,7 +82,7 @@ fun SectionScreen() {
             )
         }
 
-        ColumnComponentContainer("Flat header") {
+        ColumnComponentContainer(subTitle = "Flat header") {
             Section(
                 title = "Section title",
                 description = null,

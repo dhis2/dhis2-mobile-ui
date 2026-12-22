@@ -16,10 +16,10 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.iconCardShadow
 
 @Composable
 internal fun IconCard(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     enabled: Boolean = true,
     selected: Boolean = false,
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val cardShadowColor =

@@ -5,7 +5,6 @@ import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -57,10 +56,8 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing.Spacing4
 import org.hisp.dhis.mobile.ui.designsystem.theme.dropShadow
 import org.hisp.dhis.mobile.ui.designsystem.theme.hoverPointerIcon
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun BaseCard(
-    modifier: Modifier = Modifier,
     showShadow: Boolean,
     onCardClick: (() -> Unit)?,
     paddingValues: PaddingValues,
@@ -69,6 +66,7 @@ internal fun BaseCard(
     onSizeChanged: ((IntSize) -> Unit)?,
     selectionMode: SelectionState,
     onCardSelected: (() -> Unit)?,
+    modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
@@ -126,8 +124,8 @@ internal fun BaseCard(
 
 @Composable
 fun <T> ExpandableItemColumn(
-    modifier: Modifier = Modifier,
     itemList: List<T>,
+    modifier: Modifier = Modifier,
     itemSpacing: Dp = Spacing16,
     contentPadding: Dp = Spacing16,
     itemLayout: @Composable (T, itemVerticalPadding: Dp, onSizeChanged: (IntSize) -> Unit) -> Unit,

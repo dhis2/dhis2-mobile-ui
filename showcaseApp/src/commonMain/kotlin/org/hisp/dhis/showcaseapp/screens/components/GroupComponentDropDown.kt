@@ -14,7 +14,7 @@ fun GroupComponentDropDown(
     modifier: Modifier = Modifier,
     dropdownItems: List<DropdownItem>,
     onItemSelected: (DropdownItem) -> Unit,
-    onResetButtonClicked: () -> Unit,
+    onClear: () -> Unit,
     selectedItem: DropdownItem? = null,
 ) {
     InputDropDown(
@@ -24,7 +24,7 @@ fun GroupComponentDropDown(
         onSearchOption = {},
         fetchItem = { index -> dropdownItems[index] },
         onItemSelected = { _, item -> onItemSelected(item) },
-        onClear = onResetButtonClicked,
+        onClear = onClear,
         selectedItem = selectedItem,
         state = InputShellState.UNFOCUSED,
         useDropDown = false,
