@@ -129,9 +129,10 @@ fun <T> ImageBlock(
                             contentDescription = stringResource(if (shareOnly) Res.string.share else Res.string.download),
                         )
                     },
-                ) {
-                    if (shareOnly) onShareButtonClick() else onDownloadButtonClick()
-                }
+                    onClick = {
+                        if (shareOnly) onShareButtonClick() else onDownloadButtonClick()
+                    },
+                )
             }
         }
     }

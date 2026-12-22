@@ -77,8 +77,8 @@ internal fun InputShellLabelText(
 @Composable
 internal fun LegendDescriptionRangeText(
     text: String,
-    textColor: Color = DHIS2Theme.extendedColors.onSurfaceLight,
     modifier: Modifier = Modifier,
+    textColor: Color = DHIS2Theme.extendedColors.onSurfaceLight,
 ) {
     Text(
         text,
@@ -92,8 +92,8 @@ internal fun LegendDescriptionRangeText(
 @Composable
 fun Title(
     text: String,
-    textColor: Color = DHIS2Theme.colorScheme.onSurface,
     modifier: Modifier = Modifier,
+    textColor: Color = DHIS2Theme.colorScheme.onSurface,
 ) {
     Text(
         text,
@@ -107,8 +107,8 @@ fun Title(
 @Composable
 fun SubTitle(
     text: String,
-    textColor: Color = DHIS2Theme.colorScheme.onSurface,
     modifier: Modifier = Modifier,
+    textColor: Color = DHIS2Theme.colorScheme.onSurface,
 ) {
     Text(
         text,

@@ -18,7 +18,8 @@ internal fun SquareIconButtonPreview(enabled: Boolean = true) {
                 contentDescription = "Square Icon Button",
             )
         },
-    ) { }
+        onClick = { },
+    )
 }
 
 @Composable
@@ -35,5 +36,6 @@ internal fun IconButtonPreview(
                 contentDescription = "Icon Button",
             )
         },
-    ) { }
+        onClick = { },
+    )
 }

@@ -130,10 +130,11 @@ fun InputCoordinate(
                                 bottom = Spacing.Spacing8,
                             ).focusable()
                             .testTag("INPUT_COORDINATE_ADD_BUTTON"),
-                ) {
-                    focusRequester.requestFocus()
-                    onUpdateButtonClicked.invoke()
-                }
+                    onClick = {
+                        focusRequester.requestFocus()
+                        onUpdateButtonClicked.invoke()
+                    },
+                )
             }
         },
         primaryButton =

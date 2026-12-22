@@ -297,21 +297,22 @@ fun InputAge(
                                 style = ButtonStyle.TEXT,
                                 colorStyle = ColorStyle.DEFAULT,
                             ),
-                    ) {
-                        showDatePicker = false
-                        if (inputType is DateOfBirth) {
-                            datePickerState.selectedDateMillis?.let {
-                                val newInputType: AgeInputType =
-                                    DateOfBirth(
-                                        formatUIDateToStored(
-                                            TextFieldValue(getDate(it), TextRange(getDate(it).length)),
-                                            DateTimeActionType.DATE,
-                                        ),
-                                    )
-                                onValueChanged.invoke(newInputType)
+                        onClick = {
+                            showDatePicker = false
+                            if (inputType is DateOfBirth) {
+                                datePickerState.selectedDateMillis?.let {
+                                    val newInputType: AgeInputType =
+                                        DateOfBirth(
+                                            formatUIDateToStored(
+                                                TextFieldValue(getDate(it), TextRange(getDate(it).length)),
+                                                DateTimeActionType.DATE,
+                                            ),
+                                        )
+                                    onValueChanged.invoke(newInputType)
+                                }
                             }
-                        }
-                    }
+                        },
+                    )
                 },
                 colors = datePickerColors(),
                 dismissButton = {
@@ -323,9 +324,10 @@ fun InputAge(
                                 style = ButtonStyle.TEXT,
                                 colorStyle = ColorStyle.DEFAULT,
                             ),
-                    ) {
-                        showDatePicker = false
-                    }
+                        onClick = {
+                            showDatePicker = false
+                        },
+                    )
                 },
                 properties =
                     DialogProperties(

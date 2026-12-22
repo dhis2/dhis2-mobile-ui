@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.showcaseapp.screens.buttons
 
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,7 +19,7 @@ import org.hisp.dhis.mobile.ui.designsystem.resource.provideStringResource
 @Composable
 fun ButtonBlockScreen() {
     ColumnScreenContainer(title = ButtonScreens.BUTTON_BLOCK.label) {
-        ColumnComponentContainer("One button style") {
+        ColumnComponentContainer(subTitle = "One button style") {
             ButtonBlock(
                 primaryButton = {
                     Button(
@@ -40,7 +38,7 @@ fun ButtonBlockScreen() {
             )
         }
 
-        ColumnComponentContainer("Two button style") {
+        ColumnComponentContainer(subTitle = "Two button style") {
             ButtonBlock(
                 primaryButton = {
                     Button(
@@ -75,7 +73,7 @@ fun ButtonBlockScreen() {
 
         Title("Text Button Selectors")
 
-        ColumnComponentContainer("Enabled") {
+        ColumnComponentContainer(subTitle = "Enabled") {
             TextButtonSelector(
                 firstOptionText = provideStringResource("date_birth"),
                 onClickFirstOption = {},
@@ -85,7 +83,7 @@ fun ButtonBlockScreen() {
             )
         }
 
-        ColumnComponentContainer("Disabled") {
+        ColumnComponentContainer(subTitle = "Disabled") {
             TextButtonSelector(
                 enabled = false,
                 firstOptionText = provideStringResource("date_birth"),

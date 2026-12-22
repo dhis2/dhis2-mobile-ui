@@ -59,9 +59,10 @@ fun DatePicker(
                             style = ButtonStyle.TEXT,
                             colorStyle = ColorStyle.DEFAULT,
                         ),
-                ) {
-                    onConfirm(state)
-                }
+                    onClick = {
+                        onConfirm(state)
+                    },
+                )
             },
             colors = datePickerColors(),
             dismissButton = {
@@ -73,9 +74,10 @@ fun DatePicker(
                             style = ButtonStyle.TEXT,
                             colorStyle = ColorStyle.DEFAULT,
                         ),
-                ) {
-                    onCancel()
-                }
+                    onClick = {
+                        onCancel()
+                    },
+                )
             },
             properties =
                 DialogProperties(

@@ -26,7 +26,7 @@ import org.hisp.dhis.showcaseapp.screens.previews.regularLegendList
 @Composable
 fun FormShellsScreen() {
     ColumnScreenContainer(title = BasicTextInputs.FORM_SHELLS.label) {
-        SubTitle("Outer frames for form elements", DHIS2Theme.colorScheme.onSurface)
+        SubTitle("Outer frames for form elements", textColor = DHIS2Theme.colorScheme.onSurface)
         Description("Focused/Unfocused", DHIS2Theme.colorScheme.onSurface)
         var inputValue1 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("Input")) }
 
@@ -161,7 +161,7 @@ fun FormShellsScreen() {
         )
         Spacer(Modifier.size(Spacing.Spacing18))
 
-        SubTitle("Supporting text", DHIS2Theme.colorScheme.onSurface)
+        SubTitle("Supporting text", textColor = DHIS2Theme.colorScheme.onSurface)
         Description("Short text", DHIS2Theme.colorScheme.onSurface)
         var inputValue9 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) }
         InputText(
@@ -275,7 +275,7 @@ fun FormShellsScreen() {
         )
         Spacer(Modifier.size(Spacing.Spacing18))
 
-        SubTitle("Form with legend", DHIS2Theme.colorScheme.onSurface)
+        SubTitle("Form with legend", textColor = DHIS2Theme.colorScheme.onSurface)
 
         Description("Just legend", DHIS2Theme.colorScheme.onSurface)
         var inputValue14 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("Input")) }

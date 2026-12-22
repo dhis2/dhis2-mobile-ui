@@ -106,10 +106,11 @@ fun InputCustomIntent(
                             contentDescription = stringResource(Res.string.launch_intent),
                         )
                     },
-                ) {
-                    focusRequester.requestFocus()
-                    onLaunch.invoke()
-                }
+                    onClick = {
+                        focusRequester.requestFocus()
+                        onLaunch.invoke()
+                    },
+                )
             }
         } else {
             null
@@ -149,10 +150,11 @@ fun InputCustomIntent(
                                         contentDescription = null,
                                     )
                                 },
-                            ) {
-                                focusRequester.requestFocus()
-                                onLaunch.invoke()
-                            }
+                                onClick = {
+                                    focusRequester.requestFocus()
+                                    onLaunch.invoke()
+                                },
+                            )
                         },
                     )
                 }

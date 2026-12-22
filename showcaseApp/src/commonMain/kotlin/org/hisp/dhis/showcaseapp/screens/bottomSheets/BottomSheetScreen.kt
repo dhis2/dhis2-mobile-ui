@@ -515,7 +515,7 @@ fun BottomSheetScreen() {
             )
         }
 
-        ColumnComponentContainer(subTitle = "Bottom sheet shell with for devices with edge to edge enabled") {
+        ColumnComponentContainer("Bottom sheet shell with for devices with edge to edge enabled") {
             Button(
                 state = ButtonState(text = "Show Modal", enabled = true, style = ButtonStyle.FILLED),
                 onClick = {

@@ -115,10 +115,11 @@ fun InputPolygon(
                             .padding(end = Spacing.Spacing12, top = Spacing.Spacing8, bottom = Spacing.Spacing8)
                             .focusable()
                             .testTag("INPUT_POLYGON_ADD_BUTTON"),
-                ) {
-                    focusRequester.requestFocus()
-                    onUpdateButtonClicked.invoke()
-                }
+                    onClick = {
+                        focusRequester.requestFocus()
+                        onUpdateButtonClicked.invoke()
+                    },
+                )
             }
         },
         primaryButton =

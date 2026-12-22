@@ -217,11 +217,12 @@ fun BottomSheetShell(
                         )
                     },
                     modifier = Modifier.padding(bottom = Spacing.Spacing4),
-                ) {
-                    scope.launch {
-                        onDismiss()
-                    }
-                }
+                    onClick = {
+                        scope.launch {
+                            onDismiss()
+                        }
+                    },
+                )
             }
         },
     ) {

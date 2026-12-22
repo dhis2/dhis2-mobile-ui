@@ -111,10 +111,11 @@ fun InputFileResource(
                             contentDescription = stringResource(Res.string.download),
                         )
                     },
-                ) {
-                    focusRequester.requestFocus()
-                    onUploadFile.invoke()
-                }
+                    onClick = {
+                        focusRequester.requestFocus()
+                        onUploadFile.invoke()
+                    },
+                )
             }
         } else {
             null
@@ -154,10 +155,11 @@ fun InputFileResource(
                                         contentDescription = null,
                                     )
                                 },
-                            ) {
-                                focusRequester.requestFocus()
-                                onSelectFile.invoke()
-                            }
+                                onClick = {
+                                    focusRequester.requestFocus()
+                                    onSelectFile.invoke()
+                                },
+                            )
                         },
                     )
                 }

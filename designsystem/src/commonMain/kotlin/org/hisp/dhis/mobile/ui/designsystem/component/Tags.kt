@@ -27,16 +27,16 @@ enum class TagType {
  * Short labels or identifiers used to categorize
  * and organize elements, making them easier
  * to locate and understand.
- * @param modifier: optional modifier.
  * @param label: text for label.
  * @param type: [TagType] can be [TagType.DEFAULT],
  * [TagType.ERROR] or [TagType.WARNING],
+ * @param modifier: optional modifier.
  */
 @Composable
 fun Tag(
-    modifier: Modifier = Modifier,
     label: String,
     type: TagType,
+    modifier: Modifier = Modifier,
     defaultBackgroundColor: Color = DHIS2Theme.colorScheme.primaryContainer,
     defaultTextColor: Color = DHIS2Theme.colorScheme.onPrimaryContainer,
 ) {

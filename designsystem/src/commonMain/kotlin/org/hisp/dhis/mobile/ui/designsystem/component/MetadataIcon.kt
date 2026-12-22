@@ -17,8 +17,8 @@ import org.hisp.dhis.mobile.ui.designsystem.resource.provideDHIS2Icon
  */
 @Composable
 fun MetadataIcon(
-    modifier: Modifier = Modifier,
     imageCardData: ImageCardData,
+    modifier: Modifier = Modifier,
     painter: Painter? = null,
 ) {
     when (imageCardData) {

@@ -126,10 +126,11 @@ internal fun <T> BasicInputImage(
                                         .fillMaxWidth()
                                         .padding(end = Spacing.Spacing16)
                                         .testTag("INPUT_" + testTag + "_ADD_BUTTON"),
-                            ) {
-                                onAddButtonClicked.invoke()
-                                focusRequester.requestFocus()
-                            }
+                                onClick = {
+                                    onAddButtonClicked.invoke()
+                                    focusRequester.requestFocus()
+                                },
+                            )
                         },
                     )
                 }

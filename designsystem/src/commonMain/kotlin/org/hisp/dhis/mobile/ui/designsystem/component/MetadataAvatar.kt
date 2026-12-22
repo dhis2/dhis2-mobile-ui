@@ -22,18 +22,18 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing
  * DHIS2 Metadata Avatar.
  *
  * @param icon: Icon content.
- * @param iconTint: Color of the icon.
- * @param backgroundColor: Background color of the avatar. By default it's icon tine with 10% alpha.
  * @param size: size of the component [MetadataAvatarSize].
  * @param modifier: optional modifier.
+ * @param iconTint: Color of the icon.
+ * @param backgroundColor: Background color of the avatar. By default it's icon tine with 10% alpha.
  */
 @Composable
 fun MetadataAvatar(
     icon: @Composable (expectedSize: Dp) -> Unit,
+    size: MetadataAvatarSize,
     modifier: Modifier = Modifier,
     iconTint: Color = Color.Unspecified,
     backgroundColor: Color = Color.Unspecified,
-    size: MetadataAvatarSize,
 ) {
     val boxBackgroundColor =
         if (backgroundColor != Color.Unspecified) {

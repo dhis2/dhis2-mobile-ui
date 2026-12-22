@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.showcaseapp.screens.previews
 
 import androidx.compose.material.icons.Icons
@@ -41,7 +39,8 @@ internal fun ButtonPreview(
                 style = style,
                 colorStyle = ColorStyle.DEFAULT,
             ),
-    ) { }
+        onClick = { },
+    )
 }
 
 @Composable
@@ -59,5 +58,6 @@ internal fun ButtonPreviewWithIcon(
                 contentDescription = "Button",
             )
         },
-    ) { }
+        onClick = { },
+    )
 }

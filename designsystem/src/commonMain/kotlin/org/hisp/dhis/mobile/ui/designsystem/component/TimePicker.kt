@@ -89,9 +89,10 @@ fun TimePicker(
                             style = ButtonStyle.TEXT,
                             colorStyle = ColorStyle.DEFAULT,
                         ),
-                ) {
-                    onCancel()
-                }
+                    onClick = {
+                        onCancel()
+                    },
+                )
                 Button(
                     state =
                         ButtonState(
@@ -100,9 +101,10 @@ fun TimePicker(
                             style = ButtonStyle.TEXT,
                             colorStyle = ColorStyle.DEFAULT,
                         ),
-                ) {
-                    onAccept()
-                }
+                    onClick = {
+                        onAccept()
+                    },
+                )
             }
         }
     }
