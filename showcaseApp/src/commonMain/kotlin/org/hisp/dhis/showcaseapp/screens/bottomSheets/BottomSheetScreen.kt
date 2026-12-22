@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.showcaseapp.screens.bottomSheets
 
 import androidx.compose.foundation.layout.Arrangement
@@ -81,9 +79,10 @@ fun BottomSheetScreen() {
                     tint = DHIS2Theme.colorScheme.primary,
                 )
             },
-        ) {
-            showLegendBottomSheetShell = false
-        }
+            onDismissRequest = {
+                showLegendBottomSheetShell = false
+            },
+        )
     }
     if (showBottomSheetShellScrollableContent) {
         val scrollState = rememberLazyListState()
@@ -120,9 +119,10 @@ fun BottomSheetScreen() {
                     tint = DHIS2Theme.colorScheme.primary,
                 )
             },
-        ) {
-            showBottomSheetShellScrollableContent = false
-        }
+            onDismissRequest = {
+                showBottomSheetShellScrollableContent = false
+            },
+        )
     }
     if (showBottomSheetShellMaxExpansion) {
         val scrollState = rememberScrollState()
@@ -168,9 +168,10 @@ fun BottomSheetScreen() {
                     },
                 )
             },
-        ) {
-            showBottomSheetShellMaxExpansion = false
-        }
+            onDismissRequest = {
+                showBottomSheetShellMaxExpansion = false
+            },
+        )
     }
 
     if (showBottomSheetWithAndroid35Paddings) {
@@ -220,9 +221,10 @@ fun BottomSheetScreen() {
                     },
                 )
             },
-        ) {
-            showBottomSheetWithAndroid35Paddings = false
-        }
+            onDismissRequest = {
+                showBottomSheetWithAndroid35Paddings = false
+            },
+        )
     }
 
     if (showBottomSheetShellSingleButton) {
@@ -267,9 +269,10 @@ fun BottomSheetScreen() {
                     modifier = Modifier.padding(BottomSheetShellDefaults.buttonBlockPaddings()),
                 )
             },
-        ) {
-            showBottomSheetShellSingleButton = false
-        }
+            onDismissRequest = {
+                showBottomSheetShellSingleButton = false
+            },
+        )
     }
 
     if (showBottomSheetShellTwoButtons) {
@@ -329,9 +332,10 @@ fun BottomSheetScreen() {
                     )
                 }
             },
-        ) {
-            showBottomSheetShellTwoButtons = false
-        }
+            onDismissRequest = {
+                showBottomSheetShellTwoButtons = false
+            },
+        )
     }
 
     if (showBottomSheetWithSearchBar) {
@@ -392,9 +396,9 @@ fun BottomSheetScreen() {
                     },
                 )
             },
-            onSearchQueryChanged = { searchQuery = it },
+            onSearchQueryChange = { searchQuery = it },
             onSearch = { searchQuery = it },
-            onDismiss = {
+            onDismissRequest = {
                 showBottomSheetWithSearchBar = false
             },
         )
@@ -419,11 +423,12 @@ fun BottomSheetScreen() {
                     tint = DHIS2Theme.colorScheme.primary,
                 )
             },
-            onSearchQueryChanged = { searchQuery = it },
+            onSearchQueryChange = { searchQuery = it },
             onSearch = { searchQuery = it },
-        ) {
-            showBottomSheetWithoutTitle = false
-        }
+            onDismissRequest = {
+                showBottomSheetWithoutTitle = false
+            },
+        )
     }
 
     if (showBottomSheetWithoutContent) {
@@ -465,13 +470,14 @@ fun BottomSheetScreen() {
                     )
                 }
             },
-        ) {
-            showBottomSheetWithoutContent = false
-        }
+            onDismissRequest = {
+                showBottomSheetWithoutContent = false
+            },
+        )
     }
 
     ColumnScreenContainer(title = BottomSheets.BOTTOM_SHEET.label) {
-        ColumnComponentContainer("Legend type bottom sheet shell") {
+        ColumnComponentContainer(subTitle = "Legend type bottom sheet shell") {
             Button(
                 state = ButtonState(text = "Show Modal", enabled = true, style = ButtonStyle.FILLED),
                 onClick = {
@@ -480,7 +486,7 @@ fun BottomSheetScreen() {
             )
         }
 
-        ColumnComponentContainer("Bottom sheet shell with scrollable content") {
+        ColumnComponentContainer(subTitle = "Bottom sheet shell with scrollable content") {
             Button(
                 state = ButtonState(text = "Show Modal", enabled = true, style = ButtonStyle.FILLED),
                 onClick = {
@@ -489,7 +495,7 @@ fun BottomSheetScreen() {
             )
         }
 
-        ColumnComponentContainer("Bottom sheet shell with with maximum expansion ") {
+        ColumnComponentContainer(subTitle = "Bottom sheet shell with with maximum expansion ") {
             Button(
                 state = ButtonState(text = "Show Modal", enabled = true, style = ButtonStyle.FILLED),
                 onClick = {
@@ -497,7 +503,7 @@ fun BottomSheetScreen() {
                 },
             )
         }
-        ColumnComponentContainer("Bottom sheet shell with single button") {
+        ColumnComponentContainer(subTitle = "Bottom sheet shell with single button") {
             Button(
                 state = ButtonState(text = "Show Modal", enabled = true, style = ButtonStyle.FILLED),
                 onClick = {
@@ -506,7 +512,7 @@ fun BottomSheetScreen() {
             )
         }
 
-        ColumnComponentContainer("Bottom sheet shell with two buttons") {
+        ColumnComponentContainer(subTitle = "Bottom sheet shell with two buttons") {
             Button(
                 state = ButtonState(text = "Show Modal", enabled = true, style = ButtonStyle.FILLED),
                 onClick = {
@@ -515,7 +521,7 @@ fun BottomSheetScreen() {
             )
         }
 
-        ColumnComponentContainer("Bottom sheet shell with for devices with edge to edge enabled") {
+        ColumnComponentContainer(subTitle = "Bottom sheet shell with for devices with edge to edge enabled") {
             Button(
                 state = ButtonState(text = "Show Modal", enabled = true, style = ButtonStyle.FILLED),
                 onClick = {
@@ -524,7 +530,7 @@ fun BottomSheetScreen() {
             )
         }
 
-        ColumnComponentContainer("Bottom sheet shell with search bar") {
+        ColumnComponentContainer(subTitle = "Bottom sheet shell with search bar") {
             Button(
                 state = ButtonState(text = "Show Modal", enabled = true, style = ButtonStyle.FILLED),
                 onClick = {
@@ -533,7 +539,7 @@ fun BottomSheetScreen() {
             )
         }
 
-        ColumnComponentContainer("Bottom sheet shell without title") {
+        ColumnComponentContainer(subTitle = "Bottom sheet shell without title") {
             Button(
                 state = ButtonState(text = "Show Modal", enabled = true, style = ButtonStyle.FILLED),
                 onClick = {
@@ -542,7 +548,7 @@ fun BottomSheetScreen() {
             )
         }
 
-        ColumnComponentContainer("Bottom sheet shell without content") {
+        ColumnComponentContainer(subTitle = "Bottom sheet shell without content") {
             Button(
                 state = ButtonState(text = "Show Modal", enabled = true, style = ButtonStyle.FILLED),
                 onClick = {

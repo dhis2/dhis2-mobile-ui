@@ -61,22 +61,22 @@ import org.jetbrains.compose.resources.stringResource
  * within [BottomSheetShell]
  *
  * @param title: header.
+ * @param modifier width and size of the barcode.
  * @param subTitle: optional subtitle.
  * @param description: optional description.
  * @param icon: optional icon to be shown above the header .
  * @param hasSearch: whether to adapt for [SearchBar] or not.
  * @param headerTextAlignment: optional header alignment [Alignment].
- * @param modifier width and size of the barcode.
  */
 @Composable
 fun BottomSheetHeader(
     title: String,
+    modifier: Modifier = Modifier,
     subTitle: String? = null,
     description: String? = null,
     icon: @Composable (() -> Unit)? = null,
     hasSearch: Boolean = false,
     headerTextAlignment: TextAlign = TextAlign.Center,
-    modifier: Modifier = Modifier,
 ) {
     val horizontalAlignment =
         if (icon != null || hasSearch) Alignment.CenterHorizontally else Alignment.Start
@@ -140,24 +140,24 @@ fun BottomSheetHeader(
  * scrollable. For example, pass configure it when using `LazyColumn` to `Modifier.verticalScroll`
  * for content. If you want the content to be scrollable in desktop using the middle mouse button,
  * the modifier [Modifier.draggableList] must be used.
- * @param onSearchQueryChanged: Callback when search query is changed.
+ * @param onSearchQueryChange: Callback when search query is changed.
  * @param onSearch: Callback when search action is triggered.
- * @param onDismiss: gives access to the onDismiss event.
+ * @param onDismissRequest: gives access to the onDismissRequest event.
  * @param modifier allows a modifier to be passed externally.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BottomSheetShell(
     uiState: BottomSheetShellUIState,
+    onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
-    content: @Composable (() -> Unit)?,
     windowInsets: @Composable () -> WindowInsets = { BottomSheetShellDefaults.windowInsets() },
     contentScrollState: ScrollableState? = null,
     icon: @Composable (() -> Unit)? = null,
     buttonBlock: @Composable (() -> Unit)? = null,
-    onSearchQueryChanged: ((String) -> Unit)? = null,
+    onSearchQueryChange: ((String) -> Unit)? = null,
     onSearch: ((String) -> Unit)? = null,
-    onDismiss: () -> Unit,
+    content: @Composable (() -> Unit)?,
 ) {
     val scope = rememberCoroutineScope()
     val keyboardState by keyboardAsState()
@@ -194,7 +194,7 @@ fun BottomSheetShell(
         containerColor = Color.Transparent,
         contentWindowInsets = windowInsets,
         onDismissRequest = {
-            onDismiss()
+            onDismissRequest()
         },
         sheetState = sheetState,
         dragHandle = {
@@ -204,7 +204,7 @@ fun BottomSheetShell(
                         .fillMaxWidth()
                         .clickable(
                             interactionSource = null,
-                            onClick = onDismiss,
+                            onClick = onDismissRequest,
                             indication = null,
                         ).padding(top = Spacing8),
                 contentAlignment = Alignment.BottomCenter,
@@ -219,7 +219,7 @@ fun BottomSheetShell(
                     modifier = Modifier.padding(bottom = Spacing.Spacing4),
                     onClick = {
                         scope.launch {
-                            onDismiss()
+                            onDismissRequest()
                         }
                     },
                 )
@@ -247,7 +247,7 @@ fun BottomSheetShell(
                         .padding(top = Spacing24),
             ) {
                 val hasSearch =
-                    uiState.searchQuery != null && onSearchQueryChanged != null && onSearch != null
+                    uiState.searchQuery != null && onSearchQueryChange != null && onSearch != null
                 AnimatedVisibility(
                     visible = showHeader,
                 ) {
@@ -273,7 +273,7 @@ fun BottomSheetShell(
                     SearchBar(
                         modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing24),
                         text = uiState.searchQuery,
-                        onQueryChange = onSearchQueryChanged,
+                        onQueryChange = onSearchQueryChange,
                         onSearch = onSearch,
                     )
                 }

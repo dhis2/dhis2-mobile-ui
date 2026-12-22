@@ -391,9 +391,9 @@ fun MultiSelectBottomSheet(
                     ),
             )
         },
-        onSearchQueryChanged = { searchQuery = it },
+        onSearchQueryChange = { searchQuery = it },
         onSearch = { searchQuery = it },
-        onDismiss = onDismissRequest,
+        onDismissRequest = onDismissRequest,
     )
 }
 

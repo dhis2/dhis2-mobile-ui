@@ -213,7 +213,7 @@ fun InputDropDown(
                     },
                     windowInsets = windowInsets,
                     contentScrollState = scrollState,
-                    onSearchQueryChanged = {
+                    onSearchQueryChange = {
                         searchQuery = it
                         onSearchOption(it)
                     },
@@ -221,7 +221,7 @@ fun InputDropDown(
                         searchQuery = it
                         onSearchOption(it)
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                         showDropdown = false
                         onDismissRequest()
                     },

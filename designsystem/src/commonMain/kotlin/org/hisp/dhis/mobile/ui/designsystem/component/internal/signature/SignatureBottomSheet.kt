@@ -150,6 +150,6 @@ internal fun SignatureBottomSheet(
                 },
             )
         },
-        onDismiss = onDismissRequest,
+        onDismissRequest = onDismissRequest,
     )
 }

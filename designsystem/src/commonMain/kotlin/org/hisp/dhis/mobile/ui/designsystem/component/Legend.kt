@@ -147,9 +147,10 @@ fun Legend(
                     tint = DHIS2Theme.colorScheme.primary,
                 )
             },
-        ) {
-            showBottomSheetShell = false
-        }
+            onDismissRequest = {
+                showBottomSheetShell = false
+            },
+        )
     }
 }
 

@@ -63,7 +63,7 @@ fun InputBarCodeScreen() {
                             carouselButtonList = threeButtonCarousel,
                         )
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                         showEnabledBarCodeBottomSheet = false
                     },
                 )

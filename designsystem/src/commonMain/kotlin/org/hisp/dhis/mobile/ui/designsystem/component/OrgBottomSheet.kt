@@ -224,12 +224,12 @@ fun OrgBottomSheet(
                 )
             }
         },
-        onSearchQueryChanged = { query ->
+        onSearchQueryChange = { query ->
             searchQuery = query
             onSearch?.invoke(searchQuery)
         },
         onSearch = onSearch,
-        onDismiss = onDismissRequest,
+        onDismissRequest = onDismissRequest,
     )
 }
 

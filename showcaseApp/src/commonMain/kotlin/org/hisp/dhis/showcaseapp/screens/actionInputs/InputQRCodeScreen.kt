@@ -59,7 +59,7 @@ fun InputQRCodeScreen() {
                         carouselButtonList = threeButtonCarousel,
                     )
                 },
-                onDismiss = {
+                onDismissRequest = {
                     showEnabledQRBottomSheet = false
                 },
             )
