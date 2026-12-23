@@ -14,8 +14,8 @@ import org.hisp.dhis.mobile.ui.designsystem.component.table.ui.internal.semantic
 
 @Composable
 internal fun CheckBoxCell(
-    modifier: Modifier = Modifier,
     cell: TableCell,
+    modifier: Modifier = Modifier,
 ) {
     val localInteraction = LocalInteraction.current
     CheckBox(

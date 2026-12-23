@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.showcaseapp.screens.actionInputs
 
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,6 +12,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.TextFieldValue
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
 import org.hisp.dhis.mobile.ui.designsystem.component.ButtonStyle
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnScreenContainer
 import org.hisp.dhis.mobile.ui.designsystem.component.InputPassword
@@ -33,16 +32,16 @@ fun LoginScreen() {
         InputQRCode(
             "Server URL",
             inputTextFieldValue = server,
-            onQRButtonClicked = {},
+            onQRButtonClick = {},
             state = InputShellState.UNFOCUSED,
-            onValueChanged = { server = it ?: TextFieldValue() },
+            onValueChange = { server = it ?: TextFieldValue() },
         )
         InputUser(
             InputUserModel(
                 "Username",
                 inputTextFieldValue = userName,
                 state = InputShellState.UNFOCUSED,
-                onValueChanged = { userName = it ?: TextFieldValue() },
+                onValueChange = { userName = it ?: TextFieldValue() },
             ),
         )
         InputPassword(
@@ -50,14 +49,22 @@ fun LoginScreen() {
                 "Password",
                 inputTextFieldValue = password,
                 state = InputShellState.UNFOCUSED,
-                onValueChanged = { password = it ?: TextFieldValue() },
+                onValueChange = { password = it ?: TextFieldValue() },
             ),
         )
 
         Button(
-            style = ButtonStyle.FILLED,
+            state =
+                ButtonState(
+                    text = "Log In",
+                    enabled = (
+                        password.text.isNotEmpty() &&
+                            userName.text.isNotEmpty() &&
+                            server.text.isNotEmpty()
+                    ),
+                    style = ButtonStyle.FILLED,
+                ),
             onClick = {},
-            text = "Log In",
             icon = {
                 Icon(
                     imageVector = Icons.AutoMirrored.Outlined.Login,
@@ -65,7 +72,6 @@ fun LoginScreen() {
                 )
             },
             modifier = Modifier.fillMaxWidth(),
-            enabled = (password.text.isNotEmpty() && userName.text.isNotEmpty() && server.text.isNotEmpty()),
         )
     }
 }

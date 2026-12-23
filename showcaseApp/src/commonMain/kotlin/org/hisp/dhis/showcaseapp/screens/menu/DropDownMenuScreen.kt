@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.showcaseapp.screens.menu
 
 import androidx.compose.foundation.layout.Box
@@ -20,6 +18,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
 import org.hisp.dhis.mobile.ui.designsystem.component.ButtonStyle
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnComponentContainer
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnScreenContainer
@@ -46,9 +45,9 @@ enum class EnrollmentMenuItem {
 
 @Composable
 fun DropDownMenuScreen() {
-    ColumnScreenContainer(Groups.MENU.label) {
+    ColumnScreenContainer(title = Groups.MENU.label) {
         ColumnComponentContainer(
-            "Enrollment dashboard menu",
+            subTitle = "Enrollment dashboard menu",
         ) {
             val enrollmentMenuItems by remember {
                 mutableStateOf(
@@ -127,12 +126,11 @@ fun DropDownMenuScreen() {
 
             Box {
                 Button(
-                    enabled = true,
-                    ButtonStyle.FILLED,
-                    text = "Show Dropdown menu",
-                ) {
-                    expanded = !expanded
-                }
+                    state = ButtonState(text = "Show Dropdown menu", enabled = true, style = ButtonStyle.FILLED),
+                    onClick = {
+                        expanded = !expanded
+                    },
+                )
 
                 DropDownMenu(
                     items = enrollmentMenuItems,

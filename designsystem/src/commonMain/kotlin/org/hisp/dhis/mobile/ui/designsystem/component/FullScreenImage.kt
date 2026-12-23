@@ -43,22 +43,22 @@ internal const val FULL_SCREEN_IMAGE_DOWNLOAD_BUTTON_TEST_TAG = "FULL_SCREEN_IMA
  * DHIS2 Full Screen Image. Wraps DHIS2 Internal [ZoomableImage].
  * @param painter: controls the image painter to be drawn.
  * @param title: controls the text to be shown for the title.
- * @param modifier: allows a modifier to be passed externally.
- * @param onDismiss: is a callback to dismiss the full screen image component.
- * @param downloadButtonVisible: controls whether the download button is visible or not.
+ * @param onDismissRequest: is a callback to dismiss the full screen image component.
  * @param onDownloadButtonClick: is a callback to notify when the download button is clicked.
  * @param onShareButtonClick: is a callback to notify when the share button is clicked.
+ * @param modifier: allows a modifier to be passed externally.
+ * @param downloadButtonVisible: controls whether the download button is visible or not.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FullScreenImage(
     painter: Painter,
     title: String,
-    modifier: Modifier = Modifier,
-    onDismiss: () -> Unit,
-    downloadButtonVisible: Boolean = true,
+    onDismissRequest: () -> Unit,
     onDownloadButtonClick: () -> Unit,
     onShareButtonClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    downloadButtonVisible: Boolean = true,
 ) {
     var opened by remember { mutableStateOf(false) }
     val transition = updateTransition(opened)
@@ -84,7 +84,7 @@ fun FullScreenImage(
                 usePlatformDefaultWidth = false,
                 dismissOnClickOutside = false,
             ),
-        onDismissRequest = onDismiss,
+        onDismissRequest = onDismissRequest,
     ) {
         Scaffold(
             modifier = modifier,
@@ -97,7 +97,7 @@ fun FullScreenImage(
                         ),
                     navigationIcon = {
                         IconButton(
-                            onClick = onDismiss,
+                            onClick = onDismissRequest,
                             modifier = Modifier.testTag("FULL_SCREEN_IMAGE_BACK_BUTTON"),
                             icon = {
                                 Icon(

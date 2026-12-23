@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -35,12 +34,11 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.hoverPointerIcon
  * @param modifier: optional modifier.
  */
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CheckBox(
     checkBoxData: CheckBoxData,
-    modifier: Modifier = Modifier,
     onCheckedChange: ((Boolean) -> Unit),
+    modifier: Modifier = Modifier,
 ) {
     val interactionSource =
         if (checkBoxData.enabled) remember { MutableInteractionSource() } else MutableInteractionSource()
@@ -113,7 +111,7 @@ fun CheckBox(
  * VERTICAL for columns.
  * @param content: Contains all the data that will be displayed, the list type is CheckBoxData,
  * this data class contains all data for [CheckBox] composable.
- * @param onItemChange: is a callback to notify which item has changed into the block.
+ * @param onItemSelected: is a callback to notify which item has changed into the block.
  * @param modifier: optional modifier.
  */
 
@@ -121,32 +119,32 @@ fun CheckBox(
 fun CheckBoxBlock(
     orientation: Orientation,
     content: List<CheckBoxData>,
+    onItemSelected: (CheckBoxData) -> Unit,
     modifier: Modifier = Modifier,
-    onItemChange: (CheckBoxData) -> Unit,
 ) {
     if (orientation == Orientation.HORIZONTAL) {
         FlowRowComponentsContainer(
-            null,
-            Spacing.Spacing16,
-            modifier,
+            title = null,
+            spacing = Spacing.Spacing16,
+            modifier = modifier,
             content = {
-                content.map { checkBoxData ->
-                    CheckBox(checkBoxData) {
-                        onItemChange.invoke(checkBoxData)
-                    }
+                content.forEach { checkBoxData ->
+                    CheckBox(checkBoxData = checkBoxData, onCheckedChange = {
+                        onItemSelected.invoke(checkBoxData)
+                    })
                 }
             },
         )
     } else {
         FlowColumnComponentsContainer(
-            null,
-            Spacing.Spacing0,
-            modifier,
+            title = null,
+            spacing = Spacing.Spacing0,
+            modifier = modifier,
             content = {
-                content.map { checkBoxData ->
-                    CheckBox(checkBoxData) {
-                        onItemChange.invoke(checkBoxData)
-                    }
+                content.forEach { checkBoxData ->
+                    CheckBox(checkBoxData = checkBoxData, onCheckedChange = {
+                        onItemSelected.invoke(checkBoxData)
+                    })
                 }
             },
         )

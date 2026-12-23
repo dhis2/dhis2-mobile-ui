@@ -55,7 +55,7 @@ fun CheckboxScreen() {
     ColumnScreenContainer(
         title = ButtonScreens.CHECK_BOX.label,
         content = {
-            ColumnComponentContainer("Text Check Box") {
+            ColumnComponentContainer(subTitle = "Text Check Box") {
                 TextCheckboxPreview(state1, true, option1) {
                     state1 = it
                 }
@@ -64,7 +64,7 @@ fun CheckboxScreen() {
                 TextCheckboxPreview(state4, enabled = false, text = option4) { state4 = it }
             }
 
-            ColumnComponentContainer("Simple Check Box") {
+            ColumnComponentContainer(subTitle = "Simple Check Box") {
                 Row {
                     CheckboxPreview(state5, enabled = true) { state5 = it }
                     CheckboxPreview(state6, enabled = false) { state6 = it }
@@ -75,22 +75,22 @@ fun CheckboxScreen() {
                 }
             }
 
-            ColumnComponentContainer("Horizontal Check Box Block") {
+            ColumnComponentContainer(subTitle = "Horizontal Check Box Block") {
                 CheckBoxBlock(
                     Orientation.HORIZONTAL,
                     checkBoxesStatesHorizontal,
-                    onItemChange = { checkBoxData ->
+                    onItemSelected = { checkBoxData ->
                         val index = checkBoxesStatesHorizontal.withIndex().first { it.value.uid == checkBoxData.uid }.index
                         checkBoxesStatesHorizontal[index] = checkBoxData.copy(checked = !checkBoxData.checked)
                     },
                 )
             }
 
-            ColumnComponentContainer("Vertical Check Box Block") {
+            ColumnComponentContainer(subTitle = "Vertical Check Box Block") {
                 CheckBoxBlock(
                     Orientation.VERTICAL,
                     checkBoxesStatesVertical,
-                    onItemChange = { checkBoxData ->
+                    onItemSelected = { checkBoxData ->
                         val index = checkBoxesStatesVertical.withIndex().first { it.value.uid == checkBoxData.uid }.index
                         checkBoxesStatesVertical[index] = checkBoxData.copy(checked = !checkBoxData.checked)
                     },

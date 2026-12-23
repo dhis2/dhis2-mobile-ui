@@ -29,6 +29,15 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * DHIS2 BasicInputImage. Wraps DHIS · [ImageBlock].
  * @param title: controls the text to be shown for the title.
+ * @param load: to load an image stored in the resource, device memory or from network
+ * we can use loadPainter, loadImageBitmap, loadSvgPainter or loadXmlImageVector.
+ * @param addButtonText: controls the text to be shown for the add button.
+ * @param addButtonIcon: controls the icon to be shown for the add button.
+ * @param onDownloadButtonClick: callback to when download button is clicked.
+ * @param onShareButtonClick: callback to when share button is clicked.
+ * @param onClear: callback to when reset button is clicked.
+ * @param onAddButtonClick: callback to when add button is clicked.
+ * @param modifier: optional modifier.
  * @param state: Manages the InputShell state.
  * @param inputStyle: [InputStyle] Manages the InputShell style.
  * @param supportingText: is a list of SupportingTextData that
@@ -40,24 +49,23 @@ import org.jetbrains.compose.resources.stringResource
  * button is visible or not for the loaded item, defaults to [downloadButtonVisible].
  * @param shareOnly: when true, the image only offers the share action, see [ImageBlock].
  * @param isRequired: controls whether the field is mandatory or not.
- * @param load: to load an image stored in the resource, device memory or from network
- * we can use loadPainter, loadImageBitmap, loadSvgPainter or loadXmlImageVector.
  * @param painterFor: is a composable function which controls how to paint the load param.
  * @param contentScaleFor: is a composable function which controls how to scale the painted image.
  * @param clickableFor: is a composable function which controls whether the image can be tapped
  * to open full screen, defaults to always clickable.
  * @param testTag: optional tag for testing purposes.
- * @param addButtonText: controls the text to be shown for the add button.
- * @param addButtonIcon: controls the icon to be shown for the add button.
- * @param onDownloadButtonClick: callback to when download button is clicked.
- * @param onShareButtonClick: callback to when share button is clicked.
- * @param onResetButtonClicked: callback to when reset button is clicked.
- * @param onAddButtonClicked: callback to when add button is clicked.
- * @param modifier: optional modifier.
  */
 @Composable
 internal fun <T> BasicInputImage(
     title: String,
+    load: suspend () -> T,
+    addButtonText: String,
+    addButtonIcon: ImageVector,
+    onDownloadButtonClick: () -> Unit,
+    onShareButtonClick: () -> Unit,
+    onClear: () -> Unit,
+    onAddButtonClick: () -> Unit,
+    modifier: Modifier = Modifier,
     state: InputShellState = InputShellState.UNFOCUSED,
     inputStyle: InputStyle = InputStyle.DarkInputStyle,
     supportingText: List<SupportingTextData>? = null,
@@ -67,18 +75,10 @@ internal fun <T> BasicInputImage(
     downloadButtonVisibleFor: @Composable (T) -> Boolean = { downloadButtonVisible },
     shareOnly: Boolean = false,
     isRequired: Boolean = false,
-    load: suspend () -> T,
     painterFor: (@Composable (T) -> Painter)? = null,
     contentScaleFor: @Composable (T) -> ContentScale = { ContentScale.Crop },
     clickableFor: @Composable (T) -> Boolean = { true },
     testTag: String = "",
-    addButtonText: String,
-    addButtonIcon: ImageVector,
-    modifier: Modifier = Modifier,
-    onDownloadButtonClick: () -> Unit,
-    onShareButtonClick: () -> Unit,
-    onResetButtonClicked: () -> Unit,
-    onAddButtonClicked: () -> Unit,
 ) {
     val focusRequester = remember { FocusRequester() }
 
@@ -126,10 +126,11 @@ internal fun <T> BasicInputImage(
                                         .fillMaxWidth()
                                         .padding(end = Spacing.Spacing16)
                                         .testTag("INPUT_" + testTag + "_ADD_BUTTON"),
-                            ) {
-                                onAddButtonClicked.invoke()
-                                focusRequester.requestFocus()
-                            }
+                                onClick = {
+                                    onAddButtonClick.invoke()
+                                    focusRequester.requestFocus()
+                                },
+                            )
                         },
                     )
                 }
@@ -196,7 +197,7 @@ internal fun <T> BasicInputImage(
                                 contentDescription = stringResource(Res.string.clear),
                             )
                         },
-                        onClick = onResetButtonClicked,
+                        onClick = onClear,
                     )
                 }
             } else {

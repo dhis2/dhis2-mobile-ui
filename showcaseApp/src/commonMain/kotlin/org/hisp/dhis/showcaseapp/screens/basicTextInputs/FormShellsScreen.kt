@@ -26,14 +26,14 @@ import org.hisp.dhis.showcaseapp.screens.previews.regularLegendList
 @Composable
 fun FormShellsScreen() {
     ColumnScreenContainer(title = BasicTextInputs.FORM_SHELLS.label) {
-        SubTitle("Outer frames for form elements", DHIS2Theme.colorScheme.onSurface)
+        SubTitle("Outer frames for form elements", textColor = DHIS2Theme.colorScheme.onSurface)
         Description("Focused/Unfocused", DHIS2Theme.colorScheme.onSurface)
         var inputValue1 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("Input")) }
 
         InputText(
             "Label",
             inputTextFieldValue = inputValue1,
-            onValueChanged = {
+            onValueChange = {
                 if (it != null) {
                     inputValue1 = it
                 }
@@ -48,7 +48,7 @@ fun FormShellsScreen() {
         InputText(
             "Label",
             inputTextFieldValue = inputValue2,
-            onValueChanged = {
+            onValueChange = {
                 if (it != null) {
                     inputValue2 = it
                 }
@@ -63,7 +63,7 @@ fun FormShellsScreen() {
             "Label",
             state = InputShellState.ERROR,
             inputTextFieldValue = inputValue3,
-            onValueChanged = {
+            onValueChange = {
                 if (it != null) {
                     inputValue3 = it
                 }
@@ -78,7 +78,7 @@ fun FormShellsScreen() {
             "Label",
             inputTextFieldValue = inputValue4,
             state = InputShellState.ERROR,
-            onValueChanged = {
+            onValueChange = {
                 if (it != null) {
                     inputValue4 = it
                 }
@@ -92,7 +92,7 @@ fun FormShellsScreen() {
             "Label",
             state = InputShellState.DISABLED,
             inputTextFieldValue = inputValue5,
-            onValueChanged = {
+            onValueChange = {
                 if (it != null) {
                     inputValue5 = it
                 }
@@ -107,7 +107,7 @@ fun FormShellsScreen() {
             "Label",
             inputTextFieldValue = inputValue6,
             state = InputShellState.DISABLED,
-            onValueChanged = {
+            onValueChange = {
                 if (it != null) {
                     inputValue6 = it
                 }
@@ -121,7 +121,7 @@ fun FormShellsScreen() {
             "Label",
             isRequiredField = true,
             inputTextFieldValue = inputValue7,
-            onValueChanged = {
+            onValueChange = {
                 if (it != null) {
                     inputValue7 = it
                 }
@@ -137,7 +137,7 @@ fun FormShellsScreen() {
             inputTextFieldValue = inputValue8,
             isRequiredField = true,
             state = InputShellState.ERROR,
-            onValueChanged = {
+            onValueChange = {
                 if (it != null) {
                     inputValue8 = it
                 }
@@ -151,7 +151,7 @@ fun FormShellsScreen() {
         InputText(
             "Label",
             inputTextFieldValue = inputValue17,
-            onValueChanged = {
+            onValueChange = {
                 if (it != null) {
                     inputValue17 = it
                 }
@@ -161,7 +161,7 @@ fun FormShellsScreen() {
         )
         Spacer(Modifier.size(Spacing.Spacing18))
 
-        SubTitle("Supporting text", DHIS2Theme.colorScheme.onSurface)
+        SubTitle("Supporting text", textColor = DHIS2Theme.colorScheme.onSurface)
         Description("Short text", DHIS2Theme.colorScheme.onSurface)
         var inputValue9 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) }
         InputText(
@@ -174,7 +174,7 @@ fun FormShellsScreen() {
                     ),
                 ),
             inputTextFieldValue = inputValue9,
-            onValueChanged = {
+            onValueChange = {
                 if (it != null) {
                     inputValue9 = it
                 }
@@ -195,7 +195,7 @@ fun FormShellsScreen() {
                     ),
                 ),
             inputTextFieldValue = inputValue10,
-            onValueChanged = {
+            onValueChange = {
                 if (it != null) {
                     inputValue10 = it
                 }
@@ -217,7 +217,7 @@ fun FormShellsScreen() {
                     ),
                 ),
             state = InputShellState.ERROR,
-            onValueChanged = {
+            onValueChange = {
                 if (it != null) {
                     inputValue11 = it
                 }
@@ -238,7 +238,7 @@ fun FormShellsScreen() {
                     ),
                 ),
             state = InputShellState.WARNING,
-            onValueChanged = {
+            onValueChange = {
                 if (it != null) {
                     inputValue12 = it
                 }
@@ -267,7 +267,7 @@ fun FormShellsScreen() {
                     ),
                 ),
             state = InputShellState.ERROR,
-            onValueChanged = {
+            onValueChange = {
                 if (it != null) {
                     inputValue13 = it
                 }
@@ -275,7 +275,7 @@ fun FormShellsScreen() {
         )
         Spacer(Modifier.size(Spacing.Spacing18))
 
-        SubTitle("Form with legend", DHIS2Theme.colorScheme.onSurface)
+        SubTitle("Form with legend", textColor = DHIS2Theme.colorScheme.onSurface)
 
         Description("Just legend", DHIS2Theme.colorScheme.onSurface)
         var inputValue14 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("Input")) }
@@ -284,7 +284,7 @@ fun FormShellsScreen() {
             "Label",
             inputTextFieldValue = inputValue14,
             legendData = LegendData(DHIS2Theme.extendedColors.customGreen, "Legend", popUpLegendDescriptionData = regularLegendList),
-            onValueChanged = {
+            onValueChange = {
                 if (it != null) {
                     inputValue14 = it
                 }
@@ -297,7 +297,7 @@ fun FormShellsScreen() {
             "Label",
             inputTextFieldValue = inputValue15,
             legendData = LegendData(DHIS2Theme.extendedColors.customYellow, "Legend", popUpLegendDescriptionData = regularLegendList),
-            onValueChanged = {
+            onValueChange = {
                 if (it != null) {
                     inputValue15 = it
                 }
@@ -320,7 +320,7 @@ fun FormShellsScreen() {
                     ),
                 ),
             imeAction = ImeAction.Done,
-            onValueChanged = {
+            onValueChange = {
                 if (it != null) {
                     inputValue16 = it
                 }

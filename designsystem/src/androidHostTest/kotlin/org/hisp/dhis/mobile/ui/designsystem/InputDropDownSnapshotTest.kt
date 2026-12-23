@@ -76,7 +76,7 @@ class InputDropDownSnapshotTest {
                     },
                     loadOptions = {
                     },
-                    onResetButtonClicked = {
+                    onClear = {
                         selectedItem = null
                     },
                     onItemSelected = { _, it ->
@@ -97,7 +97,7 @@ class InputDropDownSnapshotTest {
                     },
                     loadOptions = {
                     },
-                    onResetButtonClicked = {
+                    onClear = {
                         selectedItem = null
                     },
                     onItemSelected = { _, it ->
@@ -125,7 +125,7 @@ class InputDropDownSnapshotTest {
                     },
                     loadOptions = {
                     },
-                    onResetButtonClicked = {
+                    onClear = {
                         selectedItem4 = null
                     },
                     onItemSelected = { _, it ->
@@ -152,7 +152,7 @@ class InputDropDownSnapshotTest {
                     },
                     loadOptions = {
                     },
-                    onResetButtonClicked = {
+                    onClear = {
                         selectedItem1 = null
                     },
                     onItemSelected = { _, it ->
@@ -175,7 +175,7 @@ class InputDropDownSnapshotTest {
                     },
                     loadOptions = {
                     },
-                    onResetButtonClicked = {
+                    onClear = {
                         selectedItem2 = null
                     },
                     onItemSelected = { _, it ->
@@ -201,7 +201,7 @@ class InputDropDownSnapshotTest {
                     },
                     loadOptions = {
                     },
-                    onResetButtonClicked = {
+                    onClear = {
                         selectedItem3 = null
                     },
                     onItemSelected = { _, it ->

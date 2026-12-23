@@ -126,7 +126,7 @@ fun ParameterSelectorScreen() {
                         state = InputShellState.UNFOCUSED,
                         inputTextFieldValue = inputTextValue,
                         inputStyle = ParameterInputStyle,
-                        onValueChanged = {
+                        onValueChange = {
                             inputTextValue = it ?: TextFieldValue()
                         },
                     )
@@ -152,8 +152,8 @@ fun ParameterSelectorScreen() {
                         state = InputShellState.UNFOCUSED,
                         inputTextFieldValue = inputQRCodeValue,
                         inputStyle = ParameterInputStyle,
-                        onQRButtonClicked = {},
-                        onValueChanged = {
+                        onQRButtonClick = {},
+                        onValueChange = {
                             inputQRCodeValue = it ?: TextFieldValue()
                         },
                     )
@@ -177,7 +177,7 @@ fun ParameterSelectorScreen() {
                                     ),
                                 inputType = ageInputType,
                             ),
-                        onValueChanged = {
+                        onValueChange = {
                             ageInputType = it ?: AgeInputType.None
                         },
                     )
@@ -204,8 +204,8 @@ fun ParameterSelectorScreen() {
                         title = "Barcode parameter",
                         inputTextFieldValue = TextFieldValue("12345678900"),
                         inputStyle = ParameterInputStyle,
-                        onActionButtonClicked = {},
-                        onValueChanged = {},
+                        onActionButtonClick = {},
+                        onValueChange = {},
                     )
                 },
                 onExpand = {},
@@ -271,8 +271,8 @@ fun ParameterSelectorScreen() {
                                     textInput = "option 2",
                                 ),
                             ),
-                        onClearSelection = {},
-                        onItemChange = {},
+                        onClear = {},
+                        onItemSelected = {},
                     )
                 },
                 onExpand = {},
@@ -293,7 +293,7 @@ fun ParameterSelectorScreen() {
                                     ),
                                 inputTextFieldValue = TextFieldValue(),
                             ),
-                        onValueChanged = {
+                        onValueChange = {
                             // no op
                         },
                     )
@@ -314,7 +314,7 @@ fun ParameterSelectorScreen() {
                             DropdownItem("Item $index")
                         },
                         onItemSelected = { _, _ -> },
-                        onResetButtonClicked = {},
+                        onClear = {},
                         loadOptions = {
                             // no-op
                         },
@@ -331,7 +331,7 @@ fun ParameterSelectorScreen() {
                         state = InputShellState.UNFOCUSED,
                         inputTextFieldValue = TextFieldValue("android@dhis2.org"),
                         inputStyle = ParameterInputStyle,
-                        onEmailActionCLicked = {},
+                        onEmailActionClick = {},
                     )
                 },
                 onExpand = {},
@@ -345,7 +345,7 @@ fun ParameterSelectorScreen() {
                         state = InputShellState.UNFOCUSED,
                         inputTextFieldValue = TextFieldValue("http://dhis2.org"),
                         inputStyle = ParameterInputStyle,
-                        onLinkActionCLicked = {},
+                        onLinkActionClick = {},
                     )
                 },
                 onExpand = {},
@@ -402,7 +402,7 @@ fun ParameterSelectorScreen() {
                                     iconTint = Color(0xFFEB0085),
                                 ),
                             ),
-                        onSelectionChanged = {},
+                        onSelectionChange = {},
                     )
                 },
                 onExpand = {},
@@ -426,7 +426,7 @@ fun ParameterSelectorScreen() {
                     InputOrgUnit(
                         title = "Org unit parameter",
                         inputStyle = ParameterInputStyle,
-                        onOrgUnitActionCLicked = {},
+                        onOrgUnitActionClick = {},
                     )
                 },
                 onExpand = {},
@@ -440,7 +440,7 @@ fun ParameterSelectorScreen() {
                         state = InputShellState.UNFOCUSED,
                         inputTextFieldValue = TextFieldValue("999 666 888"),
                         inputStyle = ParameterInputStyle,
-                        onCallActionClicked = {},
+                        onCallActionClick = {},
                     )
                 },
                 onExpand = {},
@@ -468,7 +468,7 @@ fun ParameterSelectorScreen() {
                                     textInput = "option2",
                                 ),
                             ),
-                        onItemChange = {},
+                        onItemSelected = {},
                     )
                 },
                 onExpand = {},
@@ -482,7 +482,7 @@ fun ParameterSelectorScreen() {
                         state = InputShellState.UNFOCUSED,
                         inputTextFieldValue = inputTextValueWithSupportingText,
                         inputStyle = ParameterInputStyle,
-                        onValueChanged = {
+                        onValueChange = {
                             inputTextValueWithSupportingText = it ?: TextFieldValue()
                         },
                         supportingText =
@@ -508,7 +508,7 @@ fun ParameterSelectorScreen() {
                         state = InputShellState.ERROR,
                         inputTextFieldValue = inputTextValue,
                         inputStyle = ParameterInputStyle,
-                        onValueChanged = {
+                        onValueChange = {
                             inputTextValue = it ?: TextFieldValue()
                         },
                         supportingText =

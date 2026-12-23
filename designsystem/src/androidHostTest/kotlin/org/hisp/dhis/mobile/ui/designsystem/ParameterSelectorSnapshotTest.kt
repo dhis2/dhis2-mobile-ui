@@ -49,7 +49,7 @@ class ParameterSelectorSnapshotTest {
                                             inputTextFieldValue = TextFieldValue(""),
                                             inputState = InputShellState.UNFOCUSED,
                                         ),
-                                    onValueChanged = {
+                                    onValueChange = {
                                     },
                                 )
                             },
@@ -78,7 +78,7 @@ class ParameterSelectorSnapshotTest {
                                             inputTextFieldValue = TextFieldValue(""),
                                             inputState = InputShellState.FOCUSED,
                                         ),
-                                    onValueChanged = {
+                                    onValueChange = {
                                     },
                                 )
                             },

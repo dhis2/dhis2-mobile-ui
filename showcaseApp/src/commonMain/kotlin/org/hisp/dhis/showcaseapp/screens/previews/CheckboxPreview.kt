@@ -11,10 +11,11 @@ internal fun CheckboxPreview(
     changeOption: (Boolean) -> Unit,
 ) {
     CheckBox(
-        CheckBoxData("", checked, enabled, null),
-    ) {
-        changeOption(it)
-    }
+        checkBoxData = CheckBoxData("", checked, enabled, null),
+        onCheckedChange = {
+            changeOption(it)
+        },
+    )
 }
 
 @Composable
@@ -25,8 +26,9 @@ internal fun TextCheckboxPreview(
     changeOption: (Boolean) -> Unit,
 ) {
     CheckBox(
-        CheckBoxData("", checked, enabled, text),
-    ) {
-        changeOption(it)
-    }
+        checkBoxData = CheckBoxData("", checked, enabled, text),
+        onCheckedChange = {
+            changeOption(it)
+        },
+    )
 }

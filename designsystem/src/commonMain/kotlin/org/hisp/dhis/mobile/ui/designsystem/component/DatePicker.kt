@@ -28,7 +28,6 @@ import androidx.compose.material3.DatePicker as Material3DatePicker
  * @param onCancel callback for the cancel button.
  * @param modifier: optional modifier.
  */
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DatePicker(
@@ -59,9 +58,10 @@ fun DatePicker(
                             style = ButtonStyle.TEXT,
                             colorStyle = ColorStyle.DEFAULT,
                         ),
-                ) {
-                    onConfirm(state)
-                }
+                    onClick = {
+                        onConfirm(state)
+                    },
+                )
             },
             colors = datePickerColors(),
             dismissButton = {
@@ -73,9 +73,10 @@ fun DatePicker(
                             style = ButtonStyle.TEXT,
                             colorStyle = ColorStyle.DEFAULT,
                         ),
-                ) {
-                    onCancel()
-                }
+                    onClick = {
+                        onCancel()
+                    },
+                )
             },
             properties =
                 DialogProperties(

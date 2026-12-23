@@ -67,20 +67,20 @@ private val LocalTextColor = staticCompositionLocalOf { Color.Unspecified }
 /**
  * DHIS2 button with generic icon slot.
  * wraps DHIS2 [SimpleButton] which in turn wraps material 3 [Button].
- * @param modifier: optional [Modifier].
  * @param state: Controls the state of the button.
+ * @param onClick :Will be called when the user clicks the button.
+ * @param modifier: optional [Modifier].
  * @param icon: The button icon content.
  * @param paddingValues: optional [PaddingValues] to be overridden.
- * @param onClick :Will be called when the user clicks the button.
  */
 @Composable
 fun Button(
-    modifier: Modifier = Modifier,
     state: ButtonState,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     icon: @Composable
     (() -> Unit)? = null,
     paddingValues: PaddingValues = getPaddingValues(icon != null),
-    onClick: () -> Unit,
 ) {
     CompositionLocalProvider(LocalTextColor provides state.textColor) {
         ButtonContent(
@@ -94,55 +94,6 @@ fun Button(
             onClick = onClick,
         )
     }
-}
-
-/**
- * DHIS2 button with generic icon slot.
- * wraps DHIS2 [SimpleButton] which in turn wraps material 3 [Button].
- * @param enabled: Controls the enabled state of the button. When `false`, this button will not be
- * clickable and will appear disabled to accessibility services.
- * @param style: Controls style of the button. Will be OUTLINED by default, but can be
- * FILLED, TEXT, TONAL, ELEVATED or KEYBOARDKEY.
- * @param colorStyle: the button color style to be used,
- * can be [ColorStyle.DEFAULT] or [ColorStyle.ERROR].
- * @param text: The text to display within.
- * @param icon: The button icon content.
- * @param paddingValues: optional [PaddingValues] to be overridden.
- * @param modifier: optional [Modifier].
- * @param onClick :Will be called when the user clicks the button.
- */
-@Deprecated(
-    "Use constructor with ButtonState instead",
-    ReplaceWith(
-        "Button(modifier = modifier, state = ButtonState(text = text, enabled = enabled, style = style, " +
-            "colorStyle = colorStyle), icon = icon, paddingValues = paddingValues, onClick = onClick)",
-    ),
-)
-@Composable
-fun Button(
-    enabled: Boolean = true,
-    style: ButtonStyle = ButtonStyle.OUTLINED,
-    colorStyle: ColorStyle = ColorStyle.DEFAULT,
-    text: String,
-    icon: @Composable
-    (() -> Unit)? = null,
-    modifier: Modifier = Modifier,
-    paddingValues: PaddingValues = getPaddingValues(icon != null),
-    onClick: () -> Unit,
-) {
-    Button(
-        modifier = modifier,
-        state =
-            ButtonState(
-                text = text,
-                enabled = enabled,
-                style = style,
-                colorStyle = colorStyle,
-            ),
-        icon = icon,
-        paddingValues = paddingValues,
-        onClick = onClick,
-    )
 }
 
 @Composable
@@ -404,24 +355,24 @@ private fun SimpleButton(
 
 /**
  * DHIS2 [TextButtonSelector]
- * @param enabled Controls the enabled state of the component. When `false`, this button will not be
- * clickable and will appear disabled to accessibility services.
  * @param firstOptionText text to be displayed for first option to be used
  * @param middleText The text to be displayed between options.
  * @param secondOptionText The text to be displayed for second option
  * @param onClickFirstOption Callback when first option is clicked.
  * @param onClickSecondOption Callback when second option is clicked.
  * @param modifier optional [Modifier].
+ * @param enabled Controls the enabled state of the component. When `false`, this button will not be
+ * clickable and will appear disabled to accessibility services.
  */
 @Composable
 fun TextButtonSelector(
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
     firstOptionText: String,
     middleText: String,
     secondOptionText: String,
     onClickFirstOption: () -> Unit,
     onClickSecondOption: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
 ) {
     val interactionSourceOption1 = remember { MutableInteractionSource() }
     val interactionSourceOption2 = remember { MutableInteractionSource() }
@@ -519,13 +470,13 @@ enum class ColorStyle {
  * DHIS2 ButtonBlock with generic buttons slot.
  * @param primaryButton Controls first or primary button, if there is
  * only one it will be centered, otherwise spaced equally
- * @param secondaryButton Controls the second button to be shown
  * @param modifier allow a modifier to be passed to the composable.
+ * @param secondaryButton Controls the second button to be shown
  */
 @Composable
 fun ButtonBlock(
-    modifier: Modifier = Modifier,
     primaryButton: @Composable (() -> Unit),
+    modifier: Modifier = Modifier,
     secondaryButton: @Composable (() -> Unit)? = null,
 ) {
     Row(

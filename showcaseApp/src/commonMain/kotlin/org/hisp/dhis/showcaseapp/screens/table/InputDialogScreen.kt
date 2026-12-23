@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.showcaseapp.screens.table
 
 import androidx.compose.animation.AnimatedVisibility
@@ -43,6 +41,7 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import org.hisp.dhis.mobile.ui.designsystem.component.AdditionalInfoItem
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
 import org.hisp.dhis.mobile.ui.designsystem.component.ButtonStyle
 import org.hisp.dhis.mobile.ui.designsystem.component.CheckBoxData
 import org.hisp.dhis.mobile.ui.designsystem.component.IconButton
@@ -144,8 +143,7 @@ fun InputDialogScreen() {
 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Button(
-                    style = ButtonStyle.FILLED,
-                    text = "Show Input Dialog with content",
+                    state = ButtonState(text = "Show Input Dialog with content", style = ButtonStyle.FILLED),
                     onClick = {
                         showInputDialogWithContent = !showInputDialogWithContent
                     },
@@ -160,8 +158,7 @@ fun InputDialogScreen() {
 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Button(
-                    style = ButtonStyle.FILLED,
-                    text = "Show Input Dialog with small content",
+                    state = ButtonState(text = "Show Input Dialog with small content", style = ButtonStyle.FILLED),
                     onClick = {
                         showInputDialogWithSmallContent = !showInputDialogWithSmallContent
                     },
@@ -175,8 +172,7 @@ fun InputDialogScreen() {
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Button(
-                    style = ButtonStyle.FILLED,
-                    text = "Show Input Dialog without content",
+                    state = ButtonState(text = "Show Input Dialog without content", style = ButtonStyle.FILLED),
                     onClick = {
                         showInputDialogWithoutContent = !showInputDialogWithoutContent
                     },
@@ -191,8 +187,7 @@ fun InputDialogScreen() {
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Button(
-                    style = ButtonStyle.FILLED,
-                    text = "Show Input Dialog with error",
+                    state = ButtonState(text = "Show Input Dialog with error", style = ButtonStyle.FILLED),
                     onClick = {
                         showInputDialogWithError = !showInputDialogWithError
                     },
@@ -206,8 +201,7 @@ fun InputDialogScreen() {
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Button(
-                    style = ButtonStyle.FILLED,
-                    text = "Show Input Dialog with supporting text",
+                    state = ButtonState(text = "Show Input Dialog with supporting text", style = ButtonStyle.FILLED),
                     onClick = {
                         showInputDialogWithSupportingText = !showInputDialogWithSupportingText
                     },
@@ -221,8 +215,7 @@ fun InputDialogScreen() {
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Button(
-                    style = ButtonStyle.FILLED,
-                    text = "Show Input Dialog with supporting text and legend",
+                    state = ButtonState(text = "Show Input Dialog with supporting text and legend", style = ButtonStyle.FILLED),
                     onClick = {
                         showInputDialogWithSupportingTextAndLegend =
                             !showInputDialogWithSupportingTextAndLegend
@@ -237,8 +230,7 @@ fun InputDialogScreen() {
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Button(
-                    style = ButtonStyle.FILLED,
-                    text = "Input dialog with Multi select",
+                    state = ButtonState(text = "Input dialog with Multi select", style = ButtonStyle.FILLED),
                     onClick = {
                         showInputDialogWithBigOptionSet = !showInputDialogWithBigOptionSet
                     },
@@ -272,13 +264,13 @@ fun InputDialogScreen() {
                             modifier = Modifier.focusRequester(focusRequester),
                             title = "Label",
                             inputTextFieldValue = inputValue1,
-                            onValueChanged = {
+                            onValueChange = {
                                 if (it != null) {
                                     inputValue1 = it
                                 }
                             },
                             state = InputShellState.FOCUSED,
-                            onFocusChanged = {
+                            onFocusChange = {
                             },
                         )
                     },
@@ -287,8 +279,7 @@ fun InputDialogScreen() {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.FILLED,
-                            text = "Done",
+                            state = ButtonState(text = "Done", style = ButtonStyle.FILLED),
                             onClick = {
                                 showInputDialogWithContent = false
                             },
@@ -301,7 +292,7 @@ fun InputDialogScreen() {
                             modifier = Modifier.fillMaxWidth(),
                         )
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                         showInputDialogWithContent = false
                     },
                     modifier = Modifier,
@@ -337,13 +328,13 @@ fun InputDialogScreen() {
                             modifier = Modifier.focusRequester(focusRequester),
                             title = "Label",
                             inputTextFieldValue = inputValue1,
-                            onValueChanged = {
+                            onValueChange = {
                                 if (it != null) {
                                     inputValue5 = it
                                 }
                             },
                             state = InputShellState.FOCUSED,
-                            onFocusChanged = {
+                            onFocusChange = {
                             },
                         )
                     },
@@ -352,8 +343,7 @@ fun InputDialogScreen() {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.FILLED,
-                            text = "Done",
+                            state = ButtonState(text = "Done", style = ButtonStyle.FILLED),
                             onClick = {
                                 showInputDialogWithSmallContent = false
                             },
@@ -366,7 +356,7 @@ fun InputDialogScreen() {
                             modifier = Modifier.fillMaxWidth(),
                         )
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                         showInputDialogWithSmallContent = false
                     },
                     modifier = Modifier,
@@ -402,20 +392,19 @@ fun InputDialogScreen() {
                             modifier = Modifier.focusRequester(focusRequester),
                             title = "Label",
                             inputTextFieldValue = inputValue2,
-                            onValueChanged = {
+                            onValueChange = {
                                 if (it != null) {
                                     inputValue2 = it
                                 }
                             },
                             state = InputShellState.FOCUSED,
-                            onFocusChanged = {
+                            onFocusChange = {
                             },
                         )
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.FILLED,
-                            text = "Done",
+                            state = ButtonState(text = "Done", style = ButtonStyle.FILLED),
                             onClick = {
                                 showInputDialogWithoutContent = false
                             },
@@ -428,7 +417,7 @@ fun InputDialogScreen() {
                             modifier = Modifier.fillMaxWidth(),
                         )
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                         showInputDialogWithoutContent = false
                     },
                     modifier = Modifier,
@@ -469,15 +458,14 @@ fun InputDialogScreen() {
                                     ),
                                 ),
                             itemSelected = selectedItem,
-                            onItemChange = {
+                            onItemSelected = {
                                 selectedItem = it
                             },
                         )
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.FILLED,
-                            text = "Done",
+                            state = ButtonState(text = "Done", style = ButtonStyle.FILLED),
                             onClick = {
                                 showInputDialogWithError = false
                             },
@@ -490,7 +478,7 @@ fun InputDialogScreen() {
                             modifier = Modifier.fillMaxWidth(),
                         )
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                         showInputDialogWithError = false
                     },
                     modifier = Modifier,
@@ -523,7 +511,7 @@ fun InputDialogScreen() {
                             modifier = Modifier.focusRequester(focusRequester),
                             title = "Label",
                             inputTextFieldValue = inputValue3,
-                            onValueChanged = {
+                            onValueChange = {
                                 if (it != null) {
                                     inputValue3 = it
                                 }
@@ -544,14 +532,13 @@ fun InputDialogScreen() {
                                     ),
                                 ),
                             state = InputShellState.FOCUSED,
-                            onFocusChanged = {
+                            onFocusChange = {
                             },
                         )
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.FILLED,
-                            text = "Next",
+                            state = ButtonState(text = "Next", style = ButtonStyle.FILLED),
                             onClick = {
                                 showInputDialogWithSupportingText = false
                             },
@@ -564,7 +551,7 @@ fun InputDialogScreen() {
                             modifier = Modifier.fillMaxWidth(),
                         )
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                         showInputDialogWithSupportingText = false
                     },
                     modifier = Modifier,
@@ -598,7 +585,7 @@ fun InputDialogScreen() {
                             title = "Label",
                             state = InputShellState.ERROR,
                             itemSelected = selectedItem2,
-                            onItemChange = {
+                            onItemSelected = {
                                 selectedItem2 = it
                             },
                             supportingText =
@@ -618,8 +605,7 @@ fun InputDialogScreen() {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.FILLED,
-                            text = "Done",
+                            state = ButtonState(text = "Done", style = ButtonStyle.FILLED),
                             onClick = {
                                 showInputDialogWithSupportingTextAndLegend = false
                             },
@@ -632,7 +618,7 @@ fun InputDialogScreen() {
                             modifier = Modifier.fillMaxWidth(),
                         )
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                         showInputDialogWithSupportingTextAndLegend = false
                     },
                     modifier = Modifier,
@@ -722,7 +708,7 @@ fun InputDialogScreen() {
                                         }
                                 }
                             },
-                            onClearItemSelection = {
+                            onClear = {
                                 multiSelect2Items =
                                     multiSelect2Items.toMutableList().map {
                                         it.copy(checked = false)
@@ -735,8 +721,7 @@ fun InputDialogScreen() {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.FILLED,
-                            text = "Done",
+                            state = ButtonState(text = "Done", style = ButtonStyle.FILLED),
                             onClick = {
                                 showInputDialogWithBigOptionSet = false
                             },
@@ -749,7 +734,7 @@ fun InputDialogScreen() {
                             modifier = Modifier.fillMaxWidth(),
                         )
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                         showInputDialogWithBigOptionSet = false
                     },
                     modifier = Modifier,
@@ -1002,8 +987,7 @@ fun InputDialogDetails() {
                 Spacer(Modifier.size(Spacing.Spacing16))
 
                 Button(
-                    style = ButtonStyle.TONAL,
-                    text = "Add Comment",
+                    state = ButtonState(text = "Add Comment", style = ButtonStyle.TONAL),
                     onClick = {},
                     modifier = Modifier.fillMaxWidth(),
                     icon = {

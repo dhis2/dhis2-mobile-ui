@@ -31,7 +31,7 @@ fun InputUser(
         inputTextFieldValue = uiModel.inputTextFieldValue,
         isRequiredField = uiModel.isRequiredField,
         onImeActionClick = uiModel.onImeActionClick,
-        onValueChanged = uiModel.onValueChanged,
+        onValueChange = uiModel.onValueChange,
         keyboardOptions =
             KeyboardOptions(
                 imeAction = uiModel.imeAction,
@@ -39,7 +39,7 @@ fun InputUser(
             ),
         modifier = modifier,
         testTag = InputUserModel.INPUT_TYPE,
-        onFocusChanged = uiModel.onFocusChanged,
+        onFocusChange = uiModel.onFocusChange,
         actionButton = {
             SquareIconButton(
                 modifier = Modifier.testTag("USER_BUTTON"),
@@ -56,7 +56,7 @@ fun InputUser(
             )
         },
         autoCompleteList = uiModel.autoCompleteList,
-        autoCompleteItemSelected = uiModel.autoCompleteItemSelected,
+        onAutoCompleteItemSelected = uiModel.onAutoCompleteItemSelected,
         showDeleteButton = showDeleteButton,
         contentType = uiModel.contentType,
     )

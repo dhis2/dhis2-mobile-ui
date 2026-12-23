@@ -48,31 +48,31 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.TextColor
  * Used internally for most inputs.
  * @param title: is the value of the text to be shown.
  * @param state: controls the  state of the component. Will be Unfocused by default.
+ * @param legend: controls the optional legend composable.
+ * @param isRequiredField: controls whether the field is mandatory.
+ * @param inputStyle: manages the InputShell style.
+ * @param modifier: optional modifier.
  * @param primaryButton: controls the primary button composable if null will show nothing.
  * @param secondaryButton: controls  action button composable, if null will show nothing.
  * @param inputField: controls the input field composable.
  * @param supportingText: controls the supporting text data.
- * @param legend: controls the optional legend composable.
- * @param onFocusChanged: gives access to the onFocusChanged returns true if
+ * @param onFocusChange: gives access to the onFocusChange returns true if
  * item is focused.
- * @param isRequiredField: controls whether the field is mandatory.
- * @param modifier: optional modifier.
- * @param inputStyle: manages the InputShell style.
  */
 @Composable
 internal fun InputShell(
     title: String,
     state: InputShellState,
+    legend: @Composable (ColumnScope.() -> Unit)?,
+    isRequiredField: Boolean,
+    inputStyle: InputStyle,
+    modifier: Modifier = Modifier,
     primaryButton: @Composable (() -> Unit)? = null,
     secondaryButton: @Composable (() -> Unit)? = null,
     inputField: @Composable (() -> Unit)? = null,
-    legend: @Composable (ColumnScope.() -> Unit)?,
     supportingText: List<SupportingTextData>? = null,
     supportingTextTestTag: String = "",
-    onFocusChanged: ((Boolean) -> Unit)? = null,
-    isRequiredField: Boolean,
-    modifier: Modifier = Modifier.fillMaxWidth(),
-    inputStyle: InputStyle,
+    onFocusChange: ((Boolean) -> Unit)? = null,
     paddingValues: PaddingValues =
         PaddingValues(
             start = Spacing.Spacing16,
@@ -84,6 +84,7 @@ internal fun InputShell(
     Column(
         modifier =
             modifier
+                .fillMaxWidth()
                 .clip(shape = RoundedCornerShape(Radius.XS, Radius.XS))
                 .animateContentSize(),
     ) {
@@ -112,7 +113,7 @@ internal fun InputShell(
 
                             indicatorThickness = getIndicatorThickness(state, it.isFocused)
 
-                            onFocusChanged?.invoke(it.isFocused)
+                            onFocusChange?.invoke(it.isFocused)
                         }.padding(start = inputStyle.startIndent),
                 paddingValues = paddingValues,
                 backgroundColor = backgroundColor,
@@ -201,7 +202,7 @@ private fun SupportingTextSection(
             it.forEach { label ->
                 SupportingText(
                     label.text,
-                    label.state,
+                    state = label.state,
                     modifier = Modifier.testTag(supportingTextTestTag),
                 )
             }

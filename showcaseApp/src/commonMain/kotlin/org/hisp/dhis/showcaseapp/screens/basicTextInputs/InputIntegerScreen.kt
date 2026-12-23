@@ -16,24 +16,24 @@ import org.hisp.dhis.mobile.ui.designsystem.component.SupportingTextState
 @Composable
 fun InputIntegerScreen() {
     ColumnScreenContainer(title = BasicTextInputs.INPUT_INTEGER.label) {
-        ColumnComponentContainer("Basic Input Integer") {
+        ColumnComponentContainer(subTitle = "Basic Input Integer") {
             var inputValue1 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("12")) }
             InputInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue1,
-                onValueChanged = {
+                onValueChange = {
                     inputValue1 = it ?: TextFieldValue()
                 },
                 state = InputShellState.UNFOCUSED,
             )
         }
 
-        ColumnComponentContainer("Basic Input Integer with error") {
+        ColumnComponentContainer(subTitle = "Basic Input Integer with error") {
             var inputValueError by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) }
             InputInteger(
                 title = "Label",
                 inputTextFieldValue = inputValueError,
-                onValueChanged = {
+                onValueChange = {
                     inputValueError = it ?: TextFieldValue()
                 },
                 state = InputShellState.ERROR,
@@ -41,25 +41,25 @@ fun InputIntegerScreen() {
             )
         }
 
-        ColumnComponentContainer("Disabled Input Integer ") {
+        ColumnComponentContainer(subTitle = "Disabled Input Integer ") {
             var inputValue6 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
             InputInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue6,
                 state = InputShellState.DISABLED,
-                onValueChanged = {
+                onValueChange = {
                     inputValue6 = it ?: TextFieldValue()
                 },
             )
         }
 
-        ColumnComponentContainer("Disabled Input Integer with content ") {
+        ColumnComponentContainer(subTitle = "Disabled Input Integer with content ") {
             var inputValue7 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("1234")) }
             InputInteger(
                 title = "Label",
                 inputTextFieldValue = inputValue7,
                 state = InputShellState.DISABLED,
-                onValueChanged = {
+                onValueChange = {
                     inputValue7 = it ?: TextFieldValue()
                 },
             )

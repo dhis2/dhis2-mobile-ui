@@ -43,25 +43,26 @@ private const val MAX_INLINE_OPTIONS_TO_DISPLAY = 7
  * DHIS2 Input Radio Button. Wraps DHIS · [RadioButton].
  * @param title: controls the text to be shown for the title
  * @param radioButtonData: a list of [RadioButtonData] with parameters for options
+ * @param state: Manages the InputShell state
+ * @param onItemSelected: is a callback to notify which item has changed into the block.
  * @param modifier: allows a modifier to be passed externally
  * @param orientation: Controls how the radio buttons will be displayed, HORIZONTAL for rows or
  * VERTICAL for columns.
- * @param state: Manages the InputShell state
  * @param inputStyle: manages the InputShell style.
  * @param supportingText: is a list of SupportingTextData that
  * manages all the messages to be shown
  * @param legendData: manages the legendComponent
  * @param isRequired: controls whether the field is mandatory or not
  * @param itemSelected: controls which item is selected.
- * @param onItemChange: is a callback to notify which item has changed into the block.
  */
 @Composable
 fun InputRadioButton(
     title: String,
     radioButtonData: List<RadioButtonData>,
+    state: InputShellState,
+    onItemSelected: (RadioButtonData?) -> Unit,
     modifier: Modifier = Modifier,
     orientation: Orientation = VERTICAL,
-    state: InputShellState,
     inputStyle: InputStyle = InputStyle.DarkInputStyle,
     supportingText: List<SupportingTextData>? = null,
     legendData: LegendData? = null,
@@ -71,7 +72,6 @@ fun InputRadioButton(
     searchToFindMoreString: String = provideStringResource("search_to_see_more"),
     doneButtonText: String = provideStringResource("done"),
     itemSelected: RadioButtonData? = null,
-    onItemChange: (RadioButtonData?) -> Unit,
 ) {
     val focusRequester = remember { FocusRequester() }
     var showOptionsBottomSheet by remember { mutableStateOf(false) }
@@ -101,9 +101,9 @@ fun InputRadioButton(
                     content = updatedRadioButtonData,
                     itemSelected = itemSelected,
                     modifier = Modifier.offset(x = -Spacing.Spacing8),
-                    onItemChange = {
+                    onItemSelected = {
                         focusRequester.requestFocus()
-                        onItemChange.invoke(it)
+                        onItemSelected.invoke(it)
                     },
                 )
             } else {
@@ -156,7 +156,7 @@ fun InputRadioButton(
                         },
                         onClick = {
                             focusRequester.requestFocus()
-                            onItemChange.invoke(null)
+                            onItemSelected.invoke(null)
                         },
                     )
                 } else {
@@ -199,7 +199,7 @@ fun InputRadioButton(
                         },
                         onClick = {
                             focusRequester.requestFocus()
-                            onItemChange(null)
+                            onItemSelected(null)
                         },
                     )
                 }
@@ -222,13 +222,13 @@ fun InputRadioButton(
                     content = filteredItems.filterIsInstance<RadioButtonData>(),
                     itemSelected = itemSelected,
                     modifier = Modifier.fillMaxWidth(),
-                    onItemChange = {
+                    onItemSelected = {
                         focusRequester.requestFocus()
-                        onItemChange.invoke(it)
+                        onItemSelected.invoke(it)
                     },
                 )
             },
-            onDismiss = {
+            onDismissRequest = {
                 showOptionsBottomSheet = false
             },
         )

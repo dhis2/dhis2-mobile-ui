@@ -31,14 +31,14 @@ fun InputDropDownScreen() {
             )
         var selectedItem by remember { mutableStateOf<DropdownItem?>(null) }
 
-        ColumnComponentContainer("Basic Input Dropdown") {
+        ColumnComponentContainer(subTitle = "Basic Input Dropdown") {
             InputDropDown(
                 title = "Label",
                 state = InputShellState.UNFOCUSED,
                 itemCount = options.size,
                 onSearchOption = {},
                 fetchItem = { index -> options[index] },
-                onResetButtonClicked = {
+                onClear = {
                     selectedItem = null
                 },
                 onItemSelected = { _, item ->
@@ -56,7 +56,7 @@ fun InputDropDownScreen() {
                 itemCount = options.size,
                 onSearchOption = {},
                 fetchItem = { index -> options[index] },
-                onResetButtonClicked = {
+                onClear = {
                     selectedItem = null
                 },
                 onItemSelected = { _, item ->
@@ -79,7 +79,7 @@ fun InputDropDownScreen() {
                 itemCount = options.size,
                 onSearchOption = {},
                 fetchItem = { index -> options[index] },
-                onResetButtonClicked = {
+                onClear = {
                     selectedItem = null
                 },
                 onItemSelected = { _, item ->
@@ -92,7 +92,7 @@ fun InputDropDownScreen() {
             )
         }
 
-        ColumnComponentContainer("Basic Input Dropdown for large set") {
+        ColumnComponentContainer(subTitle = "Basic Input Dropdown for large set") {
             var selectedItem4 by remember { mutableStateOf<DropdownItem?>(null) }
             var filteredItems by remember { mutableStateOf(options) }
             InputDropDown(
@@ -104,7 +104,7 @@ fun InputDropDownScreen() {
                 },
                 fetchItem = { index -> filteredItems[index] },
                 useDropDown = false,
-                onResetButtonClicked = {
+                onClear = {
                     selectedItem4 = null
                 },
                 onItemSelected = { _, item ->
@@ -117,7 +117,7 @@ fun InputDropDownScreen() {
             )
         }
 
-        ColumnComponentContainer("Basic Input Dropdown for large set and devices with edge to edge enabled") {
+        ColumnComponentContainer(subTitle = "Basic Input Dropdown for large set and devices with edge to edge enabled") {
             var selectedItem4 by remember { mutableStateOf<DropdownItem?>(null) }
             var filteredItems by remember { mutableStateOf(options) }
             InputDropDown(
@@ -129,7 +129,7 @@ fun InputDropDownScreen() {
                 },
                 fetchItem = { index -> filteredItems[index] },
                 useDropDown = false,
-                onResetButtonClicked = {
+                onClear = {
                     selectedItem4 = null
                 },
                 onItemSelected = { _, item ->
@@ -142,7 +142,7 @@ fun InputDropDownScreen() {
             )
         }
 
-        ColumnComponentContainer("Basic Input Dropdown with content ") {
+        ColumnComponentContainer(subTitle = "Basic Input Dropdown with content ") {
             var selectedItem1 by remember { mutableStateOf<DropdownItem?>(options[0]) }
             InputDropDown(
                 title = "Label",
@@ -151,7 +151,7 @@ fun InputDropDownScreen() {
                 onSearchOption = {},
                 fetchItem = { index -> options[index] },
                 useDropDown = false,
-                onResetButtonClicked = {
+                onClear = {
                     selectedItem1 = null
                 },
                 onItemSelected = { _, item ->
@@ -164,7 +164,7 @@ fun InputDropDownScreen() {
             )
         }
 
-        ColumnComponentContainer("Basic Input Dropdown with content and no reset button ") {
+        ColumnComponentContainer(subTitle = "Basic Input Dropdown with content and no reset button ") {
             var selectedItem1 by remember { mutableStateOf<DropdownItem?>(options[0]) }
             InputDropDown(
                 title = "Label",
@@ -173,7 +173,7 @@ fun InputDropDownScreen() {
                 onSearchOption = {},
                 fetchItem = { index -> options[index] },
                 useDropDown = false,
-                onResetButtonClicked = {
+                onClear = {
                     selectedItem1 = null
                 },
                 onItemSelected = { _, item ->
@@ -187,7 +187,7 @@ fun InputDropDownScreen() {
             )
         }
 
-        ColumnComponentContainer("Error Input Dropdown ") {
+        ColumnComponentContainer(subTitle = "Error Input Dropdown ") {
             var selectedItem2 by remember { mutableStateOf<DropdownItem?>(null) }
             InputDropDown(
                 title = "Label",
@@ -196,7 +196,7 @@ fun InputDropDownScreen() {
                 onSearchOption = {},
                 fetchItem = { index -> options[index] },
                 useDropDown = false,
-                onResetButtonClicked = {
+                onClear = {
                     selectedItem2 = null
                 },
                 onItemSelected = { _, item ->
@@ -209,7 +209,7 @@ fun InputDropDownScreen() {
             )
         }
 
-        ColumnComponentContainer("Disabled Input Dropdown with content ") {
+        ColumnComponentContainer(subTitle = "Disabled Input Dropdown with content ") {
             var selectedItem3 by remember { mutableStateOf<DropdownItem?>(options[1]) }
             InputDropDown(
                 title = "Label",
@@ -218,7 +218,7 @@ fun InputDropDownScreen() {
                 onSearchOption = {},
                 fetchItem = { index -> options[index] },
                 useDropDown = false,
-                onResetButtonClicked = {
+                onClear = {
                     selectedItem3 = null
                 },
                 onItemSelected = { _, item ->
@@ -231,7 +231,7 @@ fun InputDropDownScreen() {
             )
         }
 
-        ColumnComponentContainer("Input Dropdown with 5000 items ") {
+        ColumnComponentContainer(subTitle = "Input Dropdown with 5000 items ") {
             val dropdownItems = mutableListOf<DropdownItem>()
             for (i in 1..5000) {
                 dropdownItems.add(DropdownItem("$i"))
@@ -244,7 +244,7 @@ fun InputDropDownScreen() {
                 onSearchOption = {},
                 fetchItem = { index -> options[index] },
                 useDropDown = false,
-                onResetButtonClicked = {
+                onClear = {
                     selectedItem = null
                 },
                 onItemSelected = { _, item ->

@@ -22,7 +22,7 @@ fun TabsScreen() {
     GroupComponentDropDown(
         dropdownItems = screenDropdownItemList.toList(),
         onItemSelected = { currentScreen.value = getCurrentScreen(it.label) },
-        onResetButtonClicked = { currentScreen.value = Tabs.NO_COMPONENT_SELECTED },
+        onClear = { currentScreen.value = Tabs.NO_COMPONENT_SELECTED },
         selectedItem = DropdownItem(currentScreen.value.label),
     )
 

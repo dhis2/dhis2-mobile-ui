@@ -12,7 +12,7 @@ import org.hisp.dhis.mobile.ui.designsystem.component.SearchBar
 @Composable
 fun SearchBarScreen() {
     ColumnScreenContainer(title = "Search bar component") {
-        ColumnComponentContainer("Search bar") {
+        ColumnComponentContainer(subTitle = "Search bar") {
             var text by rememberSaveable {
                 mutableStateOf("")
             }
@@ -24,7 +24,7 @@ fun SearchBarScreen() {
             )
         }
 
-        ColumnComponentContainer("Search bar") {
+        ColumnComponentContainer(subTitle = "Search bar") {
             var text2 by rememberSaveable {
                 mutableStateOf("Input")
             }

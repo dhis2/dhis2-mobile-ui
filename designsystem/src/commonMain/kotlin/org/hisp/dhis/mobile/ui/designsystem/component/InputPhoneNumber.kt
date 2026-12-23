@@ -18,44 +18,44 @@ import org.hisp.dhis.mobile.ui.designsystem.component.parameter.ParameterInputSt
  * Input that allows only numeric values for entering phone number.
  *
  * @param title: controls the text to be shown for the title.
- * @param onCallActionClicked: callback to when call phone number button is clicked.
+ * @param onCallActionClick: callback to when call phone number button is clicked.
+ * @param state: Manages the InputShell state.
  * @param modifier: allows a modifier to be passed externally.
  * @param maxLength: number of characters/digits that can be entered.
  * @param minLength: number of characters/digits that needs be entered to enable phone button.
- * @param state: Manages the InputShell state.
  * @param inputStyle: manages the InputShell style.
  * @param legendData: manages the legendComponent.
  * @param inputTextFieldValue: manages the value of the text in the input field.
  * @param isRequiredField: controls whether the field is mandatory or not.
  * @param autoCompleteList: List of strings to be used for autocomplete dropdown.
- * @param autoCompleteItemSelected: gives access to the autocomplete item selection.
+ * @param onAutoCompleteItemSelected: gives access to the autocomplete item selection.
  * @param onImeActionClick: gives access to the imeAction event.
- * @param onValueChanged: gives access to the onValueChanged event.
- * @param onFocusChanged: gives access to the onFocusChanged returns true if
+ * @param onValueChange: gives access to the onValueChange event.
+ * @param onFocusChange: gives access to the onFocusChange returns true if
  * item is focused.
  * @param imeAction: controls the imeAction button to be shown.
- * @param allowedCharacters: the characters to allow.
  * @param supportingText: is a list of SupportingTextData that
  * manages all the messages to be shown.
+ * @param allowedCharacters: the characters to allow.
  * @param showDeleteButton: controls whether the delete button is shown or not.
  */
 @Composable
 fun InputPhoneNumber(
     title: String,
-    onCallActionClicked: () -> Unit,
+    onCallActionClick: () -> Unit,
+    state: InputShellState,
     modifier: Modifier = Modifier,
     maxLength: Int = 12,
     minLength: Int = 4,
-    state: InputShellState,
     inputStyle: InputStyle = InputStyle.DarkInputStyle,
     legendData: LegendData? = null,
     inputTextFieldValue: TextFieldValue? = null,
     isRequiredField: Boolean = false,
     autoCompleteList: List<String>? = null,
-    autoCompleteItemSelected: ((String?) -> Unit)? = null,
+    onAutoCompleteItemSelected: ((String?) -> Unit)? = null,
     onImeActionClick: ((ImeAction) -> Unit)? = null,
-    onValueChanged: ((TextFieldValue?) -> Unit)? = null,
-    onFocusChanged: ((Boolean) -> Unit) = {},
+    onValueChange: ((TextFieldValue?) -> Unit)? = null,
+    onFocusChange: ((Boolean) -> Unit) = {},
     imeAction: ImeAction = ImeAction.Next,
     supportingText: List<SupportingTextData>? = emptyList(),
     allowedCharacters: RegExValidations = RegExValidations.PHONE_NUMBER,
@@ -71,9 +71,9 @@ fun InputPhoneNumber(
         inputTextFieldValue = inputTextFieldValue,
         isRequiredField = isRequiredField,
         onImeActionClick = onImeActionClick,
-        onValueChanged = {
+        onValueChange = {
             if ((it.text.length) <= maxLength) {
-                onValueChanged?.invoke(it)
+                onValueChange?.invoke(it)
             } else {
                 // no-op
             }
@@ -97,13 +97,13 @@ fun InputPhoneNumber(
                     )
                 },
                 onClick = {
-                    onCallActionClicked.invoke()
+                    onCallActionClick.invoke()
                 },
             )
         },
-        onFocusChanged = onFocusChanged,
+        onFocusChange = onFocusChange,
         autoCompleteList = autoCompleteList,
-        autoCompleteItemSelected = autoCompleteItemSelected,
+        onAutoCompleteItemSelected = onAutoCompleteItemSelected,
         showDeleteButton = showDeleteButton,
     )
 }

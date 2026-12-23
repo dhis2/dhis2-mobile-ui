@@ -51,7 +51,7 @@ fun RadioButtonScreen() {
     }
 
     ColumnScreenContainer(title = ButtonScreens.RADIO.label) {
-        ColumnComponentContainer("Text Radio Button") {
+        ColumnComponentContainer(subTitle = "Text Radio Button") {
             TextRadioButtonPreview(selected == option1, true, option1) {
                 selected = option1
             }
@@ -66,7 +66,7 @@ fun RadioButtonScreen() {
             }
         }
 
-        ColumnComponentContainer("Radio Button") {
+        ColumnComponentContainer(subTitle = "Radio Button") {
             Column {
                 RowComponentContainer {
                     RadioButtonPreview(selected = true, enabled = true)
@@ -79,15 +79,25 @@ fun RadioButtonScreen() {
             }
         }
 
-        ColumnComponentContainer("Horizontal Radio Button Block") {
-            RadioButtonBlock(Orientation.HORIZONTAL, radioButtonDataItemsHorizontal, selectedItemHorizontal) {
-                selectedItemHorizontal = it
-            }
+        ColumnComponentContainer(subTitle = "Horizontal Radio Button Block") {
+            RadioButtonBlock(
+                orientation = Orientation.HORIZONTAL,
+                content = radioButtonDataItemsHorizontal,
+                itemSelected = selectedItemHorizontal,
+                onItemSelected = {
+                    selectedItemHorizontal = it
+                },
+            )
         }
-        ColumnComponentContainer("Vertical Radio Button Block") {
-            RadioButtonBlock(Orientation.VERTICAL, radioButtonDataItemsVertical, selectedItemVertical) {
-                selectedItemVertical = it
-            }
+        ColumnComponentContainer(subTitle = "Vertical Radio Button Block") {
+            RadioButtonBlock(
+                orientation = Orientation.VERTICAL,
+                content = radioButtonDataItemsVertical,
+                itemSelected = selectedItemVertical,
+                onItemSelected = {
+                    selectedItemVertical = it
+                },
+            )
         }
     }
 }

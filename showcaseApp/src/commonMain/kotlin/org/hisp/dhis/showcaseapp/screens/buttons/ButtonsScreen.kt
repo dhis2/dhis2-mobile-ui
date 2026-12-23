@@ -20,7 +20,7 @@ fun ButtonsScreen() {
     GroupComponentDropDown(
         dropdownItems = screenDropdownItemList.toList(),
         onItemSelected = { currentScreen.value = getCurrentScreen(it.label) },
-        onResetButtonClicked = { currentScreen.value = ButtonScreens.NO_COMPONENT_SELECTED },
+        onClear = { currentScreen.value = ButtonScreens.NO_COMPONENT_SELECTED },
         selectedItem = DropdownItem(currentScreen.value.label),
     )
     when (currentScreen.value) {

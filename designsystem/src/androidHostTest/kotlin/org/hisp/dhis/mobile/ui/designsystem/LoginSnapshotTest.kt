@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.mobile.ui.designsystem
 
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -9,6 +7,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.TextFieldValue
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
 import org.hisp.dhis.mobile.ui.designsystem.component.ButtonStyle
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnScreenContainer
 import org.hisp.dhis.mobile.ui.designsystem.component.InputPassword
@@ -31,16 +30,16 @@ class LoginSnapshotTest {
                 InputQRCode(
                     "Server URL",
                     inputTextFieldValue = TextFieldValue("https://play.dhis2.org/40"),
-                    onQRButtonClicked = {},
+                    onQRButtonClick = {},
                     state = InputShellState.UNFOCUSED,
-                    onValueChanged = { },
+                    onValueChange = { },
                 )
                 InputUser(
                     InputUserModel(
                         "Username",
                         inputTextFieldValue = TextFieldValue("android"),
                         state = InputShellState.UNFOCUSED,
-                        onValueChanged = { },
+                        onValueChange = { },
                     ),
                 )
                 InputPassword(
@@ -48,14 +47,13 @@ class LoginSnapshotTest {
                         "Password",
                         inputTextFieldValue = TextFieldValue("password"),
                         state = InputShellState.UNFOCUSED,
-                        onValueChanged = { },
+                        onValueChange = { },
                     ),
                 )
 
                 Button(
-                    style = ButtonStyle.FILLED,
+                    state = ButtonState(text = "Log In", enabled = true, style = ButtonStyle.FILLED),
                     onClick = {},
-                    text = "Log In",
                     icon = {
                         Icon(
                             imageVector = Icons.AutoMirrored.Outlined.Login,
@@ -63,7 +61,6 @@ class LoginSnapshotTest {
                         )
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    enabled = true,
                 )
             }
         }

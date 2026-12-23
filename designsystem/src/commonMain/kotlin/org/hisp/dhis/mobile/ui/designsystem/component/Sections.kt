@@ -75,36 +75,36 @@ enum class SectionState {
 
 /**
  * DHIS2 Section
- * @param modifier: optional modifier.
- * @param isLastSection: whether section is last or not.
  * @param title: the title to be shown.
  * @param description: optional description to be shown.
  * @param completedFields: number of completed fields.
  * @param totalFields: total number of fields.
  * @param state: [SectionState] can be OPEN, CLOSE, FIXED or NO_HEADER.
  * @param errorCount: number of errors in section.
- * @param errorMessage: error message to be used.
  * @param warningCount: number of warnings in section.
- * @param warningMessage: warning message to be used.
  * @param onNextSection: access to next section clicked event.
  * @param onSectionClick: access to section clicked event.
+ * @param modifier: optional modifier.
+ * @param isLastSection: whether section is last or not.
+ * @param errorMessage: error message to be used.
+ * @param warningMessage: warning message to be used.
  * @param content: composable content to be displayed within the section.
  */
 @Composable
 fun Section(
-    modifier: Modifier = Modifier,
-    isLastSection: Boolean = false,
     title: String,
     description: String?,
     completedFields: Int,
     totalFields: Int,
     state: SectionState,
     errorCount: Int,
-    errorMessage: String? = null,
     warningCount: Int,
-    warningMessage: String? = null,
     onNextSection: () -> Unit,
     onSectionClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    isLastSection: Boolean = false,
+    errorMessage: String? = null,
+    warningMessage: String? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     when (state) {
@@ -132,7 +132,6 @@ fun Section(
 
 @Composable
 internal fun SectionBlock(
-    modifier: Modifier,
     isLastSection: Boolean,
     title: String,
     description: String?,
@@ -145,6 +144,7 @@ internal fun SectionBlock(
     warningMessage: String?,
     onNextSection: () -> Unit,
     onSectionClick: () -> Unit,
+    modifier: Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     var sectionState by remember(state) { mutableStateOf(state) }
@@ -194,7 +194,8 @@ internal fun SectionBlock(
         if (!isLastSection && sectionState == SectionState.OPEN) {
             NextSectionButton(
                 modifier = Modifier.align(Alignment.End),
-            ) { onNextSection() }
+                onClick = { onNextSection() },
+            )
         }
     }
 }
@@ -219,19 +220,19 @@ internal fun SectionContent(
 
 @Composable
 internal fun SectionHeader(
-    modifier: Modifier = Modifier,
     title: String,
     description: String?,
     completedFields: Int,
     totalFields: Int,
     sectionState: SectionState,
     errorCount: Int,
-    errorMessage: String? = null,
     warningCount: Int,
+    onSectionClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    errorMessage: String? = null,
     warningMessage: String? = null,
     showFieldsLabel: String = provideStringResource("show_fields"),
     hideFieldsLabel: String = provideStringResource("hide_fields"),
-    onSectionClick: () -> Unit,
 ) {
     val sectionStateButtonLabel by remember(sectionState) {
         derivedStateOf {
@@ -290,9 +291,10 @@ internal fun SectionHeader(
                 modifier = Modifier.weight(1f),
             ) {
                 SectionTitle(
-                    modifier
-                        .fillMaxWidth()
-                        .testTag(SectionTestTag.TITLE),
+                    modifier =
+                        modifier
+                            .fillMaxWidth()
+                            .testTag(SectionTestTag.TITLE),
                     title = title,
                 )
                 description?.let {
@@ -347,8 +349,8 @@ internal fun SectionHeader(
 
 @Composable
 internal fun SectionTitle(
-    modifier: Modifier = Modifier,
     title: String,
+    modifier: Modifier = Modifier,
 ) {
     Text(
         modifier = modifier,
@@ -360,9 +362,9 @@ internal fun SectionTitle(
 
 @Composable
 internal fun CompletionLabel(
-    modifier: Modifier = Modifier,
     completedFields: Int,
     totalFields: Int,
+    modifier: Modifier = Modifier,
 ) {
     Box(
         modifier =
@@ -407,8 +409,8 @@ internal fun StateIndicator(
 
 @Composable
 internal fun NextSectionButton(
-    modifier: Modifier,
     onClick: () -> Unit,
+    modifier: Modifier,
 ) {
     Button(
         modifier = modifier,

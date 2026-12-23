@@ -16,7 +16,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -47,10 +46,7 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.hoverPointerIcon
  * Used to display information on input value based on a range of values.
  * @param legendData data class with all parameters for component.
  * @param modifier optional modifier.
- * @param windowInsets optional window insets to be used by the bottom sheet.
- * @param bottomSheetLowerPadding optional bottom sheet lower padding.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Legend(
     legendData: LegendData,
@@ -147,9 +143,10 @@ fun Legend(
                     tint = DHIS2Theme.colorScheme.primary,
                 )
             },
-        ) {
-            showBottomSheetShell = false
-        }
+            onDismissRequest = {
+                showBottomSheetShell = false
+            },
+        )
     }
 }
 
@@ -235,20 +232,18 @@ data class LegendDescriptionData(
  * @param color of legend.
  * @param title text to be displayed.
  * @param popUpLegendDescriptionData list of [LegendDescriptionData] with information for the
+ * @param windowInsets optional window insets to be used by the bottom sheet.
  * legend range description pop up.
  */
-data class LegendData
-    @OptIn(ExperimentalMaterial3Api::class)
-    constructor(
-        val color: Color,
-        val title: String,
-        val popUpLegendDescriptionData: List<LegendDescriptionData>? = null,
-        val windowInsets: @Composable () -> WindowInsets = defaultLegendWindowInsets,
-    )
+data class LegendData(
+    val color: Color,
+    val title: String,
+    val popUpLegendDescriptionData: List<LegendDescriptionData>? = null,
+    val windowInsets: @Composable () -> WindowInsets = defaultLegendWindowInsets,
+)
 
 /**
  * Shared default for [LegendData.windowInsets] so that two [LegendData] instances built with the
  * same arguments are equal (a lambda literal default would create a new instance per call).
  */
-@OptIn(ExperimentalMaterial3Api::class)
 private val defaultLegendWindowInsets: @Composable () -> WindowInsets = { BottomSheetShellDefaults.windowInsets() }

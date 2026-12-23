@@ -37,7 +37,7 @@ class InputAgeTest {
                                 title = "Label",
                             ),
                     ),
-                onValueChanged = {
+                onValueChange = {
                     // no-op
                 },
             )
@@ -62,7 +62,7 @@ class InputAgeTest {
                             ),
                         inputType = AgeInputType.DateOfBirth.EMPTY,
                     ),
-                onValueChanged = {
+                onValueChange = {
                     // no-op
                 },
             )
@@ -88,7 +88,7 @@ class InputAgeTest {
                             ),
                         inputType = AgeInputType.DateOfBirth.EMPTY,
                     ),
-                onValueChanged = {
+                onValueChange = {
                     inputType = it ?: AgeInputType.None
                 },
             )
@@ -112,7 +112,7 @@ class InputAgeTest {
                             ),
                         inputType = AgeInputType.Age.EMPTY,
                     ),
-                onValueChanged = {
+                onValueChange = {
                     // no-op
                 },
             )
@@ -138,7 +138,7 @@ class InputAgeTest {
                             ),
                         inputType = AgeInputType.Age.EMPTY,
                     ),
-                onValueChanged = {
+                onValueChange = {
                     inputType = it ?: AgeInputType.None
                 },
             )
@@ -163,7 +163,7 @@ class InputAgeTest {
                             ),
                         inputType = inputType,
                     ),
-                onValueChanged = {
+                onValueChange = {
                     inputType = it ?: AgeInputType.None
                 },
             )
@@ -192,7 +192,7 @@ class InputAgeTest {
                             ),
                         inputType = input,
                     ),
-                onValueChanged = {
+                onValueChange = {
                     // no-op
                 },
             )
@@ -222,7 +222,7 @@ class InputAgeTest {
                             ),
                         inputType = inputType,
                     ),
-                onValueChanged = {
+                onValueChange = {
                     inputType = it ?: AgeInputType.None
                 },
             )
@@ -247,7 +247,7 @@ class InputAgeTest {
                             ),
                         inputType = inputType,
                     ),
-                onValueChanged = {
+                onValueChange = {
                     inputType = it ?: AgeInputType.None
                 },
             )
@@ -284,7 +284,7 @@ class InputAgeTest {
                             ),
                         inputType = AgeInputType.DateOfBirth(TextFieldValue("1991-11-27")),
                     ),
-                onValueChanged = {
+                onValueChange = {
                     // no-op
                 },
             )
@@ -312,7 +312,7 @@ class InputAgeTest {
                             ),
                         inputType = AgeInputType.DateOfBirth(TextFieldValue(futureDate)),
                     ),
-                onValueChanged = {
+                onValueChange = {
                     // no-op
                 },
             )
@@ -334,7 +334,7 @@ class InputAgeTest {
                             ),
                         inputType = AgeInputType.DateOfBirth(TextFieldValue("1004-9999-9999")),
                     ),
-                onValueChanged = {
+                onValueChange = {
                     // no-op
                 },
             )
@@ -360,7 +360,7 @@ class InputAgeTest {
                             ),
                         inputType = inputType,
                     ),
-                onValueChanged = {
+                onValueChange = {
                     inputType = it ?: AgeInputType.None
                 },
             )
@@ -400,7 +400,7 @@ class InputAgeTest {
                             ),
                         inputType = inputType,
                     ),
-                onValueChanged = {
+                onValueChange = {
                     inputType = it ?: AgeInputType.None
                 },
             )

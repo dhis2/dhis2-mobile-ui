@@ -46,7 +46,7 @@ class InputLetterTest {
                 title = "Label",
                 modifier = Modifier.testTag("INPUT_LETTER"),
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     inputValue = it ?: TextFieldValue()
                 },
                 state = InputShellState.UNFOCUSED,
@@ -78,7 +78,7 @@ class InputLetterTest {
                 title = "Label",
                 modifier = Modifier.testTag("INPUT_LETTER"),
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     inputValue = it ?: TextFieldValue()
                 },
                 state = InputShellState.UNFOCUSED,
@@ -99,7 +99,7 @@ class InputLetterTest {
                 title = "Label",
                 modifier = Modifier.testTag("INPUT_LETTER"),
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     inputValue = it ?: TextFieldValue()
                 },
                 state = InputShellState.UNFOCUSED,
@@ -151,7 +151,7 @@ class InputLetterTest {
                 title = "Label",
                 modifier = Modifier.testTag("INPUT_LETTER"),
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     inputValue = it ?: TextFieldValue()
                 },
                 state = InputShellState.UNFOCUSED,

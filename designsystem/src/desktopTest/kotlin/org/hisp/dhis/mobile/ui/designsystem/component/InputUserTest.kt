@@ -49,7 +49,7 @@ class InputUserTest {
                 InputUserModel(
                     title = "Label",
                     inputTextFieldValue = inputValue,
-                    onValueChanged = {
+                    onValueChange = {
                         inputValue = it ?: TextFieldValue()
                     },
                     state = InputShellState.UNFOCUSED,
@@ -83,7 +83,7 @@ class InputUserTest {
                 InputUserModel(
                     title = "Label",
                     inputTextFieldValue = inputValue,
-                    onValueChanged = {
+                    onValueChange = {
                         inputValue = it ?: TextFieldValue()
                     },
                     state = InputShellState.UNFOCUSED,
@@ -105,7 +105,7 @@ class InputUserTest {
                 InputUserModel(
                     title = "Label",
                     inputTextFieldValue = inputValue,
-                    onValueChanged = {
+                    onValueChange = {
                         inputValue = it ?: TextFieldValue()
                     },
                     state = InputShellState.UNFOCUSED,
@@ -128,7 +128,7 @@ class InputUserTest {
                     title = "Label",
                     state = InputShellState.DISABLED,
                     inputTextFieldValue = inputValue,
-                    onValueChanged = {
+                    onValueChange = {
                         inputValue = it ?: TextFieldValue()
                     },
                 ),

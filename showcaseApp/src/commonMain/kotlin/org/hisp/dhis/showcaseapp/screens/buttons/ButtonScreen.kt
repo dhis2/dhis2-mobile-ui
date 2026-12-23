@@ -17,7 +17,7 @@ import org.hisp.dhis.showcaseapp.screens.previews.ButtonPreviewWithIcon
 @Composable
 fun ButtonScreen() {
     ColumnScreenContainer(title = ButtonScreens.BUTTON.label) {
-        ColumnComponentContainer("Filled") {
+        ColumnComponentContainer(subTitle = "Filled") {
             RowComponentContainer {
                 ButtonPreview("Label", ButtonStyle.FILLED)
                 ButtonPreview("Label", ButtonStyle.FILLED, false)
@@ -28,7 +28,7 @@ fun ButtonScreen() {
             }
         }
 
-        ColumnComponentContainer("Outlined") {
+        ColumnComponentContainer(subTitle = "Outlined") {
             RowComponentContainer {
                 ButtonPreview("Label")
                 ButtonPreview("Label", ButtonStyle.OUTLINED, false)
@@ -39,7 +39,7 @@ fun ButtonScreen() {
             }
         }
 
-        ColumnComponentContainer("Text") {
+        ColumnComponentContainer(subTitle = "Text") {
             RowComponentContainer {
                 ButtonPreview("Label", ButtonStyle.TEXT)
                 ButtonPreview("Label", ButtonStyle.TEXT, false)
@@ -50,7 +50,7 @@ fun ButtonScreen() {
             }
         }
 
-        ColumnComponentContainer("Elevated") {
+        ColumnComponentContainer(subTitle = "Elevated") {
             RowComponentContainer {
                 ButtonPreview("Label", ButtonStyle.ELEVATED)
                 ButtonPreview("Label", ButtonStyle.ELEVATED, false)
@@ -61,7 +61,7 @@ fun ButtonScreen() {
             }
         }
 
-        ColumnComponentContainer("Tonal") {
+        ColumnComponentContainer(subTitle = "Tonal") {
             RowComponentContainer {
                 ButtonPreview("Label", ButtonStyle.TONAL)
                 ButtonPreview("Label", ButtonStyle.TONAL, false)
@@ -72,7 +72,7 @@ fun ButtonScreen() {
             }
         }
 
-        ColumnComponentContainer("Keyboard") {
+        ColumnComponentContainer(subTitle = "Keyboard") {
             RowComponentContainer {
                 ButtonPreview("Label", ButtonStyle.KEYBOARDKEY)
                 ButtonPreview("Label", ButtonStyle.KEYBOARDKEY, false)
@@ -84,7 +84,7 @@ fun ButtonScreen() {
         }
 
         Title("Error Buttons")
-        ColumnComponentContainer("Filled") {
+        ColumnComponentContainer(subTitle = "Filled") {
             RowComponentContainer {
                 ButtonPreview("Label", ButtonStyle.FILLED, true, ColorStyle.ERROR)
                 ButtonPreview("Label", ButtonStyle.FILLED, false, ColorStyle.ERROR)
@@ -95,7 +95,7 @@ fun ButtonScreen() {
             }
         }
 
-        ColumnComponentContainer("Outlined") {
+        ColumnComponentContainer(subTitle = "Outlined") {
             RowComponentContainer {
                 ButtonPreview("Label", ButtonStyle.OUTLINED, true, ColorStyle.ERROR)
                 ButtonPreview("Label", ButtonStyle.OUTLINED, false, ColorStyle.ERROR)
@@ -106,7 +106,7 @@ fun ButtonScreen() {
             }
         }
 
-        ColumnComponentContainer("Text") {
+        ColumnComponentContainer(subTitle = "Text") {
             RowComponentContainer {
                 ButtonPreview("Label", ButtonStyle.TEXT, true, ColorStyle.ERROR)
                 ButtonPreview("Label", ButtonStyle.TEXT, false, ColorStyle.ERROR)
@@ -118,7 +118,7 @@ fun ButtonScreen() {
         }
 
         Title("Warning Buttons")
-        ColumnComponentContainer("Filled") {
+        ColumnComponentContainer(subTitle = "Filled") {
             RowComponentContainer {
                 ButtonPreview("Label", ButtonStyle.FILLED, true, ColorStyle.WARNING)
                 ButtonPreview("Label", ButtonStyle.FILLED, false, ColorStyle.WARNING)
@@ -129,7 +129,7 @@ fun ButtonScreen() {
             }
         }
 
-        ColumnComponentContainer("Outlined") {
+        ColumnComponentContainer(subTitle = "Outlined") {
             RowComponentContainer {
                 ButtonPreview("Label", ButtonStyle.OUTLINED, true, ColorStyle.WARNING)
                 ButtonPreview("Label", ButtonStyle.OUTLINED, false, ColorStyle.WARNING)
@@ -140,7 +140,7 @@ fun ButtonScreen() {
             }
         }
 
-        ColumnComponentContainer("Text") {
+        ColumnComponentContainer(subTitle = "Text") {
             RowComponentContainer {
                 ButtonPreview("Label", ButtonStyle.TEXT, true, ColorStyle.WARNING)
                 ButtonPreview("Label", ButtonStyle.TEXT, false, ColorStyle.WARNING)
@@ -152,14 +152,14 @@ fun ButtonScreen() {
         }
 
         Title("Overridden text color Buttons")
-        ColumnComponentContainer("Text colors") {
+        ColumnComponentContainer(subTitle = "Text colors") {
             RowComponentContainer {
                 ButtonPreview("Label", ButtonStyle.TEXT, true, textColor = Color(0xFF862F75))
             }
-            RowComponentContainer("Disabled") {
+            RowComponentContainer(title = "Disabled") {
                 ButtonPreview("Label", ButtonStyle.TEXT, false, textColor = Color(0xFF862F75))
             }
-            RowComponentContainer("On primary", modifier = Modifier.background(MaterialTheme.colorScheme.primary)) {
+            RowComponentContainer(title = "On primary", modifier = Modifier.background(MaterialTheme.colorScheme.primary)) {
                 ButtonPreview("Label", ButtonStyle.TEXT, true, textColor = MaterialTheme.colorScheme.onPrimary)
             }
         }

@@ -16,58 +16,58 @@ import org.hisp.dhis.mobile.ui.designsystem.component.SupportingTextState
 @Composable
 fun InputLinkScreen() {
     ColumnScreenContainer(title = ActionInputs.INPUT_LINK.label) {
-        ColumnComponentContainer("Basic Link ") {
+        ColumnComponentContainer(subTitle = "Basic Link ") {
             var inputText1 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
 
             InputLink(
                 title = "Label",
                 supportingText = listOf(SupportingTextData("Example: example.com")),
                 inputTextFieldValue = inputText1,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputText1 = it
                     }
                 },
-                onLinkActionCLicked = {},
+                onLinkActionClick = {},
                 state = InputShellState.UNFOCUSED,
             )
         }
 
-        ColumnComponentContainer("Basic Link with invalid link ") {
+        ColumnComponentContainer(subTitle = "Basic Link with invalid link ") {
             var inputText2 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("example.")) }
 
             InputLink(
                 title = "Label",
                 supportingText = listOf(SupportingTextData("Example: example.com")),
                 inputTextFieldValue = inputText2,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputText2 = it
                     }
                 },
-                onLinkActionCLicked = {},
+                onLinkActionClick = {},
                 state = InputShellState.UNFOCUSED,
             )
         }
 
-        ColumnComponentContainer("Basic Link with valid link ") {
+        ColumnComponentContainer(subTitle = "Basic Link with valid link ") {
             var inputText3 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(("example.com"))) }
 
             InputLink(
                 title = "Label",
                 supportingText = listOf(SupportingTextData("Example: example.com")),
                 inputTextFieldValue = inputText3,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputText3 = it
                     }
                 },
-                onLinkActionCLicked = {},
+                onLinkActionClick = {},
                 state = InputShellState.UNFOCUSED,
             )
         }
 
-        ColumnComponentContainer("Error Link required field ") {
+        ColumnComponentContainer(subTitle = "Error Link required field ") {
             var inputText4 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
             InputLink(
                 title = "Label",
@@ -75,27 +75,27 @@ fun InputLinkScreen() {
                 supportingText = listOf(SupportingTextData("Required", SupportingTextState.ERROR)),
                 inputTextFieldValue = inputText4,
                 isRequiredField = true,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputText4 = it
                     }
                 },
-                onLinkActionCLicked = {},
+                onLinkActionClick = {},
             )
         }
 
-        ColumnComponentContainer("Disabled Link with content ") {
+        ColumnComponentContainer(subTitle = "Disabled Link with content ") {
             var inputText5 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("example.com")) }
             InputLink(
                 title = "Label",
                 state = InputShellState.DISABLED,
                 inputTextFieldValue = inputText5,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputText5 = it
                     }
                 },
-                onLinkActionCLicked = {},
+                onLinkActionClick = {},
             )
         }
     }

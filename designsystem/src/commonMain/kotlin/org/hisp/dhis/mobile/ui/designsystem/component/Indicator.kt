@@ -69,16 +69,16 @@ import org.intellij.markdown.flavours.gfm.GFMTokenTypes.TABLE_SEPARATOR
  * is complemented by a color badge for visual distinction.
  * This configuration allows for clear and efficient presentation of important data points.
  * @param title: the header to be displayed.
- * @param content: description to be displayed.
  * @param modifier: optional modifier.
+ * @param content: description to be displayed.
  * @param indicatorColor: indicator main color.
  * @param useMarkdown: enables title and content to be rendered as Markdown
  */
 @Composable
 fun Indicator(
     title: String,
-    content: String? = null,
     modifier: Modifier = Modifier,
+    content: String? = null,
     indicatorColor: Color = DHIS2Theme.colorScheme.surfaceContainerHigh,
     useMarkdown: Boolean = false,
 ) {
@@ -283,7 +283,7 @@ private fun CustomMarkdownTable(
                 barWidth = maxWidth,
                 barHeight = 2.dp,
                 scrollState = scrollState,
-                barModifier = Modifier.align(Alignment.BottomStart),
+                modifier = Modifier.align(Alignment.BottomStart),
             )
         }
     }
@@ -369,11 +369,11 @@ private fun CustomMarkdownTableRow(
 private fun HorizontalScrollBar(
     barWidth: Dp,
     barHeight: Dp,
+    scrollState: ScrollState,
+    modifier: Modifier = Modifier,
     barColor: Color = Color.LightGray.copy(alpha = 0.2f),
     thumbWidth: Dp = barWidth / 3,
     thumbColor: Color = Color.LightGray,
-    scrollState: ScrollState,
-    barModifier: Modifier = Modifier,
 ) {
     val density = LocalDensity.current
 
@@ -394,7 +394,7 @@ private fun HorizontalScrollBar(
 
     Box(
         modifier =
-            barModifier
+            modifier
                 .width(barWidth)
                 .height(barHeight)
                 .background(barColor, shape = RoundedCornerShape(percent = 50)),

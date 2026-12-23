@@ -40,8 +40,10 @@ import org.jetbrains.compose.resources.stringResource
  * @param load to load an image stored in the resource, device memory or from network
  * we can use loadPainter, loadImageBitmap, loadSvgPainter or loadXmlImageVector
  * @param painterFor is a composable function which controls how to paint the load param,
- * @param contentScaleFor is a composable function which controls how to scale the painted image.
+ * @param onDownloadButtonClick is a callback to notify when the download button is clicked.
+ * @param onShareButtonClick is a callback to notify when the share button is clicked.
  * @param modifier allows a modifier to be passed externally
+ * @param contentScaleFor is a composable function which controls how to scale the painted image.
  * @param downloadButtonVisible controls whether the download button is visible or not
  * @param downloadButtonVisibleFor is a composable function which controls whether the download
  * button is visible or not for the loaded item, defaults to [downloadButtonVisible].
@@ -49,26 +51,24 @@ import org.jetbrains.compose.resources.stringResource
  * screen image only shows the share button.
  * @param clickableFor is a composable function which controls whether the image can be tapped
  * to open full screen, defaults to always clickable.
- * @param onDownloadButtonClick is a callback to notify when the download button is clicked.
- * @param onShareButtonClick is a callback to notify when the share button is clicked.
  */
 @Composable
 fun <T> ImageBlock(
     title: String,
     load: suspend () -> T,
     painterFor: @Composable (T) -> Painter,
-    contentScaleFor: @Composable (T) -> ContentScale = { ContentScale.Crop },
+    onDownloadButtonClick: () -> Unit,
+    onShareButtonClick: () -> Unit,
     modifier: Modifier = Modifier,
+    contentScaleFor: @Composable (T) -> ContentScale = { ContentScale.Crop },
     downloadButtonVisible: Boolean = true,
     downloadButtonVisibleFor: @Composable (T) -> Boolean = { downloadButtonVisible },
     shareOnly: Boolean = false,
     clickableFor: @Composable (T) -> Boolean = { true },
-    onDownloadButtonClick: () -> Unit,
-    onShareButtonClick: () -> Unit,
 ) {
     var isFullScreen by remember { mutableStateOf(false) }
 
-    val image: T? by produceState<T?>(null) {
+    val image: T? by produceState(null) {
         value =
             withContext(Dispatchers.IO) {
                 try {
@@ -89,7 +89,7 @@ fun <T> ImageBlock(
             FullScreenImage(
                 title = title,
                 painter = painter,
-                onDismiss = {
+                onDismissRequest = {
                     isFullScreen = !isFullScreen
                 },
                 downloadButtonVisible = !shareOnly,
@@ -129,9 +129,10 @@ fun <T> ImageBlock(
                             contentDescription = stringResource(if (shareOnly) Res.string.share else Res.string.download),
                         )
                     },
-                ) {
-                    if (shareOnly) onShareButtonClick() else onDownloadButtonClick()
-                }
+                    onClick = {
+                        if (shareOnly) onShareButtonClick() else onDownloadButtonClick()
+                    },
+                )
             }
         }
     }

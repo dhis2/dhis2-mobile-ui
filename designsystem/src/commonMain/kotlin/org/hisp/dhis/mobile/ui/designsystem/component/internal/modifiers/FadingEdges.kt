@@ -22,7 +22,6 @@ internal fun Modifier.fadingEdges(
             .graphicsLayer { alpha = 0.99F }
             .drawWithContent {
                 drawContent()
-
                 val topColors = listOf(Color.Transparent, Color.Black)
                 val topStartY = scrollState.value.toFloat()
                 val topGradientHeight = min(topEdgeHeight.toPx(), topStartY)

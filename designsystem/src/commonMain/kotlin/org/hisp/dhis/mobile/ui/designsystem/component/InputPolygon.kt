@@ -27,6 +27,9 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * DHIS2 Input polygon. Wraps DHIS · [InputShell].
  * @param title: controls the text to be shown for the title.
+ * @param onClear: callback to when reset button is clicked.
+ * @param onUpdateButtonClick: callback to when add button or edit icon is clicked.
+ * @param modifier: allows a modifier to be passed externally.
  * @param state: Manages the InputShell state.
  * @param inputStyle: manages the InputShell style.
  * @param supportingText: is a list of SupportingTextData that.
@@ -36,13 +39,13 @@ import org.jetbrains.compose.resources.stringResource
  * @param addPolygonBtnText: controls the text to be shown for the add polygon button.
  * @param polygonAdded: controls whether the polygon is added or not.
  * @param isRequired: controls whether the field is mandatory or not.
- * @param modifier: allows a modifier to be passed externally.
- * @param onResetButtonClicked: callback to when reset button is clicked.
- * @param onUpdateButtonClicked: callback to when add button or edit icon is clicked.
  */
 @Composable
 fun InputPolygon(
     title: String,
+    onClear: () -> Unit,
+    onUpdateButtonClick: () -> Unit,
+    modifier: Modifier = Modifier,
     state: InputShellState = InputShellState.UNFOCUSED,
     inputStyle: InputStyle = InputStyle.DarkInputStyle,
     supportingText: List<SupportingTextData>? = null,
@@ -51,9 +54,6 @@ fun InputPolygon(
     addPolygonBtnText: String = provideStringResource("add_polygon"),
     polygonAdded: Boolean = false,
     isRequired: Boolean = false,
-    modifier: Modifier = Modifier,
-    onResetButtonClicked: () -> Unit,
-    onUpdateButtonClicked: () -> Unit,
 ) {
     val focusRequester = remember { FocusRequester() }
     InputShell(
@@ -115,10 +115,11 @@ fun InputPolygon(
                             .padding(end = Spacing.Spacing12, top = Spacing.Spacing8, bottom = Spacing.Spacing8)
                             .focusable()
                             .testTag("INPUT_POLYGON_ADD_BUTTON"),
-                ) {
-                    focusRequester.requestFocus()
-                    onUpdateButtonClicked.invoke()
-                }
+                    onClick = {
+                        focusRequester.requestFocus()
+                        onUpdateButtonClick.invoke()
+                    },
+                )
             }
         },
         primaryButton =
@@ -134,7 +135,7 @@ fun InputPolygon(
                         },
                         onClick = {
                             focusRequester.requestFocus()
-                            onResetButtonClicked.invoke()
+                            onClear.invoke()
                         },
                     )
                 }
@@ -155,7 +156,7 @@ fun InputPolygon(
                         },
                         onClick = {
                             focusRequester.requestFocus()
-                            onUpdateButtonClicked.invoke()
+                            onUpdateButtonClick.invoke()
                         },
                     )
                 }

@@ -25,7 +25,7 @@ class FullScreenImageTest {
                 painter = rememberVectorPainter(Icons.Outlined.FileUpload),
                 onDownloadButtonClick = {},
                 onShareButtonClick = {},
-                onDismiss = {},
+                onDismissRequest = {},
             )
         }
         rule.onNodeWithTag("FULL_SCREEN_IMAGE").assertExists()
@@ -43,7 +43,7 @@ class FullScreenImageTest {
                 downloadButtonVisible = false,
                 onDownloadButtonClick = {},
                 onShareButtonClick = {},
-                onDismiss = {},
+                onDismissRequest = {},
             )
         }
         rule.onNodeWithTag(FULL_SCREEN_IMAGE_SHARE_BUTTON_TEST_TAG).assertExists()
@@ -60,7 +60,7 @@ class FullScreenImageTest {
                     painter = rememberVectorPainter(Icons.Outlined.FileUpload),
                     onDownloadButtonClick = {},
                     onShareButtonClick = {},
-                    onDismiss = {
+                    onDismissRequest = {
                         showFullScreenImage = !showFullScreenImage
                     },
                 )

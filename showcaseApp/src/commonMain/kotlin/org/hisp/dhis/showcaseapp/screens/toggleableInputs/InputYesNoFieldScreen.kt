@@ -27,45 +27,45 @@ fun InputYesNoFieldScreen() {
         mutableStateOf<InputYesNoFieldValues?>(null)
     }
 
-    ColumnScreenContainer(ToggleableInputs.INPUT_YES_NO_FIELD.label) {
-        ColumnComponentContainer("Basic state") {
+    ColumnScreenContainer(title = ToggleableInputs.INPUT_YES_NO_FIELD.label) {
+        ColumnComponentContainer(subTitle = "Basic state") {
             InputYesNoField(
                 title = "Label",
                 itemSelected = selectedItem,
-                onItemChange = {
+                onItemSelected = {
                     selectedItem = it
                 },
                 state = InputShellState.UNFOCUSED,
             )
         }
-        ColumnComponentContainer("Selected state") {
+        ColumnComponentContainer(subTitle = "Selected state") {
             InputYesNoField(
                 title = "Label",
                 itemSelected = selectedItem1,
-                onItemChange = {
+                onItemSelected = {
                     selectedItem1 = it
                 },
                 state = InputShellState.UNFOCUSED,
             )
         }
 
-        ColumnComponentContainer("Error state") {
+        ColumnComponentContainer(subTitle = "Error state") {
             InputYesNoField(
                 title = "Label",
                 state = InputShellState.ERROR,
                 supportingText = listOf(SupportingTextData("Error text", SupportingTextState.ERROR)),
                 itemSelected = selectedItemError,
-                onItemChange = {
+                onItemSelected = {
                     selectedItemError = it
                 },
             )
         }
 
-        ColumnComponentContainer("Disabled state") {
+        ColumnComponentContainer(subTitle = "Disabled state") {
             InputYesNoField(
                 title = "Label",
                 state = InputShellState.DISABLED,
-                onItemChange = {
+                onItemSelected = {
                 },
             )
         }

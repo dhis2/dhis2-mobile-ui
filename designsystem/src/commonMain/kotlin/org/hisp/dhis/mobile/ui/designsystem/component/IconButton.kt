@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ElevatedButton
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -47,18 +46,18 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.iconButtonshadow
 /**
  * DHIS2 square icon button with generic icon slot. Wraps Material 3 [ElevatedButton].
  *
- * @param enabled: Controls the enabled state of the button. When `false`, this button will not be
- * clickable and will appear disabled to accessibility services.
  * @param icon: The button icon content.
  * @param onClick: Will be called when the user clicks the button.
  * @param modifier: optional modifier.
+ * @param enabled: Controls the enabled state of the button. When `false`, this button will not be
+ * clickable and will appear disabled to accessibility services.
  */
 @Composable
 fun SquareIconButton(
-    enabled: Boolean = true,
     icon: @Composable (() -> Unit),
-    modifier: Modifier = Modifier,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
@@ -110,29 +109,29 @@ fun SquareIconButton(
 
 /**
  * DHIS2 icon button with generic icon slot.
- * @param enabled: Controls the enabled state of the button. When `false`, this button will not be
- * clickable and will appear disabled to accessibility services.
  * @param icon: The button icon content.
  * @param onClick: Will be called when the user clicks the button.
+ * @param modifier: optional modifier.
  * @param style: controls the button style, will be Standard by default,
  * but can be Tonal, Filled, or Outlined too.
- * @param modifier: optional modifier.
+ * @param enabled: Controls the enabled state of the button. When `false`, this button will not be
+ * clickable and will appear disabled to accessibility services.
  */
 @Composable
 fun IconButton(
+    icon: @Composable (() -> Unit),
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     style: IconButtonStyle = IconButtonStyle.STANDARD,
     enabled: Boolean = true,
-    icon: @Composable (() -> Unit),
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val scope = rememberCoroutineScope()
     when (style) {
         IconButtonStyle.FILLED ->
             FilledIconButton(
-                enabled,
-                icon,
+                enabled = enabled,
+                icon = icon,
                 modifier = modifier,
                 onClick = onClick,
                 interactionSource = interactionSource,
@@ -140,17 +139,17 @@ fun IconButton(
             )
         IconButtonStyle.TONAL ->
             FilledTonalIconButton(
-                enabled,
-                icon,
-                modifier,
+                enabled = enabled,
+                icon = icon,
+                modifier = modifier,
                 onClick = onClick,
                 interactionSource = interactionSource,
                 scope = scope,
             )
         IconButtonStyle.OUTLINED ->
             OutlinedIconButton(
-                enabled,
-                icon,
+                enabled = enabled,
+                icon = icon,
                 modifier = modifier,
                 onClick = onClick,
                 interactionSource = interactionSource,
@@ -158,8 +157,8 @@ fun IconButton(
             )
         else ->
             StandardIconButton(
-                enabled,
-                icon,
+                enabled = enabled,
+                icon = icon,
                 modifier = modifier,
                 onClick = onClick,
                 interactionSource = interactionSource,
@@ -171,18 +170,18 @@ fun IconButton(
 /**
  * DHIS2 icon button with generic icon slot.
  * used internally for DHIS2 component  [BottomSheetShell].
- * @param enabled: Controls the enabled state of the button. When `false`, this button will not be
- * clickable and will appear disabled to accessibility services.
  * @param icon: The button icon content.
  * @param onClick: Will be called when the user clicks the button.
  * @param modifier: optional modifier.
+ * @param enabled: Controls the enabled state of the button. When `false`, this button will not be
+ * clickable and will appear disabled to accessibility services.
  */
 @Composable
 internal fun BottomSheetIconButton(
-    enabled: Boolean = true,
     icon: @Composable (() -> Unit),
-    modifier: Modifier = Modifier,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
 ) {
     FilledIconButton(
         onClick = onClick,
@@ -218,15 +217,14 @@ internal fun BottomSheetIconButton(
  * @param scope: coroutine scope to be used.
  * @param modifier: optional modifier.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun StandardIconButton(
-    enabled: Boolean = true,
     icon: @Composable (() -> Unit),
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     scope: CoroutineScope = rememberCoroutineScope(),
-    onClick: () -> Unit,
 ) {
     CompositionLocalProvider(LocalRippleConfiguration provides customRippleConfiguration()) {
         Box(
@@ -275,12 +273,12 @@ private fun StandardIconButton(
  */
 @Composable
 private fun FilledIconButton(
-    enabled: Boolean = true,
     icon: @Composable (() -> Unit),
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     scope: CoroutineScope = rememberCoroutineScope(),
-    onClick: () -> Unit,
 ) {
     Box(
         Modifier.size(InternalSizeValues.Size48).clickable(
@@ -325,15 +323,14 @@ private fun FilledIconButton(
  * @param scope: Coroutine scope to be used.
  * @param modifier: optional modifier.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun FilledTonalIconButton(
-    enabled: Boolean = true,
     icon: @Composable (() -> Unit),
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     scope: CoroutineScope = rememberCoroutineScope(),
-    onClick: () -> Unit,
 ) {
     CompositionLocalProvider(LocalRippleConfiguration provides customRippleConfiguration()) {
         Box(
@@ -381,15 +378,14 @@ private fun FilledTonalIconButton(
  * @param scope: coroutine scope to be used.
  * @param modifier: optional modifier.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun OutlinedIconButton(
-    enabled: Boolean = true,
     icon: @Composable (() -> Unit),
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     scope: CoroutineScope = rememberCoroutineScope(),
-    onClick: () -> Unit,
 ) {
     CompositionLocalProvider(LocalRippleConfiguration provides customRippleConfiguration()) {
         Box(

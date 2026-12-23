@@ -27,8 +27,8 @@ class MenuItemSnapshotTest {
     @Test
     fun launchMenuItemTest() {
         paparazzi.themedSnapshots {
-            ColumnScreenContainer("Menu Item") {
-                ColumnComponentContainer("Menu item") {
+            ColumnScreenContainer(title = "Menu Item") {
+                ColumnComponentContainer(subTitle = "Menu item") {
                     Column(
                         modifier = Modifier.fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -53,7 +53,8 @@ class MenuItemSnapshotTest {
                                                 icon = Icons.AutoMirrored.Outlined.ArrowRight,
                                             ),
                                     ),
-                            ) {}
+                                onItemClick = {},
+                            )
 
                             MenuItem(
                                 modifier = Modifier.weight(1f),
@@ -73,7 +74,8 @@ class MenuItemSnapshotTest {
                                                 icon = Icons.AutoMirrored.Outlined.ArrowRight,
                                             ),
                                     ),
-                            ) {}
+                                onItemClick = {},
+                            )
                         }
 
                         Row(
@@ -97,7 +99,8 @@ class MenuItemSnapshotTest {
                                                 icon = Icons.AutoMirrored.Outlined.ArrowRight,
                                             ),
                                     ),
-                            ) {}
+                                onItemClick = {},
+                            )
 
                             MenuItem(
                                 modifier = Modifier.weight(1f),
@@ -118,7 +121,8 @@ class MenuItemSnapshotTest {
                                                 icon = Icons.AutoMirrored.Outlined.ArrowRight,
                                             ),
                                     ),
-                            ) {}
+                                onItemClick = {},
+                            )
                         }
 
                         Row(
@@ -142,7 +146,8 @@ class MenuItemSnapshotTest {
                                                 icon = Icons.AutoMirrored.Outlined.ArrowRight,
                                             ),
                                     ),
-                            ) {}
+                                onItemClick = {},
+                            )
 
                             MenuItem(
                                 modifier = Modifier.weight(1f),
@@ -163,7 +168,8 @@ class MenuItemSnapshotTest {
                                                 icon = Icons.AutoMirrored.Outlined.ArrowRight,
                                             ),
                                     ),
-                            ) {}
+                                onItemClick = {},
+                            )
                         }
                     }
                 }

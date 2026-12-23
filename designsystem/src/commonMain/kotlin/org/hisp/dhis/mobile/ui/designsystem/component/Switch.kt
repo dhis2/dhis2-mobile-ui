@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.Switch
@@ -24,13 +23,12 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.customRippleConfiguration
  * clickable and will appear disabled to accessibility services.
  * @param onCheckedChange: access to the on checked changed event.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Switch(
+    onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     isChecked: Boolean = false,
     enabled: Boolean = true,
-    onCheckedChange: (Boolean) -> Unit,
 ) {
     CompositionLocalProvider(LocalRippleConfiguration provides customRippleConfiguration()) {
         Switch(

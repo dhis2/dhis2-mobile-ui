@@ -40,6 +40,8 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * DHIS2 Input org unit.
  * @param title: controls the text to be shown for the title.
+ * @param onOrgUnitActionClick: callback to when org unit button is clicked.
+ * @param modifier: allows a modifier to be passed externally.
  * @param state: Manages the InputShell state.
  * @param inputStyle: manages the InputShell style.
  * @param supportingText: is a list of SupportingTextData that
@@ -47,32 +49,30 @@ import org.jetbrains.compose.resources.stringResource
  * @param legendData: manages the legendComponent.
  * @param inputText: manages the value of the text in the input field.
  * @param isRequiredField: controls whether the field is mandatory or not.
- * @param onValueChanged: gives access to the onValueChanged event.
- * @param onFocusChanged: gives access to the onFocusChanged returns true if
+ * @param onValueChange: gives access to the onValueChange event.
+ * @param onFocusChange: gives access to the onFocusChange returns true if
  * item is focused.
- * @param modifier: allows a modifier to be passed externally.
- * @param onOrgUnitActionCLicked: callback to when org unit button is clicked.
  */
 @Composable
 fun InputOrgUnit(
     title: String,
+    onOrgUnitActionClick: () -> Unit,
+    modifier: Modifier = Modifier,
     state: InputShellState = InputShellState.UNFOCUSED,
     inputStyle: InputStyle = InputStyle.DarkInputStyle,
     supportingText: List<SupportingTextData>? = null,
     legendData: LegendData? = null,
     inputText: String? = null,
     isRequiredField: Boolean = false,
-    onValueChanged: ((String?) -> Unit)? = null,
-    onFocusChanged: ((Boolean) -> Unit)? = null,
-    modifier: Modifier = Modifier,
-    onOrgUnitActionCLicked: () -> Unit,
+    onValueChange: ((String?) -> Unit)? = null,
+    onFocusChange: ((Boolean) -> Unit)? = null,
     showResetButton: Boolean = true,
 ) {
     var deleteButtonIsVisible by remember(inputText) { mutableStateOf(!inputText.isNullOrEmpty() && state != InputShellState.DISABLED) }
     val focusRequester = remember { FocusRequester() }
 
     val primaryButton:
-        @Composable()
+        @Composable
         (() -> Unit)?
     if (deleteButtonIsVisible && showResetButton) {
         primaryButton = {
@@ -89,7 +89,7 @@ fun InputOrgUnit(
                 },
                 onClick = {
                     focusRequester.requestFocus()
-                    onValueChanged?.invoke("")
+                    onValueChange?.invoke("")
                     deleteButtonIsVisible = false
                 },
                 enabled = state != InputShellState.DISABLED,
@@ -110,7 +110,7 @@ fun InputOrgUnit(
                 },
                 onClick = {
                     focusRequester.requestFocus()
-                    onOrgUnitActionCLicked.invoke()
+                    onOrgUnitActionClick.invoke()
                 },
                 enabled = state != InputShellState.DISABLED,
             )
@@ -137,7 +137,7 @@ fun InputOrgUnit(
                     },
                     onClick = {
                         focusRequester.requestFocus()
-                        onOrgUnitActionCLicked.invoke()
+                        onOrgUnitActionClick.invoke()
                     },
                 )
             },
@@ -160,7 +160,7 @@ fun InputOrgUnit(
                             .textFieldHoverPointerIcon(enabled)
                             .testTag("INPUT_ORG_UNIT_TEXT"),
                     value = inputText ?: "",
-                    onValueChange = { onValueChanged?.invoke(it) },
+                    onValueChange = { onValueChange?.invoke(it) },
                     readOnly = true,
                     enabled = enabled,
                     textStyle =
@@ -179,7 +179,7 @@ fun InputOrgUnit(
                     },
                 )
             },
-            onFocusChanged = onFocusChanged,
+            onFocusChange = onFocusChange,
             inputStyle = inputStyle,
         )
         Box(
@@ -193,7 +193,7 @@ fun InputOrgUnit(
                         enabled = state != InputShellState.DISABLED,
                         onClick = {
                             focusRequester.requestFocus()
-                            onOrgUnitActionCLicked.invoke()
+                            onOrgUnitActionClick.invoke()
                         },
                     ),
         )

@@ -12,15 +12,15 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.DHIS2Theme
 @Composable
 fun LegendScreen() {
     ColumnScreenContainer(title = "Legend component") {
-        ColumnComponentContainer("Green Legend") {
+        ColumnComponentContainer(subTitle = "Green Legend") {
             Legend(LegendData(DHIS2Theme.extendedColors.customGreen, "Legend"))
         }
 
-        ColumnComponentContainer("Orange Legend") {
+        ColumnComponentContainer(subTitle = "Orange Legend") {
             Legend(LegendData(DHIS2Theme.extendedColors.warning, "Legend"))
         }
 
-        ColumnComponentContainer("Pink Legend") {
+        ColumnComponentContainer(subTitle = "Pink Legend") {
             Legend(
                 LegendData(
                     DHIS2Theme.extendedColors.customPink,
@@ -32,7 +32,7 @@ fun LegendScreen() {
             )
         }
 
-        ColumnComponentContainer("Legend with popup description") {
+        ColumnComponentContainer(subTitle = "Legend with popup description") {
             Legend(
                 LegendData(
                     color = DHIS2Theme.extendedColors.customGreen,
@@ -73,7 +73,7 @@ fun LegendScreen() {
             )
         }
 
-        ColumnComponentContainer("Legend Range ") {
+        ColumnComponentContainer(subTitle = "Legend Range ") {
             LegendRange(
                 listOf(
                     LegendDescriptionData(

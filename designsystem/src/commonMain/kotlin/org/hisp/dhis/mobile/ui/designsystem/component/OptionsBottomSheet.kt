@@ -33,7 +33,7 @@ internal fun OptionsBottomSheet(
     searchToFindMoreString: String,
     doneButtonText: String,
     windowInsets: @Composable () -> WindowInsets = { BottomSheetShellDefaults.windowInsets() },
-    onDismiss: () -> Unit,
+    onDismissRequest: () -> Unit,
     content: @Composable (List<OptionData>) -> Unit,
 ) {
     var searchQuery by remember { mutableStateOf("") }
@@ -82,7 +82,7 @@ internal fun OptionsBottomSheet(
                         .fillMaxWidth()
                         .testTag("OPTIONS_BOTTOM_SHEET_DONE_BUTTON")
                         .padding(BottomSheetShellDefaults.buttonBlockPaddings()),
-                onClick = onDismiss,
+                onClick = onDismissRequest,
                 icon = {
                     Icon(
                         imageVector = Icons.Filled.Check,
@@ -96,9 +96,9 @@ internal fun OptionsBottomSheet(
                     ),
             )
         },
-        onSearchQueryChanged = { searchQuery = it },
+        onSearchQueryChange = { searchQuery = it },
         onSearch = { searchQuery = it },
-        onDismiss = onDismiss,
+        onDismissRequest = onDismissRequest,
     )
 }
 

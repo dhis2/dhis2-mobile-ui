@@ -42,7 +42,7 @@ class InputShellSupportingTextSnapshotTest {
                         ),
                     ),
                 state = InputShellState.FOCUSED,
-                onValueChanged = {},
+                onValueChange = {},
             )
         }
     }
@@ -70,7 +70,7 @@ class InputShellSupportingTextSnapshotTest {
                     ),
                 state = InputShellState.FOCUSED,
                 inputStyle = ParameterInputStyle,
-                onValueChanged = {},
+                onValueChange = {},
             )
         }
     }

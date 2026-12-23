@@ -81,6 +81,9 @@ private const val SCROLL_OFFSET_STICKY_HEADER = -250f
 @Composable
 internal fun Table(
     tableList: List<TableModel>,
+    maxRowColumnHeaders: Int,
+    contentPadding: PaddingValues,
+    modifier: Modifier = Modifier,
     tableHeaderRow: @Composable (
         (
             index: Int,
@@ -97,13 +100,11 @@ internal fun Table(
     verticalResizingView: @Composable ((tableHeight: Int?) -> Unit)? = null,
     topContent: @Composable (() -> Unit)? = null,
     bottomContent: @Composable (() -> Unit)? = null,
-    maxRowColumnHeaders: Int,
-    contentPadding: PaddingValues,
     loading: Boolean = false,
 ) {
     Box(
         modifier =
-            Modifier
+            modifier
                 .fillMaxSize()
                 .background(
                     color = TableTheme.colors.tableBackground,

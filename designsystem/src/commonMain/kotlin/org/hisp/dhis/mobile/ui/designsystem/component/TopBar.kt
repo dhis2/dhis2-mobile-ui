@@ -35,11 +35,11 @@ import org.jetbrains.compose.resources.stringResource
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TopBar(
-    modifier: Modifier = Modifier,
-    type: TopBarType = TopBarType.DEFAULT,
     navigationIcon: @Composable () -> Unit,
     actions: @Composable RowScope.() -> Unit,
     title: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    type: TopBarType = TopBarType.DEFAULT,
     colors: TopAppBarColors = TopAppBarDefaults.topAppBarColors(),
 ) {
     if (type == TopBarType.DEFAULT) {
@@ -65,19 +65,22 @@ fun TopBar(
  * A composable function that renders an action icon within the TopBar.
  *
  * @param icon The [ImageVector] representing the icon to be displayed.
+ * @param onClick The callback to be invoked when the icon is clicked.
+ * @param modifier Optional [Modifier] for the icon button.
  * @param tint The tint color for the icon. Default is [Color.Unspecified].
  * @param contentDescription A description of the action for accessibility purposes.
  *  Should always be provided, since the icon is the only content of the button.
- * @param onClick The callback to be invoked when the icon is clicked.
  */
 @Composable
 fun TopBarActionIcon(
     icon: ImageVector,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     tint: Color = Color.Unspecified,
     contentDescription: String? = null,
-    onClick: () -> Unit,
 ) {
     IconButton(
+        modifier = modifier,
         onClick = onClick,
         icon = {
             Icon(
@@ -92,17 +95,20 @@ fun TopBarActionIcon(
 /**
  * A composable function that renders an icon button which toggles a dropdown menu.
  *
+ * @param modifier Optional [Modifier] for the icon button.
  * @param iconTint The tint color for the dropdown icon. Default is [Color.Unspecified].
  * @param dropDownMenu A composable function that renders the dropdown menu, receiving the current state (shown or hidden) and a callback to dismiss the menu.
  */
 @Composable
 fun TopBarDropdownMenuIcon(
+    modifier: Modifier = Modifier,
     iconTint: Color = Color.Unspecified,
     dropDownMenu: @Composable (showMenu: Boolean, onDismissRequest: () -> Unit) -> Unit,
 ) {
     var showMenu by remember { mutableStateOf(false) }
 
     IconButton(
+        modifier = modifier,
         onClick = { showMenu = !showMenu },
         icon = {
             Icon(

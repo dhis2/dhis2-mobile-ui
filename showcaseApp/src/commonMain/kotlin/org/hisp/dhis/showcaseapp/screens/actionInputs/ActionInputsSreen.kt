@@ -20,7 +20,7 @@ fun ActionInputsScreen() {
     GroupComponentDropDown(
         dropdownItems = screenDropdownItemList.toList(),
         onItemSelected = { currentScreen.value = getCurrentScreen(it.label) },
-        onResetButtonClicked = { currentScreen.value = ActionInputs.NO_COMPONENT_SELECTED },
+        onClear = { currentScreen.value = ActionInputs.NO_COMPONENT_SELECTED },
         selectedItem = DropdownItem(currentScreen.value.label),
     )
     when (currentScreen.value) {

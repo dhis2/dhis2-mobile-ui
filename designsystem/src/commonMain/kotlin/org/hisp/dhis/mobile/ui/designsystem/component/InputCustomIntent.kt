@@ -2,7 +2,6 @@ package org.hisp.dhis.mobile.ui.designsystem.component
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -57,13 +56,13 @@ internal const val LEGEND_TEST_TAG = "LEGEND"
  * @param isRequired: whether the field is required or not.
  * @param modifier: allows a modifier to be passed externally.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun InputCustomIntent(
     title: String,
     buttonText: String,
     values: List<String>,
     onLaunch: () -> Unit,
+    modifier: Modifier = Modifier,
     onClear: () -> Unit = {},
     customIntentState: CustomIntentState = LAUNCH,
     inputShellState: InputShellState = InputShellState.UNFOCUSED,
@@ -71,7 +70,6 @@ fun InputCustomIntent(
     supportingText: List<SupportingTextData>? = null,
     legendData: LegendData? = null,
     isRequired: Boolean = false,
-    modifier: Modifier = Modifier,
 ) {
     val focusRequester = remember { FocusRequester() }
 
@@ -106,10 +104,11 @@ fun InputCustomIntent(
                             contentDescription = stringResource(Res.string.launch_intent),
                         )
                     },
-                ) {
-                    focusRequester.requestFocus()
-                    onLaunch.invoke()
-                }
+                    onClick = {
+                        focusRequester.requestFocus()
+                        onLaunch.invoke()
+                    },
+                )
             }
         } else {
             null
@@ -149,10 +148,11 @@ fun InputCustomIntent(
                                         contentDescription = null,
                                     )
                                 },
-                            ) {
-                                focusRequester.requestFocus()
-                                onLaunch.invoke()
-                            }
+                                onClick = {
+                                    focusRequester.requestFocus()
+                                    onLaunch.invoke()
+                                },
+                            )
                         },
                     )
                 }

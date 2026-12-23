@@ -3,7 +3,6 @@ package org.hisp.dhis.mobile.ui.designsystem.component
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowColumn
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -29,16 +28,16 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing
  * has a default spacing between items of 16 dp
  * with large top corner radius, white background and
  * vertical scroll enabled
- * @param title: is the value of the text to be shown for the row.
- * @param content: controls the content to be shown.
  * @param modifier: optional modifier.
+ * @param title: is the value of the text to be shown for the row.
  * @param verticalArrangement: optional vertical alignment.
  * @param horizontalAlignment: optional horizontal alignment.
+ * @param content: controls the content to be shown.
  */
 @Composable
 fun ColumnScreenContainer(
-    title: String? = null,
     modifier: Modifier = Modifier,
+    title: String? = null,
     verticalArrangement: Arrangement.Vertical = Arrangement.spacedBy(Spacing.Spacing16),
     horizontalAlignment: Alignment.Horizontal = Alignment.Start,
     scrollable: Boolean = true,
@@ -65,14 +64,14 @@ fun ColumnScreenContainer(
 /**
  * DHIS2 ColumnComponentContainer wraps Material 3 [Column]
  * has a default spacing between items of 16 dp
+ * @param modifier: optional modifier.
  * @param subTitle: is the value of the text to be shown for the component.
  * @param content: controls the content to be shown.
- * @param modifier: optional modifier.
  */
 @Composable
 fun ColumnComponentContainer(
-    subTitle: String? = null,
     modifier: Modifier = Modifier,
+    subTitle: String? = null,
     content: @Composable (() -> Unit),
 ) {
     Column(
@@ -88,37 +87,15 @@ fun ColumnComponentContainer(
 }
 
 /**
- * DHIS2 ListCardColumn wraps Material 3 [Column]
- * has a default spacing between items of 4 dp
- * vertical scroll enabled
- * @param content: controls the content to be shown.
- * @param spacing: the spacing between items.
- * @param modifier: optional modifier.
- */
-@Composable
-private fun ListCardColumn(
-    modifier: Modifier = Modifier,
-    spacing: Dp = Spacing.Spacing4,
-    content: @Composable (() -> Unit),
-) {
-    Column(
-        verticalArrangement = Arrangement.spacedBy(spacing),
-        modifier = modifier.padding(horizontal = Spacing.Spacing4),
-    ) {
-        content()
-    }
-}
-
-/**
  * DHIS2 RowComponentContainer wraps Material 3 [Row]
+ * @param modifier: optional modifier.
  * @param title: is the value of the text to be shown for the row.
  * @param content: controls the content to be shown.
- * @param modifier: optional modifier.
  */
 @Composable
 fun RowComponentContainer(
-    title: String? = null,
     modifier: Modifier = Modifier,
+    title: String? = null,
     content: @Composable (() -> Unit),
 ) {
     title?.let {
@@ -134,8 +111,8 @@ fun RowComponentContainer(
 
 @Composable
 fun FadingRowComponentContainer(
-    title: String? = null,
     modifier: Modifier = Modifier,
+    title: String? = null,
     content: LazyListScope.() -> Unit,
 ) {
     title?.let {
@@ -156,12 +133,11 @@ fun FadingRowComponentContainer(
  * @param content: controls the content to be shown.
  */
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun FlowRowComponentsContainer(
-    title: String? = null,
     spacing: Dp,
     modifier: Modifier = Modifier,
+    title: String? = null,
     content: @Composable (() -> Unit),
 ) {
     title?.let {
@@ -182,12 +158,11 @@ internal fun FlowRowComponentsContainer(
  * @param modifier: optional modifier.
  * @param content: controls the content to be shown.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun FlowColumnComponentsContainer(
-    title: String? = null,
     spacing: Dp,
     modifier: Modifier = Modifier,
+    title: String? = null,
     content: @Composable (() -> Unit),
 ) {
     title?.let {

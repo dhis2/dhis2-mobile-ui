@@ -28,7 +28,6 @@ import org.hisp.dhis.mobile.ui.designsystem.component.table.ui.semantics.CELL_TE
  */
 @Composable
 internal fun ItemValues(
-    modifier: Modifier = Modifier,
     tableId: String,
     horizontalScrollState: ScrollState,
     maxLines: Int,
@@ -36,6 +35,7 @@ internal fun ItemValues(
     tableHeaderModel: TableHeader,
     totalTableColumns: Int,
     totalHeaderRows: Int,
+    modifier: Modifier = Modifier,
 ) {
     Row(
         modifier =

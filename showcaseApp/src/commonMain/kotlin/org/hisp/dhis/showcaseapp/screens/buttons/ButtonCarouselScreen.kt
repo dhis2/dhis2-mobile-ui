@@ -15,7 +15,7 @@ import org.hisp.dhis.showcaseapp.screens.previews.threeButtonCarousel
 @Composable
 fun ButtonCarouselScreen() {
     ColumnScreenContainer(title = ButtonScreens.CAROUSEL_BUTTONS.label) {
-        ColumnComponentContainer("Simple Carousel Button") {
+        ColumnComponentContainer(subTitle = "Simple Carousel Button") {
             ButtonCarousel(
                 carouselButtonList =
                     listOf(
@@ -34,7 +34,7 @@ fun ButtonCarouselScreen() {
             )
         }
 
-        ColumnComponentContainer("Buttons Carousel") {
+        ColumnComponentContainer(subTitle = "Buttons Carousel") {
             ButtonCarousel(
                 carouselButtonList = threeButtonCarousel,
             )
@@ -44,7 +44,7 @@ fun ButtonCarouselScreen() {
             )
         }
 
-        ColumnComponentContainer("Overflow case") {
+        ColumnComponentContainer(subTitle = "Overflow case") {
             ButtonCarousel(
                 carouselButtonList = overflowButtonCarousel,
             )

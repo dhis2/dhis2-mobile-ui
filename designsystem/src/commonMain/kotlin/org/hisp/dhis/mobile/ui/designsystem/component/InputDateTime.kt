@@ -74,11 +74,11 @@ import org.hisp.dhis.mobile.ui.designsystem.component.TimePicker as DHIS2TimePic
 @Composable
 fun InputDateTime(
     state: InputDateTimeState,
-    onFocusChanged: ((Boolean) -> Unit) = {},
-    onValueChanged: (TextFieldValue?) -> Unit,
-    onImeActionClick: ((ImeAction) -> Unit)? = null,
-    onActionClicked: (() -> Unit)? = null,
+    onValueChange: (TextFieldValue?) -> Unit,
     modifier: Modifier = Modifier,
+    onFocusChange: ((Boolean) -> Unit) = {},
+    onImeActionClick: ((ImeAction) -> Unit)? = null,
+    onActionClick: (() -> Unit)? = null,
 ) {
     val uiData = state.uiData
 
@@ -141,7 +141,7 @@ fun InputDateTime(
                 state.inputState,
             ),
         isRequiredField = uiData.isRequired,
-        onFocusChanged = onFocusChanged,
+        onFocusChange = onFocusChange,
         inputField = {
             if (uiData.allowsManualInput) {
                 BasicTextField(
@@ -151,12 +151,12 @@ fun InputDateTime(
                             .fillMaxWidth(),
                     inputTextValue = uiValue,
                     isSingleLine = true,
-                    onInputChanged = { newText ->
+                    onValueChange = { newText ->
                         if (newText.text.length > uiData.visualTransformation.maskLength) {
                             return@BasicTextField
                         }
 
-                        manageOnValueChanged(newText, onValueChanged, uiData.actionType)
+                        manageOnValueChanged(newText, onValueChange, uiData.actionType)
                     },
                     enabled = state.inputState != InputShellState.DISABLED,
                     state = state.inputState,
@@ -207,7 +207,7 @@ fun InputDateTime(
             }
         },
         primaryButton = {
-            InputDateResetButton(state, onValueChanged, focusRequester)
+            InputDateResetButton(state, onValueChange, focusRequester)
         },
         secondaryButton = {
             val icon = getActionButtonIcon(uiData.actionType)
@@ -225,8 +225,8 @@ fun InputDateTime(
                 },
                 onClick = {
                     focusRequester.requestFocus()
-                    if (onActionClicked != null) {
-                        onActionClicked.invoke()
+                    if (onActionClick != null) {
+                        onActionClick.invoke()
                     } else if (uiData.actionType == DateTimeActionType.TIME) {
                         showTimePicker = !showTimePicker
                     } else {
@@ -262,7 +262,7 @@ fun InputDateTime(
                                         state.inputTextFieldValue?.text?.length ?: 0,
                                     ),
                             ),
-                            onValueChanged,
+                            onValueChange,
                             uiData.actionType,
                         )
                     }
@@ -288,7 +288,7 @@ fun InputDateTime(
             state = timePickerState,
             title = uiData.title,
             onDismissRequest = { showTimePicker = false },
-            onAccept = {
+            onConfirm = {
                 showTimePicker = false
                 manageOnValueChangedFromDateTimePicker(
                     convertStringToTextFieldValue(
@@ -296,7 +296,7 @@ fun InputDateTime(
                             timePickerState,
                         ),
                     ),
-                    onValueChanged,
+                    onValueChange,
                     uiData.actionType,
                     datePickerState,
                     timePickerState,
@@ -336,7 +336,7 @@ private fun getActionButtonIcon(actionType: DateTimeActionType): ImageVector =
 @Composable
 private fun InputDateResetButton(
     state: InputDateTimeState,
-    onValueChanged: (TextFieldValue?) -> Unit,
+    onValueChange: (TextFieldValue?) -> Unit,
     focusRequester: FocusRequester,
 ) {
     if (!state.inputTextFieldValue?.text.isNullOrBlank() && state.inputState != InputShellState.DISABLED) {
@@ -349,7 +349,7 @@ private fun InputDateResetButton(
                 )
             },
             onClick = {
-                onValueChanged.invoke(TextFieldValue())
+                onValueChange.invoke(TextFieldValue())
                 focusRequester.requestFocus()
             },
         )
@@ -369,26 +369,26 @@ private fun getTextColor(
 
 private fun manageOnValueChanged(
     newText: TextFieldValue,
-    onValueChanged: (TextFieldValue?) -> Unit,
+    onValueChange: (TextFieldValue?) -> Unit,
     actionType: DateTimeActionType,
 ) {
     val normalizeText = normalizeToGregorian(newText.text)
     val allowedCharacters = RegExValidations.DATE_TIME.regex
     if (allowedCharacters.containsMatchIn(normalizeText) || normalizeText.isBlank()) {
-        onValueChanged.invoke(formatUIDateToStored(newText, actionType))
+        onValueChange.invoke(formatUIDateToStored(newText, actionType))
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 private fun manageOnValueChangedFromDateTimePicker(
     newValue: TextFieldValue?,
-    onValueChanged: (TextFieldValue?) -> Unit,
+    onValueChange: (TextFieldValue?) -> Unit,
     actionType: DateTimeActionType,
     datePickerState: DatePickerState,
     timePickerState: TimePickerState,
 ) {
     if (actionType != DateTimeActionType.DATE_TIME) {
-        onValueChanged(
+        onValueChange(
             formatUIDateToStored(
                 TextFieldValue(
                     getTime(timePickerState),
@@ -398,7 +398,7 @@ private fun manageOnValueChangedFromDateTimePicker(
             ),
         )
     } else {
-        onValueChanged(
+        onValueChange(
             formatUIDateToStored(
                 TextFieldValue(
                     getDate(datePickerState.selectedDateMillis) +
@@ -413,7 +413,6 @@ private fun manageOnValueChangedFromDateTimePicker(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun datePickerColors(): DatePickerColors =
     DatePickerDefaults.colors(

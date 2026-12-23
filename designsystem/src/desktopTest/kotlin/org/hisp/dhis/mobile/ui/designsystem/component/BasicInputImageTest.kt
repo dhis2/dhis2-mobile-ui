@@ -32,9 +32,9 @@ class BasicInputImageTest {
                 testTag = "IMAGE",
                 onDownloadButtonClick = {},
                 onShareButtonClick = {},
-                onResetButtonClicked = {
+                onClear = {
                 },
-                onAddButtonClicked = {
+                onAddButtonClick = {
                 },
             )
         }
@@ -55,9 +55,9 @@ class BasicInputImageTest {
                 testTag = "IMAGE",
                 onDownloadButtonClick = {},
                 onShareButtonClick = {},
-                onResetButtonClicked = {
+                onClear = {
                 },
-                onAddButtonClicked = {
+                onAddButtonClick = {
                 },
             )
         }
@@ -78,9 +78,9 @@ class BasicInputImageTest {
                 testTag = "IMAGE",
                 onDownloadButtonClick = {},
                 onShareButtonClick = {},
-                onResetButtonClicked = {
+                onClear = {
                 },
-                onAddButtonClicked = {
+                onAddButtonClick = {
                 },
             )
         }
@@ -100,9 +100,9 @@ class BasicInputImageTest {
                 testTag = "IMAGE",
                 onDownloadButtonClick = {},
                 onShareButtonClick = {},
-                onResetButtonClicked = {
+                onClear = {
                 },
-                onAddButtonClicked = {
+                onAddButtonClick = {
                 },
             )
         }
@@ -123,9 +123,9 @@ class BasicInputImageTest {
                 testTag = "IMAGE",
                 onDownloadButtonClick = {},
                 onShareButtonClick = {},
-                onResetButtonClicked = {
+                onClear = {
                 },
-                onAddButtonClicked = {
+                onAddButtonClick = {
                 },
             )
         }
@@ -148,10 +148,10 @@ class BasicInputImageTest {
                 testTag = "IMAGE",
                 onDownloadButtonClick = {},
                 onShareButtonClick = {},
-                onResetButtonClicked = {
+                onClear = {
                     currentState = UploadState.ADD
                 },
-                onAddButtonClicked = {
+                onAddButtonClick = {
                 },
             )
         }
@@ -176,9 +176,9 @@ class BasicInputImageTest {
                 testTag = "IMAGE",
                 onDownloadButtonClick = {},
                 onShareButtonClick = {},
-                onResetButtonClicked = {
+                onClear = {
                 },
-                onAddButtonClicked = {
+                onAddButtonClick = {
                 },
             )
         }
@@ -200,9 +200,9 @@ class BasicInputImageTest {
                 testTag = "IMAGE",
                 onDownloadButtonClick = {},
                 onShareButtonClick = {},
-                onResetButtonClicked = {
+                onClear = {
                 },
-                onAddButtonClicked = {
+                onAddButtonClick = {
                 },
             )
         }
@@ -224,9 +224,9 @@ class BasicInputImageTest {
                 testTag = "IMAGE",
                 onDownloadButtonClick = {},
                 onShareButtonClick = {},
-                onResetButtonClicked = {
+                onClear = {
                 },
-                onAddButtonClicked = {
+                onAddButtonClick = {
                 },
             )
         }

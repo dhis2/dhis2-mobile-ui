@@ -9,14 +9,14 @@ import org.hisp.dhis.mobile.ui.designsystem.component.ErrorBadge
 @Composable
 fun BadgesScreen() {
     ColumnScreenContainer(title = "Badge component") {
-        ColumnComponentContainer("Basic badges") {
+        ColumnComponentContainer(subTitle = "Basic badges") {
             Badge()
             Badge(text = "3")
             Badge(text = "32")
             Badge(text = "321")
             Badge(text = "4321")
         }
-        ColumnComponentContainer("Error badges") {
+        ColumnComponentContainer(subTitle = "Error badges") {
             ErrorBadge()
             ErrorBadge(text = "3")
             ErrorBadge(text = "32")

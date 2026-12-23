@@ -28,12 +28,12 @@ class InputPhoneNumberTest {
             InputPhoneNumber(
                 title = "Phone Number",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
                 },
-                onCallActionClicked = {
+                onCallActionClick = {
                     // no-op
                 },
                 state = InputShellState.UNFOCUSED,
@@ -54,12 +54,12 @@ class InputPhoneNumberTest {
             InputPhoneNumber(
                 title = "Phone Number",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
                 },
-                onCallActionClicked = {
+                onCallActionClick = {
                     // no-op
                 },
                 state = InputShellState.UNFOCUSED,
@@ -79,12 +79,12 @@ class InputPhoneNumberTest {
                 title = "Phone Number",
                 inputTextFieldValue = inputValue,
                 minLength = 10,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
                 },
-                onCallActionClicked = {
+                onCallActionClick = {
                     // no-op
                 },
                 state = InputShellState.UNFOCUSED,
@@ -105,10 +105,10 @@ class InputPhoneNumberTest {
                 title = "Phone Number",
                 inputTextFieldValue = TextFieldValue(),
                 state = InputShellState.UNFOCUSED,
-                onValueChanged = {
+                onValueChange = {
                     // no-op
                 },
-                onCallActionClicked = {
+                onCallActionClick = {
                     // no-op
                 },
             )
@@ -120,10 +120,10 @@ class InputPhoneNumberTest {
                 title = "Phone Number",
                 inputTextFieldValue = TextFieldValue(),
                 state = InputShellState.ERROR,
-                onValueChanged = {
+                onValueChange = {
                     // no-op
                 },
-                onCallActionClicked = {
+                onCallActionClick = {
                     // no-op
                 },
                 supportingText = listOf(SupportingTextData("Error", SupportingTextState.ERROR)),
@@ -140,10 +140,10 @@ class InputPhoneNumberTest {
             InputPhoneNumber(
                 title = "Phone Number",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) inputValue = it
                 },
-                onCallActionClicked = {
+                onCallActionClick = {
                     // no-op
                 },
                 state = InputShellState.UNFOCUSED,

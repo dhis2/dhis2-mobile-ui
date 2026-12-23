@@ -1,10 +1,7 @@
-@file:OptIn(ExperimentalSharedTransitionApi::class)
-
 package org.hisp.dhis.showcaseapp
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibilityScope
-import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.background
@@ -274,7 +271,7 @@ fun Main(
                 },
                 useDropDown = false,
                 onItemSelected = { _, item -> onSectionChanged(getCurrentScreen(item.label)) },
-                onResetButtonClicked = { onSectionChanged(Groups.NO_GROUP_SELECTED) },
+                onClear = { onSectionChanged(Groups.NO_GROUP_SELECTED) },
                 state = InputShellState.UNFOCUSED,
                 expanded = currentScreen == Groups.NO_GROUP_SELECTED,
                 selectedItem = DropdownItem(currentScreen.label),

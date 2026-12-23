@@ -50,13 +50,13 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing
 
 @Composable
 fun VerticalTabs(
-    modifier: Modifier = Modifier,
     tabs: List<Tab>,
+    onSectionSelected: (String) -> Unit,
+    modifier: Modifier = Modifier,
     tabStyle: TabStyle = TabStyle.LabelOnly,
     tabColorStyle: TabColorStyle = TabColorStyle.Tonal,
     initialSelectedTabIndex: Int = 0,
     backgroundShape: Shape = MaterialTheme.shapes.medium,
-    onSectionSelected: (String) -> Unit,
     contentPadding: PaddingValues = PaddingValues(),
 ) {
     val density = LocalDensity.current
@@ -229,11 +229,11 @@ object VerticalTabsDefaults {
     fun textColor(
         tabColorStyle: TabColorStyle,
         selected: Boolean,
-    ) = when {
-        tabColorStyle == TabColorStyle.Primary && !selected -> textColorVariant
-        tabColorStyle == TabColorStyle.Tonal && !selected -> textColor
-        tabColorStyle == TabColorStyle.Primary && selected -> selectedTextColorVariant
-        tabColorStyle == TabColorStyle.Tonal && selected -> selectedTextColor
+    ) = when (tabColorStyle) {
+        TabColorStyle.Primary if !selected -> textColorVariant
+        TabColorStyle.Tonal if !selected -> textColor
+        TabColorStyle.Primary if selected -> selectedTextColorVariant
+        TabColorStyle.Tonal if selected -> selectedTextColor
         else -> textColor
     }
 
@@ -252,12 +252,12 @@ object VerticalTabsDefaults {
         }
 
     @Composable
-    fun Indicator(
-        modifier: Modifier,
+    internal fun Indicator(
         height: Dp,
         width: Dp,
         color: Color,
         verticalOffset: Dp,
+        modifier: Modifier,
     ) {
         Spacer(
             modifier

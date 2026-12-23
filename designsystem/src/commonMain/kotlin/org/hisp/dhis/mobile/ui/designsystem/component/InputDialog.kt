@@ -47,18 +47,18 @@ import org.jetbrains.compose.resources.stringResource
  * To ensure that the keyboard does not cover the component in android devices [android:windowSoftInputMode="adjustResize"]
  * must be enabled at the activity level in the android manifest.
  * @param input: is a lambda that contains the input component.
- * @param details: is a lambda that contains the details component.
  * @param actionButton: is a lambda that contains the action button component.
- * @param onDismiss: is a lambda that contains the dismiss event.
+ * @param onDismissRequest: is a lambda that contains the dismiss event.
  * @param modifier: allows a modifier to be passed externally.
+ * @param details: is a lambda that contains the details component.
  */
 @Composable
 fun InputDialog(
     input: @Composable () -> Unit,
-    details: @Composable (ColumnScope.() -> Unit)? = null,
     actionButton: @Composable () -> Unit,
-    onDismiss: () -> Unit,
+    onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
+    details: @Composable (ColumnScope.() -> Unit)? = null,
 ) {
     var detailShown by remember { mutableStateOf(false) }
     val scrollState = rememberLazyListState()
@@ -127,7 +127,7 @@ fun InputDialog(
                                                     )
                                                 },
                                                 onClick = {
-                                                    onDismiss.invoke()
+                                                    onDismissRequest.invoke()
                                                 },
                                             )
                                             Spacer(Modifier.size(Spacing.Spacing10))

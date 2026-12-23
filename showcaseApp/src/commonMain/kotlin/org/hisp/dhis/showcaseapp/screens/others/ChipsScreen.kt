@@ -20,27 +20,27 @@ import org.hisp.dhis.mobile.ui.designsystem.component.InputChip
 
 @Composable
 fun ChipsScreen() {
-    ColumnScreenContainer("Chip component") {
-        ColumnComponentContainer("Input Chips") {
+    ColumnScreenContainer(title = "Chip component") {
+        ColumnComponentContainer(subTitle = "Input Chips") {
             var isSelected by remember { mutableStateOf(false) }
             var isSelected1 by remember { mutableStateOf(true) }
             var isSelected2 by remember { mutableStateOf(false) }
             var isSelected3 by remember { mutableStateOf(true) }
-            InputChip(label = "Label", selected = isSelected, onSelected = { isSelected = it })
-            InputChip(label = "Label", selected = !isSelected1, onSelected = { isSelected1 = !it })
+            InputChip(label = "Label", selected = isSelected, onSelectedChange = { isSelected = it })
+            InputChip(label = "Label", selected = !isSelected1, onSelectedChange = { isSelected1 = !it })
             InputChip(
                 label = "Label",
                 selected = !isSelected2,
                 withTrailingIcon = true,
-                onSelected = { isSelected2 = !it },
-                onIconSelected = {},
+                onSelectedChange = { isSelected2 = !it },
+                onIconClick = {},
             )
             InputChip(
                 label = "Label",
                 selected = !isSelected3,
                 withTrailingIcon = true,
-                onSelected = { isSelected3 = !it },
-                onIconSelected = {},
+                onSelectedChange = { isSelected3 = !it },
+                onIconClick = {},
             )
             InputChip(
                 label = "Label",
@@ -48,23 +48,23 @@ fun ChipsScreen() {
             )
         }
 
-        ColumnComponentContainer("Input Chips With badges") {
+        ColumnComponentContainer(subTitle = "Input Chips With badges") {
             InputChip(label = "Label", selected = false, badge = "3")
             InputChip(label = "Label", selected = true, badge = "3")
         }
 
-        ColumnComponentContainer("Filter Chips") {
+        ColumnComponentContainer(subTitle = "Filter Chips") {
             var isSelected4 by remember { mutableStateOf(false) }
-            FilterChip(label = "Label", selected = isSelected4, onSelected = { isSelected4 = it })
-            FilterChip(label = "Label", selected = !isSelected4, onSelected = { isSelected4 = !it })
+            FilterChip(label = "Label", selected = isSelected4, onSelectedChange = { isSelected4 = it })
+            FilterChip(label = "Label", selected = !isSelected4, onSelectedChange = { isSelected4 = !it })
         }
 
-        ColumnComponentContainer("Filter Chips With badges") {
+        ColumnComponentContainer(subTitle = "Filter Chips With badges") {
             FilterChip(label = "Label", selected = true, badge = "3")
             FilterChip(label = "Label", selected = false, badge = "3")
         }
 
-        ColumnComponentContainer("Assist Chips") {
+        ColumnComponentContainer(subTitle = "Assist Chips") {
             AssistChip(
                 label = "Label",
                 onClick = { },
@@ -84,7 +84,7 @@ fun ChipsScreen() {
             )
         }
 
-        ColumnComponentContainer("Assist Chips With badges") {
+        ColumnComponentContainer(subTitle = "Assist Chips With badges") {
             AssistChip(
                 label = "Label",
                 icon = {
@@ -106,7 +106,7 @@ fun ChipsScreen() {
             )
         }
 
-        FadingRowComponentContainer("Fading Row Assist Chips") {
+        FadingRowComponentContainer(title = "Fading Row Assist Chips") {
             item {
                 AssistChip(
                     label = "This is a Chip",

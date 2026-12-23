@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.showcaseapp.screens
 
 import androidx.compose.foundation.layout.Arrangement
@@ -12,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
 import org.hisp.dhis.mobile.ui.designsystem.component.ButtonStyle
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnScreenContainer
 import org.hisp.dhis.mobile.ui.designsystem.component.Title
@@ -43,9 +42,7 @@ fun NoComponentSelectedScreen(
             Spacer(Modifier.size(Spacing.Spacing24))
 
             Button(
-                enabled = true,
-                style = ButtonStyle.KEYBOARDKEY,
-                text = "Select component",
+                state = ButtonState(text = "Select component", enabled = true, style = ButtonStyle.KEYBOARDKEY),
                 icon = {
                     Icon(
                         imageVector = Icons.Outlined.Category,

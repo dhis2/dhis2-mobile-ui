@@ -14,7 +14,7 @@ import org.hisp.dhis.mobile.ui.designsystem.component.InputText
 @Composable
 fun InputTextScreen() {
     ColumnScreenContainer(title = BasicTextInputs.INPUT_TEXT.label) {
-        ColumnComponentContainer(" Basic Input text") {
+        ColumnComponentContainer(subTitle = " Basic Input text") {
             var inputValue1 by rememberSaveable(stateSaver = TextFieldValue.Saver) {
                 mutableStateOf(
                     TextFieldValue("Input"),
@@ -25,7 +25,7 @@ fun InputTextScreen() {
                 autoCompleteList = autoCompleteList,
                 title = "Label",
                 inputTextFieldValue = inputValue1,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue1 = it
                     }
@@ -34,12 +34,12 @@ fun InputTextScreen() {
             )
         }
 
-        ColumnComponentContainer("Input text with error ") {
+        ColumnComponentContainer(subTitle = "Input text with error ") {
             var inputValueError by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("Input")) }
             InputText(
                 title = "Label",
                 inputTextFieldValue = inputValueError,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValueError = it
                     }
@@ -48,13 +48,13 @@ fun InputTextScreen() {
             )
         }
 
-        ColumnComponentContainer("Disabled Input text ") {
+        ColumnComponentContainer(subTitle = "Disabled Input text ") {
             var inputValue6 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
             InputText(
                 title = "Label",
                 inputTextFieldValue = inputValue6,
                 state = InputShellState.DISABLED,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue6 = it
                     }
@@ -62,13 +62,13 @@ fun InputTextScreen() {
             )
         }
 
-        ColumnComponentContainer("Disabled Input text with content ") {
+        ColumnComponentContainer(subTitle = "Disabled Input text with content ") {
             var inputValue7 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("Content")) }
             InputText(
                 title = "Label",
                 inputTextFieldValue = inputValue7,
                 state = InputShellState.DISABLED,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue7 = it
                     }

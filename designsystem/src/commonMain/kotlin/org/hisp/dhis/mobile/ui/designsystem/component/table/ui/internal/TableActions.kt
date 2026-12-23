@@ -16,14 +16,14 @@ import org.hisp.dhis.mobile.ui.designsystem.component.table.ui.TableTheme
 /**
  * Composable function to display table actions with a title and action icons.
  *
- * @param modifier The modifier to be applied to the layout.
  * @param title The title of the table actions.
+ * @param modifier The modifier to be applied to the layout.
  * @param actionIcons A composable function to display the action icons.
  */
 @Composable
 internal fun TableActions(
-    modifier: Modifier,
     title: String,
+    modifier: Modifier,
     actionIcons: @Composable () -> Unit,
 ) {
     Row(

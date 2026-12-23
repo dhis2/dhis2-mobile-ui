@@ -18,6 +18,7 @@ import org.hisp.dhis.mobile.ui.designsystem.component.model.RegExValidations
  * Only negative integers allowed.
  * @param title: controls the text to be shown for the title.
  * @param state: manages the InputShell state.
+ * @param modifier: allows a modifier to be passed externally.
  * @param inputStyle: manages the InputShell style.
  * @param supportingText: is a list of SupportingTextData that
  * manages all the messages to be shown.
@@ -25,31 +26,30 @@ import org.hisp.dhis.mobile.ui.designsystem.component.model.RegExValidations
  * @param inputTextFieldValue: manages the value of the text in the input field.
  * @param isRequiredField: controls whether the field is mandatory or not.
  * @param autoCompleteList: list of strings to be used for autocomplete dropdown.
- * @param autoCompleteItemSelected: gives access to the autocomplete item selection.
+ * @param onAutoCompleteItemSelected: gives access to the autocomplete item selection.
  * @param onImeActionClick: gives access to the imeAction event.
- * @param onValueChanged: gives access to the onValueChanged event.
- * @param onFocusChanged: gives access to the onFocusChanged returns true if
+ * @param onValueChange: gives access to the onValueChange event.
+ * @param onFocusChange: gives access to the onFocusChange returns true if
  * item is focused.
  * @param imeAction: controls the imeAction button to be shown.
- * @param modifier: allows a modifier to be passed externally.
  * @param showDeleteButton: controls whether the delete button is shown or not.
  */
 @Composable
 fun InputNegativeInteger(
     title: String,
     state: InputShellState,
+    modifier: Modifier = Modifier,
     inputStyle: InputStyle = InputStyle.DarkInputStyle,
     supportingText: List<SupportingTextData>? = null,
     legendData: LegendData? = null,
     inputTextFieldValue: TextFieldValue? = null,
     isRequiredField: Boolean = false,
     autoCompleteList: List<String>? = null,
-    autoCompleteItemSelected: ((String?) -> Unit)? = null,
+    onAutoCompleteItemSelected: ((String?) -> Unit)? = null,
     onImeActionClick: ((ImeAction) -> Unit)? = null,
-    onValueChanged: ((TextFieldValue?) -> Unit)? = null,
-    onFocusChanged: ((Boolean) -> Unit)? = null,
+    onValueChange: ((TextFieldValue?) -> Unit)? = null,
+    onFocusChange: ((Boolean) -> Unit)? = null,
     imeAction: ImeAction = ImeAction.Next,
-    modifier: Modifier = Modifier,
     showDeleteButton: Boolean = true,
 ) {
     var inputValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(inputTextFieldValue ?: TextFieldValue()) }
@@ -63,8 +63,8 @@ fun InputNegativeInteger(
         inputTextFieldValue = inputValue,
         isRequiredField = isRequiredField,
         onImeActionClick = onImeActionClick,
-        onValueChanged = {
-            onValueChanged?.invoke(TextFieldValue(if (it.text.startsWith("-") || it.text.isEmpty()) it.text else "-${it.text}"))
+        onValueChange = {
+            onValueChange?.invoke(TextFieldValue(if (it.text.startsWith("-") || it.text.isEmpty()) it.text else "-${it.text}"))
             inputValue = TextFieldValue(if (it.text.startsWith("-")) inputValue.text.replaceFirst("-", "") else it.text)
         },
         helperStyle = HelperStyle.WITH_HELPER_BEFORE,
@@ -73,9 +73,9 @@ fun InputNegativeInteger(
         allowedCharacters = RegExValidations.NEGATIVE_INTEGERS.regex,
         modifier = modifier,
         testTag = "NEGATIVE_INTEGER",
-        onFocusChanged = onFocusChanged,
+        onFocusChange = onFocusChange,
         autoCompleteList = autoCompleteList,
-        autoCompleteItemSelected = autoCompleteItemSelected,
+        onAutoCompleteItemSelected = onAutoCompleteItemSelected,
         showDeleteButton = showDeleteButton,
     )
 }

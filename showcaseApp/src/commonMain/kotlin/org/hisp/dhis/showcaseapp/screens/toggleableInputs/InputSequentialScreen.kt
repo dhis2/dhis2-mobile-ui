@@ -76,12 +76,12 @@ fun InputSequentialScreen(imageBitmapLoader: (() -> ImageBitmap)?) {
         )
 
     ColumnScreenContainer(title = ToggleableInputs.INPUT_SEQUENTIAL.label) {
-        ColumnComponentContainer("Basic state") {
+        ColumnComponentContainer(subTitle = "Basic state") {
             InputSequential(
                 title = "Label",
                 data = inputCardData.filterNotNull(),
                 selectedData = sequentialSelectedItem,
-                onSelectionChanged = { newSelectedItem ->
+                onSelectionChange = { newSelectedItem ->
                     sequentialSelectedItem =
                         if (sequentialSelectedItem == newSelectedItem) {
                             null
@@ -94,13 +94,13 @@ fun InputSequentialScreen(imageBitmapLoader: (() -> ImageBitmap)?) {
             )
         }
 
-        ColumnComponentContainer("Disabled state") {
+        ColumnComponentContainer(subTitle = "Disabled state") {
             InputSequential(
                 title = "Label",
                 data = inputCardData.filterNotNull(),
                 selectedData = sequentialSelectedItem,
                 state = InputShellState.DISABLED,
-                onSelectionChanged = {
+                onSelectionChange = {
                     // no-op
                 },
                 painterFor = painterFor,

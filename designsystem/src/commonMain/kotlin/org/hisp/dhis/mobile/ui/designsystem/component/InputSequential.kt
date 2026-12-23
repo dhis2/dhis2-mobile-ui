@@ -23,30 +23,30 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing
  * DHIS2 icon card sequential input component.
  * @param title: Label of the component.
  * @param data: List of [ImageCardData] to show.
- * @param selectedData: Selected [ImageCardData], renders selected UI around that item.
- * @param modifier: optional modifier.
  * @param state: [InputShellState].
+ * @param onSelectionChange: Callback to receive new selected item.
+ * @param modifier: optional modifier.
+ * @param selectedData: Selected [ImageCardData], renders selected UI around that item.
  * @param inputStyle: manages the InputShell style.
  * @param supportingText: List of [SupportingTextData] that manages all the messages to be shown.
  * @param legendData: [LegendData] to be render below the input shell.
  * @param isRequired: Mark this input as mandatory.
  * @param testTag: optional tag for ui testing purposes.
- * @param onSelectionChanged: Callback to receive new selected item.
  * @param painterFor: mapped array for option icons.
  */
 @Composable
 fun InputSequential(
     title: String,
     data: List<ImageCardData>,
-    selectedData: ImageCardData? = null,
-    modifier: Modifier = Modifier,
     state: InputShellState,
+    onSelectionChange: (ImageCardData) -> Unit,
+    modifier: Modifier = Modifier,
+    selectedData: ImageCardData? = null,
     inputStyle: InputStyle = InputStyle.DarkInputStyle,
     supportingText: List<SupportingTextData>? = null,
     legendData: LegendData? = null,
     isRequired: Boolean = false,
     testTag: String = "",
-    onSelectionChanged: (ImageCardData) -> Unit,
     painterFor: Map<String, Painter>? = null,
 ) {
     InputShell(
@@ -74,7 +74,7 @@ fun InputSequential(
                     SequentialIconCard(
                         data = iconCardData,
                         onClick = {
-                            onSelectionChanged(iconCardData)
+                            onSelectionChange(iconCardData)
                         },
                         selected = iconCardData == selectedData,
                         enabled = state != InputShellState.DISABLED,

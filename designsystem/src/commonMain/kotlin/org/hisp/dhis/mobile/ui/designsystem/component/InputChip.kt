@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalRippleConfiguration
@@ -36,23 +35,22 @@ import org.jetbrains.compose.resources.stringResource
  * @param withTrailingIcon: whether a trailing icon is displayed or not.
  * @param enabled: Controls the enabled state of the button. When `false`, this button will not be
  *  * clickable and will appear disabled to accessibility services.
- * @param onSelected: callback to chip selected event.
- * @param onIconSelected: callback for delete icon tap.
+ * @param onSelectedChange: callback to chip selected event.
+ * @param onIconClick: callback for delete icon tap.
  * @param badge: the text to be shown within the badge
  * @param hasTransparentBackground: whether the background is transparent or not.
  * @param focusRequester: component focus requester.
  * @param modifier: optional modifier.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun InputChip(
-    modifier: Modifier = Modifier,
     label: String,
+    modifier: Modifier = Modifier,
     selected: Boolean = false,
     withTrailingIcon: Boolean = false,
     enabled: Boolean = true,
-    onSelected: ((Boolean) -> Unit)? = null,
-    onIconSelected: (() -> Unit)? = null,
+    onSelectedChange: ((Boolean) -> Unit)? = null,
+    onIconClick: (() -> Unit)? = null,
     badge: String? = null,
     hasTransparentBackground: Boolean = false,
     focusRequester: FocusRequester? = null,
@@ -76,7 +74,7 @@ fun InputChip(
                 enabled = enabled,
                 onClick = {
                     focusRequester?.requestFocus()
-                    onSelected?.invoke(!selected)
+                    onSelectedChange?.invoke(!selected)
                 },
                 label = {
                     Text(
@@ -110,7 +108,7 @@ fun InputChip(
                                         .size(FilterChipDefaults.IconSize)
                                         .clickable {
                                             focusRequester?.requestFocus()
-                                            onIconSelected?.invoke()
+                                            onIconClick?.invoke()
                                         },
                             )
                         }

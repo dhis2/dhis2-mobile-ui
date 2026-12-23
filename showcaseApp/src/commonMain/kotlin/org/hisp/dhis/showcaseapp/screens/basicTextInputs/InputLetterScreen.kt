@@ -16,24 +16,24 @@ import org.hisp.dhis.mobile.ui.designsystem.component.SupportingTextState
 @Composable
 fun InputLetterScreen() {
     ColumnScreenContainer(title = BasicTextInputs.INPUT_LETTER.label) {
-        ColumnComponentContainer(" Basic Input Letter") {
+        ColumnComponentContainer(subTitle = " Basic Input Letter") {
             var inputValue1 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
             InputLetter(
                 title = "Label",
                 inputTextFieldValue = inputValue1,
-                onValueChanged = {
+                onValueChange = {
                     inputValue1 = it ?: TextFieldValue()
                 },
                 state = InputShellState.UNFOCUSED,
             )
         }
 
-        ColumnComponentContainer(" Basic Input Letter with error") {
+        ColumnComponentContainer(subTitle = " Basic Input Letter with error") {
             var inputValueError by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
             InputLetter(
                 title = "Label",
                 inputTextFieldValue = inputValueError,
-                onValueChanged = {
+                onValueChange = {
                     inputValueError = it ?: TextFieldValue()
                 },
                 supportingText = listOf(SupportingTextData("Letters only. eg. A, B, C", SupportingTextState.ERROR)),
@@ -41,25 +41,25 @@ fun InputLetterScreen() {
             )
         }
 
-        ColumnComponentContainer("Disabled Input Letter ") {
+        ColumnComponentContainer(subTitle = "Disabled Input Letter ") {
             var inputValue6 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
             InputLetter(
                 title = "Label",
                 inputTextFieldValue = inputValue6,
                 state = InputShellState.DISABLED,
-                onValueChanged = {
+                onValueChange = {
                     inputValue6 = it ?: TextFieldValue()
                 },
             )
         }
 
-        ColumnComponentContainer("Disabled Input Letter with content ") {
+        ColumnComponentContainer(subTitle = "Disabled Input Letter with content ") {
             var inputValue7 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("A")) }
             InputLetter(
                 title = "Label",
                 inputTextFieldValue = inputValue7,
                 state = InputShellState.DISABLED,
-                onValueChanged = {
+                onValueChange = {
                     inputValue7 = it ?: TextFieldValue()
                 },
             )

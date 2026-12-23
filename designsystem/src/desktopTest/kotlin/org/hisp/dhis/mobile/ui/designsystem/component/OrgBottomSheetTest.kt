@@ -28,7 +28,7 @@ class OrgBottomSheetTest {
                             selected = false,
                         ),
                     ),
-                onDismiss = {
+                onDismissRequest = {
                     // no-op
                 },
                 onItemClick = {
@@ -40,7 +40,7 @@ class OrgBottomSheetTest {
                 onClearAll = {
                     // no-op
                 },
-                onDone = {
+                onConfirm = {
                     // no-op
                 },
             )
@@ -66,7 +66,7 @@ class OrgBottomSheetTest {
                             selected = false,
                         ),
                     ),
-                onDismiss = {
+                onDismissRequest = {
                     // no-op
                 },
                 onItemClick = {
@@ -78,7 +78,7 @@ class OrgBottomSheetTest {
                 onClearAll = {
                     // no-op
                 },
-                onDone = {
+                onConfirm = {
                     // no-op
                 },
             )
@@ -104,7 +104,7 @@ class OrgBottomSheetTest {
                             canBeSelected = false,
                         ),
                     ),
-                onDismiss = {
+                onDismissRequest = {
                     // no-op
                 },
                 onItemClick = {
@@ -116,7 +116,7 @@ class OrgBottomSheetTest {
                 onClearAll = {
                     // no-op
                 },
-                onDone = {
+                onConfirm = {
                     // no-op
                 },
             )
@@ -143,7 +143,7 @@ class OrgBottomSheetTest {
                             canBeSelected = false,
                         ),
                     ),
-                onDismiss = {
+                onDismissRequest = {
                     // no-op
                 },
                 onItemClick = {
@@ -152,7 +152,7 @@ class OrgBottomSheetTest {
                 onItemSelected = { _, _ ->
                     // no-op
                 },
-                onDone = {
+                onConfirm = {
                     // no-op
                 },
             )

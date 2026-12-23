@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.showcaseapp.screens.cards
 
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
@@ -28,6 +26,7 @@ import org.hisp.dhis.mobile.ui.designsystem.component.AdditionalInfoItemColor
 import org.hisp.dhis.mobile.ui.designsystem.component.Avatar
 import org.hisp.dhis.mobile.ui.designsystem.component.AvatarStyleData
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
 import org.hisp.dhis.mobile.ui.designsystem.component.ButtonStyle
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnComponentContainer
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnScreenContainer
@@ -103,7 +102,7 @@ fun ListCardScreen(horizontal: Boolean) {
                         AdditionalInfoItem(key = "Date of birth", value = "12/12/1945"),
                     )
                 }
-            ColumnComponentContainer("Tei list with shadow") {
+            ColumnComponentContainer(subTitle = "Tei list with shadow") {
                 ListCard(
                     listCardState =
                         rememberListCardState(
@@ -155,8 +154,7 @@ fun ListCardScreen(horizontal: Boolean) {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,
@@ -192,8 +190,7 @@ fun ListCardScreen(horizontal: Boolean) {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,
@@ -229,8 +226,7 @@ fun ListCardScreen(horizontal: Boolean) {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,
@@ -266,8 +262,7 @@ fun ListCardScreen(horizontal: Boolean) {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,
@@ -303,8 +298,7 @@ fun ListCardScreen(horizontal: Boolean) {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,
@@ -338,8 +332,7 @@ fun ListCardScreen(horizontal: Boolean) {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,
@@ -374,8 +367,7 @@ fun ListCardScreen(horizontal: Boolean) {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,
@@ -391,7 +383,7 @@ fun ListCardScreen(horizontal: Boolean) {
                 )
             }
 
-            ColumnComponentContainer("Without shadow") {
+            ColumnComponentContainer(subTitle = "Without shadow") {
                 var showLoading6 by remember {
                     mutableStateOf(false)
                 }
@@ -426,8 +418,7 @@ fun ListCardScreen(horizontal: Boolean) {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,
@@ -484,8 +475,7 @@ fun ListCardScreen(horizontal: Boolean) {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,
@@ -508,7 +498,7 @@ fun ListCardScreen(horizontal: Boolean) {
                 )
             }
 
-            ColumnComponentContainer("Single events list with shadow") {
+            ColumnComponentContainer(subTitle = "Single events list with shadow") {
                 ListCard(
                     listCardState =
                         rememberListCardState(
@@ -522,8 +512,7 @@ fun ListCardScreen(horizontal: Boolean) {
                         ),
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,
@@ -539,7 +528,7 @@ fun ListCardScreen(horizontal: Boolean) {
                 )
             }
 
-            ColumnComponentContainer("Single events list without shadow:") {
+            ColumnComponentContainer(subTitle = "Single events list without shadow:") {
                 ListCard(
                     listCardState =
                         rememberListCardState(
@@ -554,8 +543,7 @@ fun ListCardScreen(horizontal: Boolean) {
                         ),
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,
@@ -571,7 +559,7 @@ fun ListCardScreen(horizontal: Boolean) {
                 )
             }
 
-            ColumnComponentContainer("Events in timeline in TEI dashboard with shadow") {
+            ColumnComponentContainer(subTitle = "Events in timeline in TEI dashboard with shadow") {
                 ListCard(
                     listCardState =
                         rememberListCardState(
@@ -601,8 +589,7 @@ fun ListCardScreen(horizontal: Boolean) {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.TONAL,
-                            text = RETRY_SYNC,
+                            state = ButtonState(text = RETRY_SYNC, style = ButtonStyle.TONAL),
                             icon = {
                                 Icon(
                                     imageVector = Icons.Outlined.Sync,
@@ -618,7 +605,7 @@ fun ListCardScreen(horizontal: Boolean) {
                 )
             }
 
-            ColumnComponentContainer("Events in timeline in TEI dashboard without shadow:") {
+            ColumnComponentContainer(subTitle = "Events in timeline in TEI dashboard without shadow:") {
                 ListCard(
                     listCardState =
                         rememberListCardState(
@@ -652,7 +639,7 @@ fun ListCardScreen(horizontal: Boolean) {
                 )
             }
 
-            ColumnComponentContainer("ListCards for events  displayed in TEI dashboard:") {
+            ColumnComponentContainer(subTitle = "ListCards for events  displayed in TEI dashboard:") {
                 val eventsInTeiDashboardTitleStyle = MaterialTheme.typography.titleSmall
 
                 ListCard(
@@ -784,7 +771,7 @@ fun ListCardScreen(horizontal: Boolean) {
                 )
             }
 
-            ColumnComponentContainer("Selectable list cards") {
+            ColumnComponentContainer(subTitle = "Selectable list cards") {
                 var selectionState by remember {
                     mutableStateOf(SelectionState.NONE)
                 }

@@ -23,8 +23,8 @@ class InputCoordinateTest {
         rule.setContent {
             InputCoordinate(
                 title = "Label",
-                onResetButtonClicked = {},
-                onUpdateButtonClicked = {},
+                onClear = {},
+                onUpdateButtonClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_COORDINATE").assertExists()
@@ -37,8 +37,8 @@ class InputCoordinateTest {
         rule.setContent {
             InputCoordinate(
                 title = "Label",
-                onResetButtonClicked = {},
-                onUpdateButtonClicked = {},
+                onClear = {},
+                onUpdateButtonClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_COORDINATE").assertExists()
@@ -51,8 +51,8 @@ class InputCoordinateTest {
             InputCoordinate(
                 title = "Label",
                 state = InputShellState.DISABLED,
-                onResetButtonClicked = {},
-                onUpdateButtonClicked = {},
+                onClear = {},
+                onUpdateButtonClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_COORDINATE").assertExists()
@@ -65,8 +65,8 @@ class InputCoordinateTest {
             InputCoordinate(
                 title = "Label",
                 coordinates = Coordinates(latitude = 39.46263, longitude = -0.33617),
-                onResetButtonClicked = {},
-                onUpdateButtonClicked = {},
+                onClear = {},
+                onUpdateButtonClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_COORDINATE").assertExists()
@@ -80,8 +80,8 @@ class InputCoordinateTest {
         rule.setContent {
             InputCoordinate(
                 title = "Label",
-                onResetButtonClicked = {},
-                onUpdateButtonClicked = {},
+                onClear = {},
+                onUpdateButtonClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_COORDINATE").assertExists()
@@ -100,10 +100,10 @@ class InputCoordinateTest {
             InputCoordinate(
                 title = "Label",
                 coordinates = coordinates,
-                onResetButtonClicked = {
+                onClear = {
                     coordinates = null
                 },
-                onUpdateButtonClicked = {},
+                onUpdateButtonClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_COORDINATE").assertExists()
@@ -121,8 +121,8 @@ class InputCoordinateTest {
             InputCoordinate(
                 title = "Label",
                 state = InputShellState.DISABLED,
-                onResetButtonClicked = {},
-                onUpdateButtonClicked = {},
+                onClear = {},
+                onUpdateButtonClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_COORDINATE").assertExists()
@@ -136,8 +136,8 @@ class InputCoordinateTest {
             InputCoordinate(
                 title = "Label",
                 legendData = LegendData(SurfaceColor.CustomGreen, "Legend"),
-                onResetButtonClicked = {},
-                onUpdateButtonClicked = {},
+                onClear = {},
+                onUpdateButtonClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_COORDINATE").assertExists()
@@ -151,8 +151,8 @@ class InputCoordinateTest {
             InputCoordinate(
                 title = "Label",
                 supportingText = listOf(SupportingTextData("Supporting text", SupportingTextState.DEFAULT)),
-                onResetButtonClicked = {},
-                onUpdateButtonClicked = {},
+                onClear = {},
+                onUpdateButtonClick = {},
             )
         }
         rule.onNodeWithTag("INPUT_COORDINATE").assertExists()

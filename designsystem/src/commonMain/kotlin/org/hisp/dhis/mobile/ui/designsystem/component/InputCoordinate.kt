@@ -2,7 +2,6 @@ package org.hisp.dhis.mobile.ui.designsystem.component
 
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -44,13 +43,15 @@ import org.jetbrains.compose.resources.stringResource
  * @param addLocationBtnText: controls the text to be shown for the add polygon button.
  * @param isRequired: controls whether the field is mandatory or not.
  * @param modifier: allows a modifier to be passed externally.
- * @param onResetButtonClicked: callback to when reset button is clicked.
- * @param onUpdateButtonClicked: callback to when add button or edit icon is clicked.
+ * @param onClear: callback to when reset button is clicked.
+ * @param onUpdateButtonClick: callback to when add button or edit icon is clicked.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun InputCoordinate(
     title: String,
+    onClear: () -> Unit,
+    onUpdateButtonClick: () -> Unit,
+    modifier: Modifier = Modifier,
     state: InputShellState = InputShellState.UNFOCUSED,
     inputStyle: InputStyle = InputStyle.DarkInputStyle,
     supportingText: List<SupportingTextData>? = null,
@@ -60,9 +61,6 @@ fun InputCoordinate(
     longitudeText: String = provideStringResource("longitude"),
     addLocationBtnText: String = provideStringResource("add_location"),
     isRequired: Boolean = false,
-    modifier: Modifier = Modifier,
-    onResetButtonClicked: () -> Unit,
-    onUpdateButtonClicked: () -> Unit,
 ) {
     val focusRequester = remember { FocusRequester() }
 
@@ -130,10 +128,11 @@ fun InputCoordinate(
                                 bottom = Spacing.Spacing8,
                             ).focusable()
                             .testTag("INPUT_COORDINATE_ADD_BUTTON"),
-                ) {
-                    focusRequester.requestFocus()
-                    onUpdateButtonClicked.invoke()
-                }
+                    onClick = {
+                        focusRequester.requestFocus()
+                        onUpdateButtonClick.invoke()
+                    },
+                )
             }
         },
         primaryButton =
@@ -149,7 +148,7 @@ fun InputCoordinate(
                         },
                         onClick = {
                             focusRequester.requestFocus()
-                            onResetButtonClicked.invoke()
+                            onClear.invoke()
                         },
                     )
                 }
@@ -170,7 +169,7 @@ fun InputCoordinate(
                         },
                         onClick = {
                             focusRequester.requestFocus()
-                            onUpdateButtonClicked.invoke()
+                            onUpdateButtonClick.invoke()
                         },
                     )
                 }

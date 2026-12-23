@@ -9,8 +9,8 @@ import org.hisp.dhis.mobile.ui.designsystem.component.state.ListCardState
  * DHIS2 InfoCard.
  * Component that replicates the behaviour of [ListCard] but allows custom content to be added.
  * The additional info column does not require a sync progress item.
- * @param modifier: allows a modifier to be passed externally.
  * @param listCardState: state containing all configurations for the card.
+ * @param modifier: allows a modifier to be passed externally.
  * @param listAvatar: composable element to be used as avatar.
  * @param additionalContent: composable placed under the additional info list and above the action button.
  * @param actionButton: composable parameter for the action button.
@@ -21,8 +21,8 @@ import org.hisp.dhis.mobile.ui.designsystem.component.state.ListCardState
  */
 @Composable
 fun InfoCard(
-    modifier: Modifier = Modifier,
     listCardState: ListCardState,
+    modifier: Modifier = Modifier,
     listAvatar: (@Composable () -> Unit)? = null,
     additionalContent: (@Composable () -> Unit)? = null,
     actionButton: @Composable (() -> Unit)? = null,
@@ -39,8 +39,8 @@ fun InfoCard(
         onSizeChanged = onSizeChanged,
         selectionMode = listCardState.selectionState,
         onCardSelected =
-            onCardSelected?.let { onSelected ->
-                { onSelected(listCardState.selectionState.changeState()) }
+            onCardSelected?.let { onSelectedChange ->
+                { onSelectedChange(listCardState.selectionState.changeState()) }
             },
         paddingValues =
             getPaddingValues(

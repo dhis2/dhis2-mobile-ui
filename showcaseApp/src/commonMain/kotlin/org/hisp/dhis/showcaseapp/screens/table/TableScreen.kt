@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.showcaseapp.screens.table
 
 import androidx.compose.foundation.layout.Box
@@ -24,6 +22,7 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import mobile_ui.showcaseapp.generated.resources.Res
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
 import org.hisp.dhis.mobile.ui.designsystem.component.ButtonStyle
 import org.hisp.dhis.mobile.ui.designsystem.component.InputDialog
 import org.hisp.dhis.mobile.ui.designsystem.component.InputShellState
@@ -98,7 +97,7 @@ fun TableScreen() {
                             modifier = Modifier,
                             title = "Label",
                             inputTextFieldValue = textFieldValue,
-                            onValueChanged = { fieldValue ->
+                            onValueChange = { fieldValue ->
                                 textFieldValue = fieldValue ?: TextFieldValue()
                                 scope.launch {
                                     data =
@@ -165,17 +164,16 @@ fun TableScreen() {
                                 }
                             },
                             state = InputShellState.FOCUSED,
-                            onFocusChanged = {
+                            onFocusChange = {
                             },
                         )
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                         selectedTableCell = null
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.FILLED,
-                            text = "Done",
+                            state = ButtonState(text = "Done", style = ButtonStyle.FILLED),
                             onClick = {
                                 selectedTableCell = null
                             },

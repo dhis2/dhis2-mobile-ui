@@ -33,7 +33,6 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -74,19 +73,19 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.TextColor
 /**
  * DHIS2 ListCard.
  * Component intended for TEI/Event/DataSet card display.
- * @param modifier: allows a modifier to be passed externally.
  * @param listCardState: state containing all configurations for the card
+ * @param onCardClick: gives access to click event on the main container.
+ * @param modifier: allows a modifier to be passed externally.
  * @param listAvatar: composable element to be used as avatar.
  * @param actionButton: composable parameter for the sync button.
- * @param onCardClick: gives access to click event on the main container.
  */
 @Composable
 fun ListCard(
-    modifier: Modifier = Modifier,
     listCardState: ListCardState,
+    onCardClick: () -> Unit,
+    modifier: Modifier = Modifier,
     listAvatar: (@Composable () -> Unit)? = null,
     actionButton: @Composable (() -> Unit)? = null,
-    onCardClick: () -> Unit,
     onSizeChanged: ((IntSize) -> Unit)? = null,
     onCardSelected: ((SelectionState) -> Unit)? = null,
 ) {
@@ -164,19 +163,19 @@ internal fun HorizontalListCardContent(
 /**
  * DHIS2 VerticalListCard.
  * Component intended for Program/DataSet card display.
- * @param modifier: allows a modifier to be passed externally.
  * @param listCardState: state containing all configurations for the card
+ * @param onCardClick: gives access to click event on the main container.
+ * @param modifier: allows a modifier to be passed externally.
  * @param listAvatar: composable element to be used as avatar.
  * @param actionButton: composable parameter for the sync button.
- * @param onCardClick: gives access to click event on the main container.
  */
 @Composable
 fun VerticalInfoListCard(
-    modifier: Modifier = Modifier,
     listCardState: ListCardState,
+    onCardClick: () -> Unit,
+    modifier: Modifier = Modifier,
     listAvatar: (@Composable () -> Unit)? = null,
     actionButton: @Composable (() -> Unit)? = null,
-    onCardClick: () -> Unit,
     onSizeChanged: ((IntSize) -> Unit)? = null,
 ) {
     BaseCard(
@@ -239,21 +238,21 @@ fun VerticalInfoListCard(
  * manages all the key value types that will be shown
  * if there are more than three items that are not constant
  * a show more/less button will appear and the rest of items will be hidden
+ * @param modifier allows a modifier to be passed externally
+ * @param actionButton composable parameter for the sync button
  * @param expandLabelText the text to be shown for expand button
  * @param shrinkLabelText the text to be shown for shrink button
- * @param actionButton composable parameter for the sync button
- * @param modifier allows a modifier to be passed externally
  */
 @Composable
 fun CardDetail(
-    avatar: (@Composable () -> Unit)? = null,
     title: String,
     additionalInfoList: List<AdditionalInfoItem>,
+    modifier: Modifier = Modifier,
+    avatar: (@Composable () -> Unit)? = null,
     actionButton: @Composable (() -> Unit)? = null,
     expandLabelText: String = provideStringResource("show_more"),
     shrinkLabelText: String = provideStringResource("show_less"),
     showLoading: Boolean = false,
-    modifier: Modifier = Modifier,
 ) {
     val additionalInfoColumnState =
         rememberAdditionalInfoColumnState(
@@ -398,8 +397,8 @@ private fun ColumnScope.AdditionalInfoColumn(
 @Composable
 private fun KeyValue(
     additionalInfoItem: AdditionalInfoItem,
-    isDetailCard: Boolean = false,
     modifier: Modifier = Modifier,
+    isDetailCard: Boolean = false,
 ) {
     BoxWithConstraints(modifier = modifier) {
         val maxKeyWidth = maxWidth / 2 - Spacing.Spacing16
@@ -447,7 +446,7 @@ private fun ProvideKeyValueItem(
         modifier =
             Modifier
                 .clip(shape = RoundedCornerShape(Radius.XS))
-                .conditional(additionalInfoItem.action != null && isDetailCard, {
+                .conditional(additionalInfoItem.onClick != null && isDetailCard, {
                     clickable(
                         role = Role.Button,
                         interactionSource = interactionSource,
@@ -455,7 +454,7 @@ private fun ProvideKeyValueItem(
                             ripple(
                                 color = DHIS2Theme.colorScheme.primary,
                             ),
-                        onClick = additionalInfoItem.action ?: {},
+                        onClick = additionalInfoItem.onClick ?: {},
                     )
                 }),
     ) {
@@ -527,7 +526,7 @@ private fun getValueColor(additionalInfoItem: AdditionalInfoItem?): Color {
         additionalInfoItem?.color?.let { color ->
             AdditionalInfoItemColor.entries.firstOrNull { it.color == color }?.themedColor ?: color
         } ?: AdditionalInfoItemColor.DEFAULT_VALUE.themedColor
-    valueColor = if (additionalInfoItem?.action != null) DHIS2Theme.colorScheme.primary else valueColor
+    valueColor = if (additionalInfoItem?.onClick != null) DHIS2Theme.colorScheme.primary else valueColor
     return valueColor
 }
 
@@ -549,7 +548,7 @@ private fun KeyValueList(
         horizontalAlignment = horizontalAlignment,
     ) {
         itemList.forEach { item ->
-            KeyValue(item, isDetailCard)
+            KeyValue(additionalInfoItem = item, isDetailCard = isDetailCard)
             Spacer(Modifier.size(if (isDetailCard) Spacing.Spacing8 else Spacing4))
         }
     }
@@ -627,7 +626,7 @@ data class AdditionalInfoItem(
     val isConstantItem: Boolean = false,
     val color: Color? = null,
     val truncate: Boolean = true,
-    val action: (() -> Unit)? = null,
+    val onClick: (() -> Unit)? = null,
 )
 
 data class ListCardTitleModel(

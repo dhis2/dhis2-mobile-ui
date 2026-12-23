@@ -13,8 +13,8 @@ class LocationBarButtonSnapshotTest {
         paparazzi.themedSnapshots {
             LocationBar(
                 currentResults = emptyList(),
-                onBackClicked = {},
-                onClearLocation = {},
+                onBackClick = {},
+                onClear = {},
                 onSearchLocation = {},
                 onLocationSelected = {},
                 searching = false,

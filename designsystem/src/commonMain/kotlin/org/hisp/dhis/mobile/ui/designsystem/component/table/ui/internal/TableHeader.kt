@@ -36,19 +36,18 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.DHIS2Theme
  * Composable function to display the table header.
  *
  * @param tableId The unique identifier of the table.
- * @param modifier The modifier to be applied to the layout.
  * @param tableHeaderModel The model containing the table header data.
  * @param horizontalScrollState The scroll state for horizontal scrolling.
+ * @param totalTableColumns max number of columns in the table, including extra columns and empty non-selectable ones.
  * @param cellStyle A composable function to provide the style for each cell.
  * @param onHeaderCellSelected Callback function invoked when a header cell is selected.
  * @param onHeaderResize Callback function invoked when the header is resized.
  * @param onResizing Callback function invoked during the resizing of the header.
- * @param totalTableColumns max number of columns in the table, including extra columns and empty non-selectable ones.
+ * @param modifier The modifier to be applied to the layout.
  */
 @Composable
 internal fun TableHeader(
     tableId: String,
-    modifier: Modifier = Modifier,
     tableHeaderModel: TableHeader,
     horizontalScrollState: ScrollState,
     totalTableColumns: Int,
@@ -56,6 +55,7 @@ internal fun TableHeader(
     onHeaderCellSelected: (columnIndex: Int, headerRowIndex: Int) -> Unit,
     onHeaderResize: (Int, Float) -> Unit,
     onResizing: (ResizingCell?) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val configuration = TableTheme.configuration
     val extraEmptyColumns = totalTableColumns - tableHeaderModel.tableMaxColumns()

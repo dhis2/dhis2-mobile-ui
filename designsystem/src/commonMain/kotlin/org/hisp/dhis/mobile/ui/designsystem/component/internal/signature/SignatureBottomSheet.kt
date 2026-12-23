@@ -10,7 +10,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Done
 import androidx.compose.material.icons.filled.RestartAlt
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -45,7 +44,6 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.Radius
 import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun SignatureBottomSheet(
     title: String,
@@ -53,7 +51,7 @@ internal fun SignatureBottomSheet(
     resetButtonText: String = provideStringResource("reset"),
     doneButtonText: String = provideStringResource("done"),
     windowInsets: @Composable () -> WindowInsets = { BottomSheetShellDefaults.windowInsets() },
-    onDismiss: () -> Unit,
+    onDismissRequest: () -> Unit,
     onSave: (ImageBitmap) -> Unit,
 ) {
     var signature: Signature? = null
@@ -152,6 +150,6 @@ internal fun SignatureBottomSheet(
                 },
             )
         },
-        onDismiss = onDismiss,
+        onDismissRequest = onDismissRequest,
     )
 }

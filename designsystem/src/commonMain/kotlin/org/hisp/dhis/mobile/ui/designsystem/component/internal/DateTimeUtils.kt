@@ -110,7 +110,6 @@ internal fun isValidHourFormat(timeString: String): Boolean {
 }
 
 @Composable
-@OptIn(ExperimentalMaterial3Api::class)
 internal fun provideDatePickerState(
     inputTextFieldValue: TextFieldValue?,
     data: InputDateTimeData,
@@ -220,7 +219,6 @@ internal fun getTime(timePickerState: TimePickerState): String =
         "${hour.toString().padStart(2,'0')}${minute.toString().padStart(2,'0')}"
     }
 
-@OptIn(ExperimentalMaterial3Api::class)
 internal fun getSelectableDates(selectableDates: SelectableDates): androidx.compose.material3.SelectableDates =
     object : androidx.compose.material3.SelectableDates {
         override fun isSelectableDate(utcTimeMillis: Long): Boolean = dateIsInRange(utcTimeMillis, selectableDates)
@@ -327,8 +325,8 @@ internal fun getTimeSupportingTextList(
     return supportingTextList
 }
 
-@Composable
 @OptIn(ExperimentalMaterial3Api::class)
+@Composable
 internal fun getTimePickerState(
     inputTextFieldValue: TextFieldValue?,
     uiData: InputDateTimeData,

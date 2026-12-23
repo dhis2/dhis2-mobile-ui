@@ -23,7 +23,6 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ClearAll
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -78,17 +77,20 @@ import kotlin.time.Duration.Companion.milliseconds
  * @param headerTextAlignment [Alignment] for header text.
  * @param icon optional icon to be shown above the header .
  * @param onSearch access to the on search event.
- * @param onDismiss access to the on dismiss event.
+ * @param onDismissRequest access to the on dismiss event.
  * @param onItemSelected access to the on item selected event.
  * @param onItemClick access to onItemClick event.
  * @param onClearAll access to the on clear all event.
- * @param onDone access to the on done event.
+ * @param onConfirm access to the on done event.
  * @param modifier width and size of the barcode.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OrgBottomSheet(
     orgTreeItems: List<OrgTreeItem>,
+    onDismissRequest: () -> Unit,
+    onItemClick: (uid: String) -> Unit,
+    onItemSelected: (uid: String, checked: Boolean) -> Unit,
+    onConfirm: () -> Unit,
     modifier: Modifier = Modifier,
     title: String? = null,
     subtitle: String? = null,
@@ -101,11 +103,7 @@ fun OrgBottomSheet(
     headerTextAlignment: TextAlign = TextAlign.Center,
     icon: @Composable (() -> Unit)? = null,
     onSearch: ((String) -> Unit)? = null,
-    onDismiss: () -> Unit,
-    onItemClick: (uid: String) -> Unit,
-    onItemSelected: (uid: String, checked: Boolean) -> Unit,
     onClearAll: (() -> Unit)? = null,
-    onDone: () -> Unit,
 ) {
     var searchQuery by remember { mutableStateOf("") }
     var orgTreeHeight by remember { mutableStateOf(0) }
@@ -210,7 +208,7 @@ fun OrgBottomSheet(
 
                 Button(
                     modifier = Modifier.weight(1f),
-                    onClick = onDone,
+                    onClick = onConfirm,
                     icon = {
                         Icon(
                             imageVector = doneButtonIcon,
@@ -226,12 +224,12 @@ fun OrgBottomSheet(
                 )
             }
         },
-        onSearchQueryChanged = { query ->
+        onSearchQueryChange = { query ->
             searchQuery = query
             onSearch?.invoke(searchQuery)
         },
         onSearch = onSearch,
-        onDismiss = onDismiss,
+        onDismissRequest = onDismissRequest,
     )
 }
 

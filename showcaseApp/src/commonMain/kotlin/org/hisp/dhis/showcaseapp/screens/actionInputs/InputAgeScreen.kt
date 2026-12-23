@@ -23,7 +23,7 @@ fun InputAgeScreen() {
     ColumnScreenContainer(title = ActionInputs.INPUT_AGE.label) {
         var inputType by remember { mutableStateOf<AgeInputType>(AgeInputType.DateOfBirth(TextFieldValue("2024-11-12"))) }
 
-        ColumnComponentContainer("Input Age Component - Idle") {
+        ColumnComponentContainer(subTitle = "Input Age Component - Idle") {
             InputAge(
                 state =
                     rememberInputAgeState(
@@ -33,13 +33,13 @@ fun InputAgeScreen() {
                             ),
                         inputType = inputType,
                     ),
-                onValueChanged = { newInputType ->
+                onValueChange = { newInputType ->
                     inputType = newInputType ?: AgeInputType.None
                 },
             )
         }
 
-        ColumnComponentContainer("Input Age Component - Idle Disabled") {
+        ColumnComponentContainer(subTitle = "Input Age Component - Idle Disabled") {
             InputAge(
                 state =
                     rememberInputAgeState(
@@ -49,13 +49,13 @@ fun InputAgeScreen() {
                             ),
                         inputState = InputShellState.DISABLED,
                     ),
-                onValueChanged = { newInputType ->
+                onValueChange = { newInputType ->
                     inputType = newInputType ?: AgeInputType.None
                 },
             )
         }
 
-        ColumnComponentContainer("Input Age Component - Date Of Birth") {
+        ColumnComponentContainer(subTitle = "Input Age Component - Date Of Birth") {
             InputAge(
                 state =
                     rememberInputAgeState(
@@ -66,13 +66,13 @@ fun InputAgeScreen() {
                         inputType = AgeInputType.DateOfBirth(TextFieldValue("01011985")),
                         inputState = InputShellState.DISABLED,
                     ),
-                onValueChanged = { newInputType ->
+                onValueChange = { newInputType ->
                     inputType = newInputType ?: AgeInputType.None
                 },
             )
         }
 
-        ColumnComponentContainer("Input Age Component - Date Of Birth Required Error") {
+        ColumnComponentContainer(subTitle = "Input Age Component - Date Of Birth Required Error") {
             InputAge(
                 state =
                     rememberInputAgeState(
@@ -84,13 +84,13 @@ fun InputAgeScreen() {
                         inputType = AgeInputType.DateOfBirth(TextFieldValue("010")),
                         inputState = InputShellState.ERROR,
                     ),
-                onValueChanged = {
+                onValueChange = {
                     // no-op
                 },
             )
         }
 
-        ColumnComponentContainer("Input Age Component - Age Disabled") {
+        ColumnComponentContainer(subTitle = "Input Age Component - Age Disabled") {
             InputAge(
                 state =
                     rememberInputAgeState(
@@ -101,13 +101,13 @@ fun InputAgeScreen() {
                         inputType = AgeInputType.Age(value = TextFieldValue("56"), unit = TimeUnitValues.YEARS),
                         inputState = InputShellState.DISABLED,
                     ),
-                onValueChanged = { newInputType ->
+                onValueChange = { newInputType ->
                     inputType = newInputType ?: AgeInputType.None
                 },
             )
         }
 
-        ColumnComponentContainer("Input Age Component - Age Required Error") {
+        ColumnComponentContainer(subTitle = "Input Age Component - Age Required Error") {
             InputAge(
                 state =
                     rememberInputAgeState(
@@ -119,13 +119,13 @@ fun InputAgeScreen() {
                         inputType = AgeInputType.Age(value = TextFieldValue("56"), unit = TimeUnitValues.YEARS),
                         inputState = InputShellState.ERROR,
                     ),
-                onValueChanged = {
+                onValueChange = {
                     // no-op
                 },
             )
         }
 
-        ColumnComponentContainer("Input Age Component - Legend") {
+        ColumnComponentContainer(subTitle = "Input Age Component - Legend") {
             InputAge(
                 state =
                     rememberInputAgeState(
@@ -143,7 +143,7 @@ fun InputAgeScreen() {
                                 popUpLegendDescriptionData = regularLegendList,
                             ),
                     ),
-                onValueChanged = {
+                onValueChange = {
                     // no-op
                 },
             )

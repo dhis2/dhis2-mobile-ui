@@ -60,9 +60,6 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing.Spacing64
 import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing.Spacing8
 import org.jetbrains.compose.resources.stringResource
 
-private const val MAX_DROPDOWN_ITEMS = 6
-private const val MAX_DROPDOWN_ITEMS_TO_SHOW = 50
-
 /**
  * DHIS2 Input dropdown. Wraps DHIS · [DropdownInputField].
  * @param title: controls the text to be shown for the title.
@@ -76,15 +73,15 @@ private const val MAX_DROPDOWN_ITEMS_TO_SHOW = 50
  * manages all the messages to be shown.
  * @param legendData: manages the legendComponent.
  * @param isRequiredField: controls whether the field is mandatory or not.
- * @param onFocusChanged: gives access to the onFocusChanged returns true if
+ * @param onFocusChange: gives access to the onFocusChange returns true if
  * item is focused.
  * @param modifier: allows a modifier to be passed externally.
- * @param onResetButtonClicked: callback to when reset button is clicked.
+ * @param onClear: callback to when reset button is clicked.
  * @param onItemSelected: callback to when a dropdown item is selected.
  * @param showSearchBar: config whether to show search bar in the bottom sheet.
  * @param expanded: config whether the dropdown should be initially displayed.
  * @param useDropDown: use dropdown if true. Bottomsheet with search capability otherwise.
- * @param onDismiss: gives access to the onDismiss event.
+ * @param onDismissRequest: gives access to the onDismissRequest event.
  * @param windowInsets: The insets to use for the bottom sheet shell.
  * @param noResultsFoundString: text to be shown in pop up when no results are found.
  */
@@ -93,26 +90,25 @@ private const val MAX_DROPDOWN_ITEMS_TO_SHOW = 50
 fun InputDropDown(
     title: String,
     state: InputShellState,
-    inputStyle: InputStyle = InputStyle.DarkInputStyle,
     itemCount: Int,
     onSearchOption: (String) -> Unit,
     fetchItem: (index: Int) -> DropdownItem,
+    onClear: () -> Unit,
+    onItemSelected: (index: Int, item: DropdownItem) -> Unit,
+    loadOptions: () -> Unit,
+    modifier: Modifier = Modifier,
+    inputStyle: InputStyle = InputStyle.DarkInputStyle,
     selectedItem: DropdownItem? = null,
     supportingTextData: List<SupportingTextData>? = null,
     legendData: LegendData? = null,
     isRequiredField: Boolean = false,
-    modifier: Modifier = Modifier,
-    onFocusChanged: ((Boolean) -> Unit)? = null,
-    onResetButtonClicked: () -> Unit,
-    onItemSelected: (index: Int, item: DropdownItem) -> Unit,
+    onFocusChange: ((Boolean) -> Unit)? = null,
     showSearchBar: Boolean = true,
     expanded: Boolean = false,
     useDropDown: Boolean = true,
-    loadOptions: () -> Unit,
-    onDismiss: () -> Unit = {},
+    onDismissRequest: () -> Unit = {},
     windowInsets: @Composable () -> WindowInsets = { BottomSheetShellDefaults.windowInsets() },
     noResultsFoundString: String = provideStringResource("no_results_found"),
-    searchToFindMoreString: String = provideStringResource("search_to_see_more"),
     showDeleteButton: Boolean = true,
 ) {
     val focusRequester = remember { FocusRequester() }
@@ -128,11 +124,11 @@ fun InputDropDown(
             inputStyle = inputStyle,
             isRequiredField = isRequiredField,
             expanded = showDropdown,
-            onFocusChanged = onFocusChanged,
+            onFocusChange = onFocusChange,
             supportingTextData = supportingTextData,
             legendData = legendData,
             selectedItem = currentItem,
-            onResetButtonClicked = onResetButtonClicked,
+            onClear = onClear,
             onDropdownIconClick = {
                 showDropdown = !showDropdown
             },
@@ -188,7 +184,7 @@ fun InputDropDown(
                                                     currentItem = this
                                                     onItemSelected(index, this)
                                                     showDropdown = false
-                                                    onDismiss()
+                                                    onDismissRequest()
                                                 },
                                             )
                                         }
@@ -217,7 +213,7 @@ fun InputDropDown(
                     },
                     windowInsets = windowInsets,
                     contentScrollState = scrollState,
-                    onSearchQueryChanged = {
+                    onSearchQueryChange = {
                         searchQuery = it
                         onSearchOption(it)
                     },
@@ -225,9 +221,9 @@ fun InputDropDown(
                         searchQuery = it
                         onSearchOption(it)
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                         showDropdown = false
-                        onDismiss()
+                        onDismissRequest()
                     },
                 )
             }
@@ -252,7 +248,7 @@ fun InputDropDown(
                     expanded = showDropdown,
                     onDismissRequest = {
                         showDropdown = false
-                        onDismiss()
+                        onDismissRequest()
                     },
                     modifier =
                         Modifier
@@ -281,7 +277,7 @@ fun InputDropDown(
                                     currentItem = this
                                     onItemSelected(index, this)
                                     showDropdown = false
-                                    onDismiss()
+                                    onDismissRequest()
                                 },
                             )
                         }
@@ -309,10 +305,10 @@ private fun dropdownStartPadding(inputStyle: InputStyle): Dp =
  * manages all the messages to be shown.
  * @param legendData: manages the legendComponent.
  * @param isRequiredField: controls whether the field is mandatory or not.
- * @param onFocusChanged: gives access to the onFocusChanged returns true if
+ * @param onFocusChange: gives access to the onFocusChange returns true if
  * item is focused.
  * @param modifier: allows a modifier to be passed externally.
- * @param onResetButtonClicked: callback to when reset button is clicked.
+ * @param onClear: callback to when reset button is clicked.
  * @param onDropdownIconClick: callback to when action button is clicked.
  * @param expanded: will control the action button.
  * @param focusRequester: [FocusRequester] to be used.
@@ -324,17 +320,17 @@ private fun dropdownStartPadding(inputStyle: InputStyle): Dp =
 fun DropdownInputField(
     title: String,
     state: InputShellState,
-    inputStyle: InputStyle = InputStyle.DarkInputStyle,
     isRequiredField: Boolean,
     expanded: Boolean,
     focusRequester: FocusRequester,
-    onFocusChanged: ((Boolean) -> Unit)?,
+    onFocusChange: ((Boolean) -> Unit)?,
     supportingTextData: List<SupportingTextData>?,
     legendData: LegendData?,
     selectedItem: DropdownItem?,
-    onResetButtonClicked: () -> Unit,
+    onClear: () -> Unit,
     onDropdownIconClick: () -> Unit,
     modifier: Modifier = Modifier,
+    inputStyle: InputStyle = InputStyle.DarkInputStyle,
     showDeleteButton: Boolean = true,
 ) {
     Box {
@@ -346,7 +342,7 @@ fun DropdownInputField(
             title = title,
             state = state,
             isRequiredField = isRequiredField,
-            onFocusChanged = onFocusChanged,
+            onFocusChange = onFocusChange,
             supportingText = supportingTextData,
             supportingTextTestTag = "INPUT_DROPDOWN_SUPPORTING_TEXT",
             legend = {
@@ -379,7 +375,7 @@ fun DropdownInputField(
                 IconButton(
                     modifier =
                         Modifier.testTag("INPUT_DROPDOWN_ARROW_BUTTON").onFocusChanged {
-                            onFocusChanged?.invoke(it.isFocused)
+                            onFocusChange?.invoke(it.isFocused)
                         },
                     enabled = state != InputShellState.DISABLED,
                     icon = {
@@ -404,7 +400,7 @@ fun DropdownInputField(
                             },
                             onClick = {
                                 focusRequester.requestFocus()
-                                onResetButtonClicked.invoke()
+                                onClear.invoke()
                             },
                         )
                     }
@@ -436,19 +432,19 @@ fun DropdownInputField(
  * used internally for DHIS2 component [InputDropDown] with
  * @param item: [DropdownItem] data class with label to be used.
  * @param contentPadding: the padding to be used.
- * @param selected: whether item is selected or not.
  * @param onItemClick: call back for item selected.
  * @param modifier: optional modifier.
+ * @param selected: whether item is selected or not.
  * @param enabled: whether item is enabled or not.
  */
 @Composable
 fun DropdownListItem(
     item: DropdownItem,
     contentPadding: PaddingValues,
+    onItemClick: () -> Unit,
     modifier: Modifier = Modifier,
     selected: Boolean = false,
     enabled: Boolean = true,
-    onItemClick: () -> Unit,
 ) {
     Box(
         modifier =

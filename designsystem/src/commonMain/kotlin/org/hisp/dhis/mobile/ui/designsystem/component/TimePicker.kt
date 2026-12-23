@@ -8,7 +8,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerLayoutType
 import androidx.compose.material3.TimePickerState
 import androidx.compose.runtime.Composable
@@ -32,7 +31,7 @@ import androidx.compose.material3.TimePicker as Material3TimePicker
  * @param cancelText text to be used for the cancel button.
  * @param acceptText text to be used for the confirm button.
  * @param onDismissRequest callback for when user taps outside the dialog.
- * @param onAccept callBack for the confirm button.
+ * @param onConfirm callBack for the confirm button.
  * @param onCancel callback for the cancel button.
  * @param title text to be used for the picker title.
  * @param modifier: optional modifier.
@@ -46,7 +45,7 @@ fun TimePicker(
     acceptText: String?,
     onDismissRequest: () -> Unit,
     title: String,
-    onAccept: () -> Unit,
+    onConfirm: () -> Unit,
     onCancel: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -89,9 +88,10 @@ fun TimePicker(
                             style = ButtonStyle.TEXT,
                             colorStyle = ColorStyle.DEFAULT,
                         ),
-                ) {
-                    onCancel()
-                }
+                    onClick = {
+                        onCancel()
+                    },
+                )
                 Button(
                     state =
                         ButtonState(
@@ -100,9 +100,10 @@ fun TimePicker(
                             style = ButtonStyle.TEXT,
                             colorStyle = ColorStyle.DEFAULT,
                         ),
-                ) {
-                    onAccept()
-                }
+                    onClick = {
+                        onConfirm()
+                    },
+                )
             }
         }
     }

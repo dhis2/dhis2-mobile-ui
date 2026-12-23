@@ -76,65 +76,65 @@ fun InputCheckBoxScreen() {
             )
         }
 
-    ColumnScreenContainer(ToggleableInputs.INPUT_CHECK_BOX.label) {
-        ColumnComponentContainer("Basic state with vertical orientation") {
+    ColumnScreenContainer(title = ToggleableInputs.INPUT_CHECK_BOX.label) {
+        ColumnComponentContainer(subTitle = "Basic state with vertical orientation") {
             InputCheckBox(
                 title = "Label",
                 checkBoxData = checkBoxDataItemsVertical,
-                onItemChange = { checkBoxData ->
+                onItemSelected = { checkBoxData ->
                     val index = checkBoxDataItemsVertical.withIndex().first { it.value.uid == checkBoxData.uid }.index
                     checkBoxDataItemsVertical[index] = checkBoxData.copy(checked = !checkBoxData.checked)
                 },
-                onClearSelection = { checkBoxDataItemsVertical.replaceAll { it.copy(checked = false) } },
+                onClear = { checkBoxDataItemsVertical.replaceAll { it.copy(checked = false) } },
                 state = InputShellState.UNFOCUSED,
             )
         }
-        ColumnComponentContainer("Basic state with large number options") {
+        ColumnComponentContainer(subTitle = "Basic state with large number options") {
             InputCheckBox(
                 title = "Label",
                 checkBoxData = checkBoxDataItemsLarge,
-                onItemChange = { checkBoxData ->
+                onItemSelected = { checkBoxData ->
                     val index = checkBoxDataItemsLarge.withIndex().first { it.value.uid == checkBoxData.uid }.index
                     checkBoxDataItemsLarge.forEachIndexed { index, data ->
                         checkBoxDataItemsLarge[index] = data.copy(checked = false)
                     }
                     checkBoxDataItemsLarge[index] = checkBoxData.copy(checked = !checkBoxData.checked)
                 },
-                onClearSelection = { checkBoxDataItemsLarge.replaceAll { it.copy(checked = false) } },
+                onClear = { checkBoxDataItemsLarge.replaceAll { it.copy(checked = false) } },
                 state = InputShellState.UNFOCUSED,
             )
         }
-        ColumnComponentContainer("Error state with vertical orientation") {
+        ColumnComponentContainer(subTitle = "Error state with vertical orientation") {
             InputCheckBox(
                 title = "Label",
                 checkBoxData = checkBoxDataItemsError,
                 state = InputShellState.ERROR,
-                onItemChange = { checkBoxData ->
+                onItemSelected = { checkBoxData ->
                     val index = checkBoxDataItemsError.withIndex().first { it.value.uid == checkBoxData.uid }.index
                     checkBoxDataItemsError[index] = checkBoxData.copy(checked = !checkBoxData.checked)
                 },
-                onClearSelection = { checkBoxDataItemsError.replaceAll { it.copy(checked = false) } },
+                onClear = { checkBoxDataItemsError.replaceAll { it.copy(checked = false) } },
             )
         }
-        ColumnComponentContainer("Disabled state with vertical orientation") {
+        ColumnComponentContainer(subTitle = "Disabled state with vertical orientation") {
             InputCheckBox(
                 title = "Label",
                 checkBoxData = checkBoxDataItemsDisabled,
                 state = InputShellState.DISABLED,
-                onItemChange = { },
-                onClearSelection = { },
+                onItemSelected = { },
+                onClear = { },
             )
         }
-        ColumnComponentContainer("Basic state with horizontal orientation") {
+        ColumnComponentContainer(subTitle = "Basic state with horizontal orientation") {
             InputCheckBox(
                 title = "Label",
                 checkBoxData = checkBoxDataItemsHorizontal,
                 orientation = Orientation.HORIZONTAL,
-                onItemChange = { checkBoxData ->
+                onItemSelected = { checkBoxData ->
                     val index = checkBoxDataItemsHorizontal.withIndex().first { it.value.uid == checkBoxData.uid }.index
                     checkBoxDataItemsHorizontal[index] = checkBoxData.copy(checked = !checkBoxData.checked)
                 },
-                onClearSelection = { checkBoxDataItemsHorizontal.replaceAll { it.copy(checked = false) } },
+                onClear = { checkBoxDataItemsHorizontal.replaceAll { it.copy(checked = false) } },
                 state = InputShellState.UNFOCUSED,
             )
         }

@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.mobile.ui.designsystem
 
 import androidx.compose.foundation.layout.Arrangement
@@ -14,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.text.input.TextFieldValue
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
 import org.hisp.dhis.mobile.ui.designsystem.component.ButtonStyle
 import org.hisp.dhis.mobile.ui.designsystem.component.InputDialog
 import org.hisp.dhis.mobile.ui.designsystem.component.InputShellState
@@ -81,10 +80,10 @@ class InputDialogSnapshotTest {
                             modifier = Modifier,
                             title = "Label",
                             inputTextFieldValue = TextFieldValue(text = "Label"),
-                            onValueChanged = {
+                            onValueChange = {
                             },
                             state = InputShellState.FOCUSED,
-                            onFocusChanged = {
+                            onFocusChange = {
                             },
                         )
                     },
@@ -93,8 +92,7 @@ class InputDialogSnapshotTest {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.FILLED,
-                            text = "Done",
+                            state = ButtonState(text = "Done", style = ButtonStyle.FILLED),
                             onClick = {
                             },
                             icon = {
@@ -106,7 +104,7 @@ class InputDialogSnapshotTest {
                             modifier = Modifier.fillMaxWidth(),
                         )
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                     },
                     modifier = Modifier,
                 )
@@ -123,14 +121,13 @@ class InputDialogSnapshotTest {
                                     ),
                                 ),
                             itemSelected = InputYesNoFieldValues.YES,
-                            onItemChange = {
+                            onItemSelected = {
                             },
                         )
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.FILLED,
-                            text = "Done",
+                            state = ButtonState(text = "Done", style = ButtonStyle.FILLED),
                             onClick = {
                             },
                             icon = {
@@ -142,7 +139,7 @@ class InputDialogSnapshotTest {
                             modifier = Modifier.fillMaxWidth(),
                         )
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                     },
                     modifier = Modifier,
                 )
@@ -153,7 +150,7 @@ class InputDialogSnapshotTest {
                             title = "Label",
                             state = InputShellState.FOCUSED,
                             itemSelected = InputYesNoFieldValues.YES,
-                            onItemChange = {
+                            onItemSelected = {
                             },
                             supportingText =
                                 listOf(
@@ -172,8 +169,7 @@ class InputDialogSnapshotTest {
                     },
                     actionButton = {
                         Button(
-                            style = ButtonStyle.FILLED,
-                            text = "Done",
+                            state = ButtonState(text = "Done", style = ButtonStyle.FILLED),
                             onClick = {
                             },
                             icon = {
@@ -185,7 +181,7 @@ class InputDialogSnapshotTest {
                             modifier = Modifier.fillMaxWidth(),
                         )
                     },
-                    onDismiss = {
+                    onDismissRequest = {
                     },
                     modifier = Modifier,
                 )

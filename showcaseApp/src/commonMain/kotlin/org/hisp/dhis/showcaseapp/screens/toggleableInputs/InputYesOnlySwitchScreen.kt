@@ -20,55 +20,60 @@ fun InputYesOnlySwitchScreen() {
         var isSelected2 by rememberSaveable { mutableStateOf(false) }
         var isSelected3 by rememberSaveable { mutableStateOf(true) }
         var isSelected4 by rememberSaveable { mutableStateOf(false) }
-        ColumnComponentContainer("Basic state") {
+        ColumnComponentContainer(subTitle = "Basic state") {
             InputYesOnlySwitch(
                 title = "Label",
                 isChecked = isSelected,
                 state = InputShellState.UNFOCUSED,
-            ) {
-                isSelected = !isSelected
-            }
+                onClick = {
+                    isSelected = !isSelected
+                },
+            )
         }
 
-        ColumnComponentContainer("Selected state") {
+        ColumnComponentContainer(subTitle = "Selected state") {
             InputYesOnlySwitch(
                 title = "Label",
                 isChecked = isSelected1,
                 state = InputShellState.UNFOCUSED,
-            ) {
-                isSelected1 = !isSelected1
-            }
+                onClick = {
+                    isSelected1 = !isSelected1
+                },
+            )
         }
 
-        ColumnComponentContainer("Error state") {
+        ColumnComponentContainer(subTitle = "Error state") {
             InputYesOnlySwitch(
                 title = "Label",
                 isChecked = isSelected2,
                 state = InputShellState.ERROR,
                 supportingText = listOf(SupportingTextData("Error text", SupportingTextState.ERROR)),
-            ) {
-                isSelected2 = !isSelected2
-            }
+                onClick = {
+                    isSelected2 = !isSelected2
+                },
+            )
         }
 
-        ColumnComponentContainer("Disabled selected state") {
+        ColumnComponentContainer(subTitle = "Disabled selected state") {
             InputYesOnlySwitch(
                 title = "Label",
                 isChecked = isSelected3,
                 state = InputShellState.DISABLED,
-            ) {
-                isSelected3 = !isSelected3
-            }
+                onClick = {
+                    isSelected3 = !isSelected3
+                },
+            )
         }
 
-        ColumnComponentContainer("Disabled state") {
+        ColumnComponentContainer(subTitle = "Disabled state") {
             InputYesOnlySwitch(
                 title = "Label",
                 isChecked = isSelected4,
                 state = InputShellState.DISABLED,
-            ) {
-                isSelected4 = !isSelected4
-            }
+                onClick = {
+                    isSelected4 = !isSelected4
+                },
+            )
         }
     }
 }

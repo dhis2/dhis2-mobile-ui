@@ -77,17 +77,17 @@ class InputCheckboxSnapshotTest {
                 focusRequester.requestFocus()
             }
 
-            ColumnScreenContainer("Checkboxes") {
+            ColumnScreenContainer(title = "Checkboxes") {
                 SubTitle("Vertical")
                 InputCheckBox(
                     modifier = Modifier.focusRequester(focusRequester),
                     title = "Label",
                     checkBoxData = checkBoxDataItemsVertical,
-                    onItemChange = { checkBoxData ->
+                    onItemSelected = { checkBoxData ->
                         val index = checkBoxDataItemsVertical.withIndex().first { it.value.uid == checkBoxData.uid }.index
                         checkBoxDataItemsVertical[index] = checkBoxData.copy(checked = !checkBoxData.checked)
                     },
-                    onClearSelection = { checkBoxDataItemsVertical.replaceAll { it.copy(checked = false) } },
+                    onClear = { checkBoxDataItemsVertical.replaceAll { it.copy(checked = false) } },
                     state = InputShellState.UNFOCUSED,
                 )
                 Spacer(Modifier.size(Spacing.Spacing18))
@@ -95,19 +95,19 @@ class InputCheckboxSnapshotTest {
                     title = "Label",
                     checkBoxData = checkBoxDataItemsError,
                     state = InputShellState.ERROR,
-                    onItemChange = { checkBoxData ->
+                    onItemSelected = { checkBoxData ->
                         val index = checkBoxDataItemsError.withIndex().first { it.value.uid == checkBoxData.uid }.index
                         checkBoxDataItemsError[index] = checkBoxData.copy(checked = !checkBoxData.checked)
                     },
-                    onClearSelection = { checkBoxDataItemsError.replaceAll { it.copy(checked = false) } },
+                    onClear = { checkBoxDataItemsError.replaceAll { it.copy(checked = false) } },
                 )
                 Spacer(Modifier.size(Spacing.Spacing18))
                 InputCheckBox(
                     title = "Label",
                     checkBoxData = checkBoxDataItemsDisabled,
                     state = InputShellState.DISABLED,
-                    onItemChange = { },
-                    onClearSelection = { },
+                    onItemSelected = { },
+                    onClear = { },
                 )
                 Spacer(Modifier.size(Spacing.Spacing18))
                 SubTitle("Horizontal")
@@ -115,11 +115,11 @@ class InputCheckboxSnapshotTest {
                     title = "Label",
                     checkBoxData = checkBoxDataItemsHorizontal,
                     orientation = Orientation.HORIZONTAL,
-                    onItemChange = { checkBoxData ->
+                    onItemSelected = { checkBoxData ->
                         val index = checkBoxDataItemsHorizontal.withIndex().first { it.value.uid == checkBoxData.uid }.index
                         checkBoxDataItemsHorizontal[index] = checkBoxData.copy(checked = !checkBoxData.checked)
                     },
-                    onClearSelection = { checkBoxDataItemsHorizontal.replaceAll { it.copy(checked = false) } },
+                    onClear = { checkBoxDataItemsHorizontal.replaceAll { it.copy(checked = false) } },
                     state = InputShellState.UNFOCUSED,
                 )
             }

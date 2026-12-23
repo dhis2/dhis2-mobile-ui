@@ -21,6 +21,7 @@ import org.hisp.dhis.mobile.ui.designsystem.component.OnSearchAction
 import org.hisp.dhis.mobile.ui.designsystem.component.model.LocationItemModel
 import org.hisp.dhis.mobile.ui.designsystem.theme.DHIS2Theme
 import org.hisp.dhis.showcaseapp.screens.components.GroupComponentDropDown
+import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun LocationSearchBarScreen(
@@ -47,7 +48,7 @@ fun LocationSearchBarScreen(
             itemList = defaultLocationItems
             currentScreen.value = getCurrentScreen(it.label)
         },
-        onResetButtonClicked = {
+        onClear = {
             itemList = defaultLocationItems
             currentScreen.value = LocationSearchBarOptions.DEFAULT_BEHAVIOUR
         },
@@ -68,12 +69,12 @@ fun LocationSearchBarScreen(
             ) {
                 LocationBar(
                     currentResults = itemList,
-                    onBackClicked = {},
-                    onClearLocation = {},
+                    onBackClick = {},
+                    onClear = {},
                     onSearchLocation = { locationQuery ->
                         searching = true
                         scope.launch {
-                            delay(3000)
+                            delay(3000.milliseconds)
                             onSearchLocation(locationQuery) {
                                 itemList =
                                     it.takeIf { locationQuery.isNotBlank() } ?: defaultLocationItems
@@ -81,7 +82,7 @@ fun LocationSearchBarScreen(
                             }
                         }
                     },
-                    onLocationSelected = { locationItemModel ->
+                    onLocationSelected = { _ ->
                     },
                     searching = searching,
                 )
@@ -102,8 +103,8 @@ fun LocationSearchBarScreen(
                 LocationBar(
                     currentResults = itemList,
                     searchAction = OnSearchAction.OnOneItemSelect,
-                    onBackClicked = {},
-                    onClearLocation = {},
+                    onBackClick = {},
+                    onClear = {},
                     onSearchLocation = { locationQuery ->
                         searching = true
                         scope.launch {
@@ -115,7 +116,7 @@ fun LocationSearchBarScreen(
                             }
                         }
                     },
-                    onLocationSelected = { locationItemModel ->
+                    onLocationSelected = { _ ->
                     },
                     searching = searching,
                 )

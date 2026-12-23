@@ -16,25 +16,25 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing
 /**
  * DHIS2 Input Yes Only Check box. Wraps DHIS · [InputShell].
  * @param checkBoxData data class [CheckBoxData] used for checkbox to be displayed.
- * @param modifier: allows a modifier to be passed externally.
  * @param state: Manages the InputShell state.
+ * @param onClick will be called when the user taps the check box.
+ * @param modifier: allows a modifier to be passed externally.
  * @param inputStyle: manages the InputShell style.
  * @param supportingText: is a list of SupportingTextData that
  * manages all the messages to be shown.
  * @param legendData: manages the legendComponent.
  * @param isRequired: controls whether the field is mandatory or not.
- * @param onClick will be called when the user taps the check box.
  */
 @Composable
 fun InputYesOnlyCheckBox(
     checkBoxData: CheckBoxData,
-    modifier: Modifier = Modifier,
     state: InputShellState,
+    onClick: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
     inputStyle: InputStyle = InputStyle.DarkInputStyle,
     supportingText: List<SupportingTextData>? = null,
     legendData: LegendData? = null,
     isRequired: Boolean = false,
-    onClick: (Boolean) -> Unit,
 ) {
     val focusRequester = remember { FocusRequester() }
 
@@ -76,10 +76,11 @@ fun InputYesOnlyCheckBox(
                         enabled = if (state == InputShellState.DISABLED) false else checkBoxData.enabled,
                         textInput = checkBoxData.textInput,
                     ),
-            ) {
-                focusRequester.requestFocus()
-                onClick.invoke(it)
-            }
+                onCheckedChange = {
+                    focusRequester.requestFocus()
+                    onClick.invoke(it)
+                },
+            )
         },
         inputStyle = inputStyle,
     )

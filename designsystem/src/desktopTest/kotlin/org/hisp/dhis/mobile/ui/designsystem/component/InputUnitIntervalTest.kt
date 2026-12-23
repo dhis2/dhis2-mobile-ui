@@ -42,7 +42,7 @@ class InputUnitIntervalTest {
             InputUnitInterval(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
@@ -74,7 +74,7 @@ class InputUnitIntervalTest {
             InputUnitInterval(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
@@ -96,7 +96,7 @@ class InputUnitIntervalTest {
             InputUnitInterval(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
@@ -146,7 +146,7 @@ class InputUnitIntervalTest {
             InputUnitInterval(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }
@@ -166,7 +166,7 @@ class InputUnitIntervalTest {
             InputUnitInterval(
                 title = "Label",
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }

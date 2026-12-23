@@ -15,7 +15,7 @@ fun FABScreen() {
     ColumnScreenContainer(
         title = ButtonScreens.FAB.label,
     ) {
-        ColumnComponentContainer("Default FABs") {
+        ColumnComponentContainer(subTitle = "Default FABs") {
             FAB(
                 style = FABStyle.SURFACE,
                 onClick = {},
@@ -49,7 +49,7 @@ fun FABScreen() {
             )
         }
 
-        ColumnComponentContainer("Extended FABs buttons") {
+        ColumnComponentContainer(subTitle = "Extended FABs buttons") {
             ExtendedFAB(
                 style = FABStyle.SURFACE,
                 text = "Label",

@@ -18,7 +18,7 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing
 @Composable
 fun BottomSheetHeaderScreen() {
     ColumnScreenContainer(title = BottomSheets.BOTTOM_SHEET_HEADER.label) {
-        ColumnComponentContainer("With Icon") {
+        ColumnComponentContainer(subTitle = "With Icon") {
             Box(modifier = Modifier.border(Spacing.Spacing1, color = DHIS2Theme.extendedColors.onDisabledSurface)) {
                 BottomSheetHeader(
                     title = "Title",
@@ -35,7 +35,7 @@ fun BottomSheetHeaderScreen() {
             }
         }
 
-        ColumnComponentContainer("Without Icon") {
+        ColumnComponentContainer(subTitle = "Without Icon") {
             Box(modifier = Modifier.border(Spacing.Spacing1, color = DHIS2Theme.extendedColors.onDisabledSurface)) {
                 BottomSheetHeader(
                     title = "Title",
@@ -45,7 +45,7 @@ fun BottomSheetHeaderScreen() {
             }
         }
 
-        ColumnComponentContainer("Without Icon, without subtitle") {
+        ColumnComponentContainer(subTitle = "Without Icon, without subtitle") {
             Box(modifier = Modifier.border(Spacing.Spacing1, color = DHIS2Theme.extendedColors.onDisabledSurface)) {
                 BottomSheetHeader(
                     title = "Title",
@@ -54,7 +54,7 @@ fun BottomSheetHeaderScreen() {
             }
         }
 
-        ColumnComponentContainer("Without Icon, subtitle or description") {
+        ColumnComponentContainer(subTitle = "Without Icon, subtitle or description") {
             Box(modifier = Modifier.border(Spacing.Spacing1, color = DHIS2Theme.extendedColors.onDisabledSurface)) {
                 BottomSheetHeader(
                     title = "Title",
@@ -62,7 +62,7 @@ fun BottomSheetHeaderScreen() {
             }
         }
 
-        ColumnComponentContainer("With Icon, without subtitle or description") {
+        ColumnComponentContainer(subTitle = "With Icon, without subtitle or description") {
             Box(modifier = Modifier.border(Spacing.Spacing1, color = DHIS2Theme.extendedColors.onDisabledSurface)) {
                 BottomSheetHeader(
                     title = "Title",
@@ -77,7 +77,7 @@ fun BottomSheetHeaderScreen() {
             }
         }
 
-        ColumnComponentContainer("Bottom sheet shell with header text aligned to start") {
+        ColumnComponentContainer(subTitle = "Bottom sheet shell with header text aligned to start") {
             Box(modifier = Modifier.border(Spacing.Spacing1, color = DHIS2Theme.extendedColors.onDisabledSurface)) {
                 BottomSheetHeader(
                     title = "Title",

@@ -136,44 +136,48 @@ class NavigationBarSnapShotTest {
             ColumnScreenContainer(
                 title = "Navigation Bar",
             ) {
-                ColumnComponentContainer("Home") {
+                ColumnComponentContainer(subTitle = "Home") {
                     var selectedHomeItemIndex by remember { mutableStateOf<Int?>(null) }
                     NavigationBar(
                         items = homeItems,
                         selectedItemIndex = selectedHomeItemIndex,
-                    ) { itemId ->
-                        selectedHomeItemIndex = homeItems.indexOfFirst { it.id == itemId }
-                    }
+                        onItemClick = { itemId ->
+                            selectedHomeItemIndex = homeItems.indexOfFirst { it.id == itemId }
+                        },
+                    )
                 }
-                ColumnComponentContainer("Program dashboard") {
+                ColumnComponentContainer(subTitle = "Program dashboard") {
                     var selectedProgramItemIndex by remember { mutableStateOf<Int?>(null) }
                     NavigationBar(
                         items = programItems,
                         selectedItemIndex = selectedProgramItemIndex,
-                    ) { itemId ->
-                        selectedProgramItemIndex = programItems.indexOfFirst { it.id == itemId }
-                    }
+                        onItemClick = { itemId ->
+                            selectedProgramItemIndex = programItems.indexOfFirst { it.id == itemId }
+                        },
+                    )
                 }
 
-                ColumnComponentContainer("Enrollment dashboard") {
+                ColumnComponentContainer(subTitle = "Enrollment dashboard") {
                     var selectedEnrollmentItemIndex by remember { mutableStateOf<Int?>(null) }
                     NavigationBar(
                         items = enrollmentItems,
                         selectedItemIndex = selectedEnrollmentItemIndex,
-                    ) { itemId ->
-                        selectedEnrollmentItemIndex =
-                            enrollmentItems.indexOfFirst { it.id == itemId }
-                    }
+                        onItemClick = { itemId ->
+                            selectedEnrollmentItemIndex =
+                                enrollmentItems.indexOfFirst { it.id == itemId }
+                        },
+                    )
                 }
 
-                ColumnComponentContainer("Form") {
+                ColumnComponentContainer(subTitle = "Form") {
                     var selectedFormItemIndex by remember { mutableStateOf<Int?>(null) }
                     NavigationBar(
                         items = formItems,
                         selectedItemIndex = selectedFormItemIndex,
-                    ) { itemId ->
-                        selectedFormItemIndex = formItems.indexOfFirst { it.id == itemId }
-                    }
+                        onItemClick = { itemId ->
+                            selectedFormItemIndex = formItems.indexOfFirst { it.id == itemId }
+                        },
+                    )
                 }
             }
         }

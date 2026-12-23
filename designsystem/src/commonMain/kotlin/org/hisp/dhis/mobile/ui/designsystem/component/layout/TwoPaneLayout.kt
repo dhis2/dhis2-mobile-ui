@@ -11,17 +11,17 @@ import androidx.compose.ui.Modifier
 /**
  * Two pane screen
  * Divides the screen in two parts for extended device screens
- * @param modifier: Modifier for styling
  * @param paneConfig: Pane configuration
  * @param primaryPane: Primary pane content
  * @param secondaryPane: Secondary pane content
+ * @param modifier: Modifier for styling
  * */
 @Composable
 fun TwoPaneLayout(
-    modifier: Modifier = Modifier,
     paneConfig: TwoPaneConfig,
     primaryPane: @Composable () -> Unit,
     secondaryPane: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Row(modifier = modifier) {
         val (primaryPaneModifier, secondaryPaneModifier) = getPaneModifier(paneConfig)

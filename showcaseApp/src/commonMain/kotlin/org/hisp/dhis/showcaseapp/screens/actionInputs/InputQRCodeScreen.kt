@@ -59,20 +59,21 @@ fun InputQRCodeScreen() {
                         carouselButtonList = threeButtonCarousel,
                     )
                 },
-            ) {
-                showEnabledQRBottomSheet = false
-            }
+                onDismissRequest = {
+                    showEnabledQRBottomSheet = false
+                },
+            )
         }
 
-        ColumnComponentContainer("Default Input QR code") {
+        ColumnComponentContainer(subTitle = "Default Input QR code") {
             InputQRCode(
                 "label",
                 state = InputShellState.UNFOCUSED,
-                onQRButtonClicked = {
+                onQRButtonClick = {
                     showEnabledQRBottomSheet = !showEnabledQRBottomSheet
                 },
                 inputTextFieldValue = inputValue1,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue1 = it
                     }
@@ -81,14 +82,14 @@ fun InputQRCodeScreen() {
         }
 
         var inputValue2 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
-        ColumnComponentContainer("Required field Input QR code") {
+        ColumnComponentContainer(subTitle = "Required field Input QR code") {
             InputQRCode(
                 "label",
                 state = InputShellState.ERROR,
-                onQRButtonClicked = {
+                onQRButtonClick = {
                 },
                 inputTextFieldValue = inputValue2,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue2 = it
                     }
@@ -99,14 +100,14 @@ fun InputQRCodeScreen() {
         }
 
         var inputValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
-        ColumnComponentContainer("Disabled Input QR code") {
+        ColumnComponentContainer(subTitle = "Disabled Input QR code") {
             InputQRCode(
                 "label",
                 state = InputShellState.DISABLED,
-                onQRButtonClicked = {
+                onQRButtonClick = {
                 },
                 inputTextFieldValue = inputValue,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue = it
                     }

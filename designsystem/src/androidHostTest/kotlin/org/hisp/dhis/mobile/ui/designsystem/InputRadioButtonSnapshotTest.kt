@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.mobile.ui.designsystem
 
 import androidx.compose.foundation.layout.Spacer
@@ -13,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnScreenContainer
 import org.hisp.dhis.mobile.ui.designsystem.component.InputRadioButton
 import org.hisp.dhis.mobile.ui.designsystem.component.InputShellState
@@ -87,14 +86,14 @@ class InputRadioButtonSnapshotTest {
             }
             var showSupportingText by remember { mutableStateOf(false) }
             val focusRequester = remember { FocusRequester() }
-            ColumnScreenContainer("Radio Buttons") {
+            ColumnScreenContainer(title = "Radio Buttons") {
                 LaunchedEffect(Unit) {
                     focusRequester.requestFocus()
                 }
 
-                Button(text = "Click to show/Hide supporting text") {
+                Button(state = ButtonState(text = "Click to show/Hide supporting text"), onClick = {
                     showSupportingText = !showSupportingText
-                }
+                })
 
                 SubTitle("Vertical")
                 InputRadioButton(
@@ -102,7 +101,7 @@ class InputRadioButtonSnapshotTest {
                     title = "Label",
                     radioButtonData = radioButtonDataItemsVertical,
                     itemSelected = selectedItemVertical,
-                    onItemChange = {
+                    onItemSelected = {
                         selectedItemVertical = it
                     },
                     state = InputShellState.UNFOCUSED,
@@ -122,7 +121,7 @@ class InputRadioButtonSnapshotTest {
                     radioButtonData = radioButtonDataItemsError,
                     state = InputShellState.ERROR,
                     itemSelected = selectedItemError,
-                    onItemChange = {
+                    onItemSelected = {
                         selectedItemError = it
                     },
                 )
@@ -131,7 +130,7 @@ class InputRadioButtonSnapshotTest {
                     title = "Label",
                     radioButtonData = radioButtonDataItemsDisabled,
                     state = InputShellState.DISABLED,
-                    onItemChange = {
+                    onItemSelected = {
                         selectedItemDisabled = it
                     },
                 )
@@ -142,7 +141,7 @@ class InputRadioButtonSnapshotTest {
                     radioButtonData = radioButtonDataItemsHorizontal,
                     orientation = Orientation.HORIZONTAL,
                     itemSelected = selectedItemHorizontal,
-                    onItemChange = {
+                    onItemSelected = {
                         selectedItemHorizontal = it
                     },
                     state = InputShellState.UNFOCUSED,

@@ -40,8 +40,8 @@ import kotlin.math.roundToInt
 
 @Composable
 internal fun VerticalResizingView(
-    modifier: Modifier = Modifier,
     provideResizingCell: () -> ResizingCell?,
+    modifier: Modifier = Modifier,
 ) {
     val colorPrimary = TableTheme.colors.primary
     provideResizingCell()?.let { resizingCell ->

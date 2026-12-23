@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.showcaseapp.screens.basicTextInputs
 
 import androidx.compose.foundation.background
@@ -13,6 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
+import org.hisp.dhis.mobile.ui.designsystem.component.ButtonState
 import org.hisp.dhis.mobile.ui.designsystem.component.ButtonStyle
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnComponentContainer
 import org.hisp.dhis.mobile.ui.designsystem.component.ColumnScreenContainer
@@ -55,12 +54,12 @@ fun InputSegmentedShellScreen() {
         }
 
     ColumnScreenContainer(title = BasicTextInputs.INPUT_SEGMENTED_SHELL.label) {
-        ColumnComponentContainer("Input Style") {
+        ColumnComponentContainer(subTitle = "Input Style") {
             RadioButtonBlock(
                 orientation = Orientation.HORIZONTAL,
                 content = styleOptions,
                 itemSelected = selectedStyle,
-                onItemChange = { selectedStyle = it },
+                onItemSelected = { selectedStyle = it },
             )
         }
         ColumnComponentContainer(
@@ -97,15 +96,13 @@ fun InputSegmentedShellScreen() {
                 initialValue = newValue,
                 supportingTextData = supportingTextData,
                 inputStyle = inputStyle,
-                onValueChanged = {
+                onValueChange = {
                     savedValue = it
                 },
             )
             Row(modifier = Modifier.fillMaxWidth()) {
                 Button(
-                    enabled = true,
-                    style = ButtonStyle.FILLED,
-                    text = "Validate",
+                    state = ButtonState(text = "Validate", enabled = true, style = ButtonStyle.FILLED),
                     onClick = {
                         newValue = savedValue
                     },

@@ -21,21 +21,21 @@ enum class ProgressIndicatorType {
  * such as loading an app, submitting a form, or saving updates.
  * They communicate an app’s state and indicate available actions,
  * such as whether users can navigate away from the current screen.
- * @param modifier: optional modifier.
  * @param type: [ProgressIndicatorType] can be [ProgressIndicatorType.CIRCULAR]
  * [ProgressIndicatorType.CIRCULAR_SMALL] or [ProgressIndicatorType.LINEAR].
+ * @param modifier: optional modifier.
  * @param progress: indicates the loading progress
  * @param hasError: manages whether to show error or not.
  */
 @Composable
 fun ProgressIndicator(
-    modifier: Modifier = Modifier,
     type: ProgressIndicatorType,
+    modifier: Modifier = Modifier,
     progress: Float? = null,
     hasError: Boolean = false,
 ) {
     when (type) {
-        ProgressIndicatorType.LINEAR -> LinearIndicator(modifier, progress, hasError)
+        ProgressIndicatorType.LINEAR -> LinearIndicator(modifier = modifier, progress = progress, hasError = hasError)
         ProgressIndicatorType.CIRCULAR ->
             CircularIndicator(
                 modifier = modifier,
@@ -54,9 +54,9 @@ fun ProgressIndicator(
 
 @Composable
 internal fun LinearIndicator(
-    modifier: Modifier,
     progress: Float?,
     hasError: Boolean,
+    modifier: Modifier,
 ) {
     val color = if (hasError) DHIS2Theme.colorScheme.error else DHIS2Theme.colorScheme.primary
     val trackColor = if (hasError) DHIS2Theme.colorScheme.errorContainer else DHIS2Theme.colorScheme.surfaceContainer
@@ -78,10 +78,10 @@ internal fun LinearIndicator(
 
 @Composable
 internal fun CircularIndicator(
-    modifier: Modifier,
-    strokeWidth: Dp = ProgressIndicatorDefaults.CircularStrokeWidth,
     progress: Float?,
     hasError: Boolean,
+    modifier: Modifier,
+    strokeWidth: Dp = ProgressIndicatorDefaults.CircularStrokeWidth,
 ) {
     val color = if (hasError) DHIS2Theme.colorScheme.error else DHIS2Theme.colorScheme.primary
     val trackColor = if (hasError) DHIS2Theme.colorScheme.errorContainer else DHIS2Theme.colorScheme.surfaceContainer

@@ -43,14 +43,14 @@ import kotlin.math.min
 
 @Composable
 fun InputSegmentedShell(
-    modifier: Modifier = Modifier,
     segmentCount: Int,
-    initialValue: String? = null,
     supportingTextData: SupportingTextData?,
+    modifier: Modifier = Modifier,
+    initialValue: String? = null,
     enabled: Boolean = true,
     segmentedShellType: SegmentedShellType = SegmentedShellType.Numeric(),
     inputStyle: InputStyle = InputStyle.DarkInputStyle,
-    onValueChanged: (String) -> Unit = {},
+    onValueChange: (String) -> Unit = {},
 ) {
     val clipboard = LocalClipboard.current
     val focusManager = LocalFocusManager.current
@@ -94,7 +94,7 @@ fun InputSegmentedShell(
 
     fun updateFullValue() {
         val fullValue = segmentValues.joinToString("") { it.text.ifEmpty { "-" } }
-        onValueChanged(fullValue)
+        onValueChange(fullValue)
     }
 
     fun focusNextSegment(currentIndex: Int) {
@@ -194,7 +194,7 @@ fun InputSegmentedShell(
                                 } else {
                                     VisualTransformation.None
                                 },
-                            onInputChanged = { newTextFieldValue ->
+                            onValueChange = { newTextFieldValue ->
                                 scope.launch {
                                     val value =
                                         newTextFieldValue.text.lastOrNull()?.toString() ?: ""
@@ -244,7 +244,7 @@ fun InputSegmentedShell(
                             },
                         )
                     },
-                    onFocusChanged = { focused ->
+                    onFocusChange = { focused ->
                         if (focused && currentFocus != index) {
                             currentFocus = index
                         }

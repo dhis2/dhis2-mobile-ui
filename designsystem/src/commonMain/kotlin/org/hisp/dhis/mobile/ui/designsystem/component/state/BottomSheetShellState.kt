@@ -2,7 +2,6 @@ package org.hisp.dhis.mobile.ui.designsystem.component.state
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -59,7 +58,6 @@ class BottomSheetShellDefaults {
          * @return WindowInsets with appropriate values based on the edge-to-edge mode.
          */
         @Composable
-        @OptIn(ExperimentalMaterial3Api::class)
         fun windowInsets(): WindowInsets = WindowInsets(0, 0, 0, 0)
 
         /**

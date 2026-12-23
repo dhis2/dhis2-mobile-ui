@@ -15,12 +15,12 @@ import org.hisp.dhis.mobile.ui.designsystem.component.model.RegExValidations
 @Composable
 fun InputNumberScreen() {
     ColumnScreenContainer(title = BasicTextInputs.INPUT_NUMBER.label) {
-        ColumnComponentContainer("Basic Input Number") {
+        ColumnComponentContainer(subTitle = "Basic Input Number") {
             var inputValue1 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
             InputNumber(
                 title = "Label",
                 inputTextFieldValue = inputValue1,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue1 = it
                     }
@@ -30,12 +30,12 @@ fun InputNumberScreen() {
             )
         }
 
-        ColumnComponentContainer("European decimal notation") {
+        ColumnComponentContainer(subTitle = "European decimal notation") {
             var inputValueEuropean by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
             InputNumber(
                 title = "Label",
                 inputTextFieldValue = inputValueEuropean,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValueEuropean = it
                     }
@@ -45,13 +45,13 @@ fun InputNumberScreen() {
             )
         }
 
-        ColumnComponentContainer("Disabled Input Number ") {
+        ColumnComponentContainer(subTitle = "Disabled Input Number ") {
             var inputValue6 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
             InputNumber(
                 title = "Label",
                 inputTextFieldValue = inputValue6,
                 state = InputShellState.DISABLED,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue6 = it
                     }
@@ -59,13 +59,13 @@ fun InputNumberScreen() {
             )
         }
 
-        ColumnComponentContainer("Disabled Input Number with content ") {
+        ColumnComponentContainer(subTitle = "Disabled Input Number with content ") {
             var inputValue7 by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("86")) }
             InputNumber(
                 title = "Label",
                 inputTextFieldValue = inputValue7,
                 state = InputShellState.DISABLED,
-                onValueChanged = {
+                onValueChange = {
                     if (it != null) {
                         inputValue7 = it
                     }

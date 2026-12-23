@@ -95,7 +95,7 @@ class InputSequentialSnapshotTest {
                 InputSequential(
                     title = "Label",
                     data = inputCardData,
-                    onSelectionChanged = {},
+                    onSelectionChange = {},
                     state = InputShellState.UNFOCUSED,
                     painterFor =
                         inputCardData

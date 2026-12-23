@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBarDefaults
@@ -27,18 +26,17 @@ internal expect fun ConfigureDialogSystemBars()
 /**
  * DHIS2 Full Screen Dialog.
  * @param modifier: allows a modifier to be passed externally.
- * @param onDismiss: is a callback to dismiss the full screen dialog component.
+ * @param onDismissRequest: is a callback to dismiss the full screen dialog component.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FullScreenDialog(
+    onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
-    onDismiss: () -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Dialog(
         properties = fullScreenDialogProperties(),
-        onDismissRequest = onDismiss,
+        onDismissRequest = onDismissRequest,
     ) {
         ConfigureDialogSystemBars()
         Scaffold(
@@ -52,7 +50,7 @@ fun FullScreenDialog(
                         ),
                     navigationIcon = {
                         IconButton(
-                            onClick = onDismiss,
+                            onClick = onDismissRequest,
                             modifier = Modifier.testTag("FULL_SCREEN_DIALOG_BACK_BUTTON"),
                             icon = {
                                 Icon(

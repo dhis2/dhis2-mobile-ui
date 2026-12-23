@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package org.hisp.dhis.mobile.ui.designsystem.component
 
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -109,8 +107,7 @@ class ListCardTest {
                 },
                 actionButton = {
                     Button(
-                        style = ButtonStyle.TONAL,
-                        text = "Retry sync",
+                        state = ButtonState(text = "Retry sync", style = ButtonStyle.TONAL),
                         icon = {
                             Icon(
                                 imageVector = Icons.Outlined.Sync,

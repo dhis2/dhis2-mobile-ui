@@ -32,7 +32,7 @@ private val aboutInfoList =
 @Composable
 fun InfoCardScreen() {
     ColumnScreenContainer(title = Cards.INFO_CARD.label) {
-        ColumnComponentContainer("Info card with additional content (not clickable)") {
+        ColumnComponentContainer(subTitle = "Info card with additional content (not clickable)") {
             InfoCard(
                 listCardState =
                     rememberListCardState(
@@ -59,7 +59,7 @@ fun InfoCardScreen() {
             )
         }
 
-        ColumnComponentContainer("Clickable info card with action button") {
+        ColumnComponentContainer(subTitle = "Clickable info card with action button") {
             InfoCard(
                 listCardState =
                     rememberListCardState(
